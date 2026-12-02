@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Entries (live mockup v9)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f9; --card:#ffffff; --ink:#14213d; --muted:#6b7590; --line:#e3e7ef;
+    --pool:#0b5fa5; --pool-soft:#e4f0fb; --lane:#18a174; --lane-soft:#e2f5ee;
+    --red:#d64545; --red-soft:#fde8e8; --amber:#e39a12; --amber-soft:#fff4dd;
+    --violet:#6b46c1; --violet-soft:#efe8fd; --head:#0f2747;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 Inter,system-ui,sans-serif}
+  .wrap{max-width:1560px;margin:0 auto;padding:20px 16px 40px}
+  .spike{display:inline-block;background:#fff4dd;color:#a86a00;font-weight:700;font-size:11px;padding:3px 8px;border-radius:6px;margin-bottom:10px}
+
+  .meet{background:var(--head);color:#fff;border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+  .meet h1{margin:0;font-size:20px;font-weight:700}
+  .meet .sub{opacity:.85;margin-top:3px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;align-items:center}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px;font-weight:500;white-space:nowrap}
+  .chip b{font-weight:700}
+  .chip input{width:38px;border:0;border-radius:6px;padding:2px 4px;font:700 12px Inter;text-align:center;color:var(--ink)}
+
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 10px}
+  .tabs{display:flex;gap:4px;background:#e6eaf2;padding:4px;border-radius:10px}
+  .tabs span{padding:6px 12px;border-radius:7px;color:var(--muted);font-weight:600;cursor:pointer}
+  .tabs span.dis{cursor:default;opacity:.5}
+  .tabs .on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .issues{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-weight:600;font-size:12px}
+  .pill.red{background:var(--red-soft);color:var(--red)}
+  .pill.amber{background:var(--amber-soft);color:#a86a00}
+  .pill.ok{background:var(--lane-soft);color:var(--lane)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:600 12px Inter;color:var(--muted);cursor:pointer}
+  .btn:hover{color:var(--ink)}
+  .btn.go{background:var(--lane);color:#fff;border-color:var(--lane)}
+  .btn.go:hover{filter:brightness(1.05);color:#fff}
+  .list{background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,39,71,.06);display:none}
+  .list.show{display:block}
+  .list div{padding:3px 0;font-size:12px}
+  .list .r{color:var(--red)} .list .a{color:#a86a00}
+  .help{color:var(--muted);font-size:12px;margin:0 0 8px}
+  .help kbd{font:600 11px "JetBrains Mono",monospace;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink)}
+
+  /* Grid */
+  .card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,39,71,.08),0 8px 24px rgba(15,39,71,.05);overflow:auto;max-height:calc(100vh - 250px)}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1360px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:center;vertical-align:middle}
+  thead th{position:sticky;top:0;background:var(--head);color:#dfe8f5;font-size:11px;font-weight:600;padding:10px 4px;z-index:2;cursor:pointer;user-select:none}
+  thead th:hover{background:#18365e}
+  thead th .ar{display:block;font-size:9px;height:10px;color:#7fa6d6}
+  thead th.sorted .ar{color:#fff}
+  thead th.rel{color:#9fe3c8} thead th.jv{color:#a9b8d0;font-style:italic} thead th.dv{color:#cbb8f5}
+  .sw{position:sticky;left:0;background:#fff;text-align:left;z-index:1;min-width:200px;padding-left:14px}
+  thead .sw{background:var(--head);z-index:3}
+  thead .sw:hover{background:#18365e}
+  .who{display:flex;align-items:center;gap:9px}
+  .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;color:#fff;flex:none}
+  .nm{font-weight:600}
+  .meta{color:var(--muted);font-size:11px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:1px}
+  .req{background:#f0f2f7;color:#4a556f;padding:1px 6px;border-radius:5px}
+  .st{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;cursor:pointer;user-select:none}
+  .st.in{background:var(--lane-soft);color:var(--lane)}
+  .st.out{background:var(--red-soft);color:var(--red)}
+  .dvtag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--violet-soft);color:var(--violet)}
+  .gap{width:10px;min-width:10px;padding:0;background:#e7eaf1;cursor:default !important}
+  thead .gap{background:#1d3a60}
+
+  .cell{min-width:64px;height:40px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:#a3abbd;cursor:cell;position:relative;user-select:none}
+  .cell:hover{background:#eef2f8}
+  .cell .tag{font-family:Inter,sans-serif;font-weight:700;font-size:12px}
+  .ind{background:var(--pool-soft);color:var(--pool);box-shadow:inset 0 0 0 1.5px #b8d6f2}
+  .ind:hover{background:#d6e8f9}
+  .ind .tm{color:#0b4a80}
+  .rly{background:var(--lane-soft);color:var(--lane);box-shadow:inset 0 0 0 1.5px #b6e4d2}
+  .rly:hover{background:#d3efe4}
+  .rly .tm{color:#0f6e4f}
+  .dive{background:var(--violet-soft);color:var(--violet);box-shadow:inset 0 0 0 1.5px #d7c8f7}
+  .b2b{box-shadow:inset 0 0 0 2px var(--amber) !important}
+  .b2b:after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid #fff}
+  .dup{box-shadow:inset 0 0 0 2px var(--red) !important}
+  .sel{outline:2px solid #1a73e8;outline-offset:1px;z-index:1;background-color:rgba(26,115,232,.08)}
+  .foc{outline-width:3px}
+  .btn[disabled]{opacity:.4;cursor:default}
+  #grid{user-select:none}
+  .pending{background:#fff;color:#1a73e8;box-shadow:inset 0 0 0 2px #1a73e8}
+  .pending .tag{color:#1a73e8}
+
+  .cnt{font-weight:700;font-size:13px;min-width:38px}
+  .cnt span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#f0f2f7}
+  .cnt .over{background:var(--red);color:#fff}
+  .cnt .full{background:var(--lane-soft);color:var(--lane)}
+
+  tr.off td:not(.sw){opacity:.4}
+  tr.off .nm{color:var(--muted);text-decoration:line-through}
+  tr.off.used .nm{color:var(--red)}
+
+  tfoot td{position:sticky;bottom:0;background:#f7f9fc;border-top:2px solid var(--line);font-weight:600;font-size:11px;z-index:1}
+  tfoot .sw{z-index:3;font-size:12px}
+  .meter{display:flex;gap:2px;justify-content:center;margin-bottom:3px}
+  .meter i{width:9px;height:9px;border-radius:2px;background:#dde2ec}
+  .meter i.f{background:var(--pool)}
+  .meter.over i.f{background:var(--red)}
+  .ovr{color:var(--red)}
+  .teams{display:flex;flex-direction:column;gap:3px;align-items:center}
+  .teams b{font-size:10px;padding:1px 6px;border-radius:4px;white-space:nowrap}
+  .teams b.full{background:var(--lane);color:#fff}
+  .teams b.part{background:var(--amber-soft);color:#a86a00}
+  .teams b.bad{background:var(--red);color:#fff}
+  .teams .sum{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--muted);font-size:10px}
+
+  /* Relay builder */
+  .rb{display:grid;gap:16px}
+  .rcard{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(15,39,71,.08),0 8px 24px rgba(15,39,71,.05);padding:14px 16px}
+  .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .rhead h3{margin:0;font-size:15px}
+  .rhead .sub{color:var(--muted);font-size:12px}
+  .teamsrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .team{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfcfe}
+  .team.empty{border-style:dashed;background:transparent}
+  .team h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+  .team h4 .tot{font:500 12px "JetBrains Mono",monospace;color:var(--lane)}
+  .slot{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#fff;border:1px solid var(--line);margin-bottom:5px;cursor:pointer}
+  .slot:hover{border-color:#9cc9b6;background:#f4fbf8}
+  .slot .leg{font-size:10px;font-weight:700;color:var(--muted);width:34px;text-transform:uppercase}
+  .slot .who2{flex:1;font-weight:600}
+  .slot .who2.none{color:#b3bacb;font-weight:500}
+  .slot .sp{font:500 11px "JetBrains Mono",monospace;color:var(--lane)}
+  .slot.warn{border-color:var(--amber);background:var(--amber-soft)}
+  .slot.bad{border-color:var(--red);background:var(--red-soft)}
+  .slot .x{color:#c0c6d3;font-weight:700;padding:0 2px}
+  .slot .x:hover{color:var(--red)}
+
+  .pop{position:fixed;z-index:50;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(15,39,71,.25);padding:10px;display:none;width:300px;max-height:380px;overflow:auto}
+  .pop.show{display:block}
+  .pop h4{margin:0 0 6px;font-size:12px}
+  .opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .opt:hover{background:var(--lane-soft)}
+  .opt .rk{width:18px;color:var(--muted);font-size:11px;font-weight:700}
+  .opt .n{flex:1;font-weight:600}
+  .opt .sp{font:500 11px "JetBrains Mono",monospace}
+  .opt .why{display:block;font-size:10px;font-weight:600}
+  .opt.no{opacity:.5}
+  .divider{margin:8px 4px 4px;padding-top:8px;border-top:1px solid var(--line);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .opt .why.a{color:#a86a00} .opt .why.r{color:var(--red)}
+  .opt .cap{font-size:10px;color:var(--muted)}
+
+  /* Compact view: one line per swimmer */
+  body.compact .card table td{padding:1px 3px}
+  body.compact thead th{padding:6px 3px}
+  body.compact .av{display:none}
+  body.compact .sw{min-width:230px;padding-left:10px}
+  body.compact .who > div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  body.compact .meta{margin:0;flex-wrap:nowrap}
+  body.compact .meta .gr{display:none}
+  body.compact .cell{height:22px;flex-direction:row;gap:4px;border-radius:5px;min-width:56px}
+  body.compact .cell .tag{font-size:11px}
+  body.compact .cell .lab{display:none}
+  body.compact .ind .tag{display:none}
+  body.compact .ind .tm{font-weight:700}
+  body.compact .cnt span{width:20px;height:20px;border-radius:5px;font-size:11px}
+  body.compact .b2b:after{width:7px;height:7px;top:-3px;right:-3px;border-width:1px}
+  body.compact tfoot td{padding:3px}
+  .seg{display:flex;background:#e6eaf2;padding:3px;border-radius:9px}
+  .seg button{border:0;background:transparent;padding:5px 10px;border-radius:6px;font:600 12px Inter;color:var(--muted);cursor:pointer}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;color:var(--muted);font-size:12px}
+  .legend i{display:inline-block;width:16px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="spike">THROWAWAY MOCKUP v9 · made-up swimmers · changes save in this browser only</span>
+
+  <div class="meet">
+    <div>
+      <h1>Home Meet · Friday, March 7</h1>
+      <div class="sub">Evergreen vs D'Evelyn, Golden · Wulf Rec Center</div>
+    </div>
+    <div class="chips">
+      <span class="chip">Warmup <b>3:00</b></span>
+      <span class="chip">Start <b>4:00</b></span>
+      <span class="chip">Per event <input id="limInd" type="number" min="1" max="12" value="4"></span>
+      <span class="chip">Relay teams <input id="limRel" type="number" min="1" max="6" value="4"></span>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="tabs" id="tabs"><span data-tab="grid" class="on">Entries</span><span data-tab="relays">Relays</span><span class="dis">Swimmers</span><span class="dis">Meet details</span></div>
+    <div class="issues" id="issues"></div>
+  </div>
+  <div class="list" id="issueList"></div>
+
+  <div id="viewGrid">
+    <p class="help">Works like your sheet: click a cell, then type. <kbd>x</kbd> or <kbd>space</kbd> enters an individual event. <kbd>a</kbd><kbd>1</kbd> puts him on A relay, leg 1. <kbd>Delete</kbd> clears. Arrow keys, <kbd>Enter</kbd> and <kbd>Tab</kbd> move. Drag, <kbd>shift</kbd>-click or <kbd>shift</kbd>+arrows to select a block; <kbd>⌘</kbd>-click to add single cells. <kbd>Delete</kbd> clears everything selected. <kbd>⌘Z</kbd> undoes, <kbd>⇧⌘Z</kbd> redoes. Click any column header to sort.</p>
+    <div class="card"><table id="grid"></table></div>
+  </div>
+
+  <div id="viewRelays" style="display:none">
+    <p class="help">Relay builder: click any leg to see swimmers ranked by their split for that leg. Swimmers who'd break a rule are flagged but still pickable. "Fastest A and B" fills both teams from whoever still has room. Everything here stays in sync with the Entries grid.</p>
+    <div class="rb" id="rb"></div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--pool-soft);box-shadow:inset 0 0 0 1.5px #b8d6f2"></i>Individual entry</span>
+    <span><i style="background:var(--lane-soft);box-shadow:inset 0 0 0 1.5px #b6e4d2"></i>Relay leg (A1 = A relay, leg 1)</span>
+    <span><i style="background:var(--red)"></i>Over 2 individual or 4 total</span>
+    <span><i style="box-shadow:inset 0 0 0 2px var(--amber)"></i>Back-to-back swims</span>
+    <span><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>Two swimmers on one leg</span>
+    <span><i style="background:#e7eaf1"></i>Break after 50 Free</span>
+    <span>Click a swimmer's IN / OUT tag to change availability</span>
+  </div>
+</div>
+
+<div class="pop" id="pop"></div>
+
+<script>
+(function(){
+  // ---------- data (made up) ----------
+  const EVENTS = [
+    {k:'mr',   n:'200 Medley<br>Relay', t:'relay', legs:['back50','br50','fly50','free50'], lab:['back','breast','fly','free']},
+    {k:'f200', n:'200<br>Free',  t:'ind'},
+    {k:'im200',n:'200<br>IM',    t:'ind'},
+    {k:'jv50', n:'JV 50<br>Free',t:'ind', jv:1, tk:'f50'},
+    {k:'f50',  n:'50<br>Free',   t:'ind', brk:1},
+    {k:'dive', n:'Diving',       t:'dive'},
+    {k:'fly100',n:'100<br>Fly',  t:'ind'},
+    {k:'jv100',n:'JV 100<br>Free',t:'ind', jv:1, tk:'f100'},
+    {k:'f100', n:'100<br>Free',  t:'ind'},
+    {k:'f500', n:'500<br>Free',  t:'ind'},
+    {k:'fr200',n:'200 Free<br>Relay', t:'relay', legs:['free50','free50','free50','free50'], lab:['leg 1','leg 2','leg 3','leg 4']},
+    {k:'back100',n:'100<br>Back',t:'ind'},
+    {k:'br100',n:'100<br>Breast',t:'ind'},
+    {k:'fr400',n:'400 Free<br>Relay', t:'relay', legs:['free100','free100','free100','free100'], lab:['leg 1','leg 2','leg 3','leg 4']},
+  ];
+  const plain = e => e.n.replace('<br>',' ');
+  const COLORS=['#0b5fa5','#18a174','#c2410c','#7c3aed','#0e7490','#475569','#b45309','#be185d','#15803d','#1d4ed8','#6b46c1'];
+  const SWIMMERS = [
+    {id:1, f:'Alex',  l:'Moreno', gr:'Senior',    t:{f200:112.40,im200:125.31,f50:23.90,fly100:55.40,f100:51.80,f500:321.00,back100:59.90,br100:66.20,back50:27.80,br50:30.90,fly50:25.10,free50:23.40,free100:51.20}},
+    {id:2, f:'Ben',   l:'Carter', gr:'Junior', req:'wants 500 free', t:{f200:114.02,im200:134.80,f50:24.70,fly100:61.03,f100:52.90,f500:308.15,back100:64.10,br100:71.40,back50:30.20,br50:33.10,fly50:27.90,free50:23.80,free100:52.10}},
+    {id:3, f:'Chris', l:'Hale',   gr:'Senior', req:'50 and 100 free', t:{f200:113.10,im200:131.00,f50:23.10,fly100:58.20,f100:50.90,f500:330.40,back100:57.20,br100:69.90,back50:27.00,br50:32.40,fly50:26.30,free50:22.90,free100:50.40}},
+    {id:4, f:'Dylan', l:'Park',   gr:'Junior', req:'no backstroke', t:{f200:118.30,im200:136.00,f50:24.60,fly100:62.10,f100:54.70,f500:335.20,back100:66.80,br100:64.80,back50:31.40,br50:29.90,fly50:28.00,free50:24.40,free100:54.10}},
+    {id:5, f:'Henry', l:'Voss',   gr:'Junior', t:{f200:118.70,im200:138.20,f50:24.00,fly100:63.50,f100:53.40,f500:340.00,back100:58.90,br100:72.30,back50:28.60,br50:34.00,fly50:28.80,free50:24.10,free100:53.00}},
+    {id:6, f:'Gabe',  l:'Lund',   gr:'Freshman · JV', t:{f200:135.60,im200:158.00,f50:26.80,fly100:75.20,f100:60.20,f500:390.10,back100:74.00,br100:82.50,back50:34.90,br50:38.20,fly50:33.00,free50:26.50,free100:59.80}},
+    {id:7, f:'Ivan',  l:'Ortiz',  gr:'Sophomore', t:{f200:121.05,im200:140.33,f50:25.02,fly100:64.40,f100:55.10,f500:345.60,back100:65.30,br100:73.10,back50:30.80,br50:34.30,fly50:29.20,free50:24.70,free100:54.60}},
+    {id:8, f:'Jack',  l:'Nolan',  gr:'Freshman', t:{f200:128.90,im200:149.70,f50:25.80,fly100:68.10,f100:57.90,f500:362.30,back100:69.40,br100:76.00,back50:32.60,br50:35.70,fly50:30.90,free50:25.50,free100:57.30}},
+    {id:9, f:'Felix', l:'Grant',  gr:'Senior', diver:1, t:{}},
+    {id:10,f:'Evan',  l:'Ross',   gr:'Sophomore', out:'academics', t:{f200:116.20,im200:133.90,f50:24.30,fly100:59.70,f100:52.60,f500:325.00,back100:62.00,br100:70.10,back50:29.50,br50:32.80,fly50:27.20,free50:24.00,free100:52.00}},
+    {id:11, f:'Liam', l:'Becker', gr:'Senior', t:{f200:116.15,f50:23.79,f100:51.29,f500:322.38,back100:63.02,br100:69.38,back50:29.96,br50:33.25,fly50:28.61,free50:24.10,free100:51.16}},
+    {id:12, f:'Mason', l:'Ford', gr:'Junior', t:{f200:116.71,im200:134.28,f50:23.68,fly100:59.49,f100:51.57,f500:327.87,back100:63.32,br100:69.78,back50:29.94,br50:33.08,fly50:28.30,free50:23.18,free100:50.83}},
+    {id:13, f:'Noah', l:'Kim', gr:'Sophomore', req:'sprints only', t:{f200:121.04,im200:140.24,f50:26.16,fly100:67.42,f100:57.32,f500:357.12,back100:69.38,br100:76.11,back50:31.09,br50:35.85,fly50:30.45,free50:25.17,free100:54.54}},
+    {id:14, f:'Owen', l:'Patel', gr:'Freshman', t:{f200:127.31,f50:26.54,fly100:69.04,f100:58.22,f500:375.72,back100:73.04,br100:79.28,back50:33.38,br50:38.49,fly50:30.88,free50:26.28,free100:59.49}},
+    {id:15, f:'Parker', l:'Shaw', gr:'Junior', t:{im200:134.97,f50:24.95,fly100:62.25,f100:54.01,back100:65.21,br100:73.19,back50:29.94,br50:33.79,free50:23.49,free100:52.45}},
+    {id:16, f:'Quinn', l:'Walsh', gr:'Senior', req:'no 500', t:{im200:126.76,f50:22.53,fly100:59.77,f100:50.26,f500:317.42,back100:62.50,br100:68.50,back50:28.04,br50:31.70,fly50:27.43,free50:22.17,free100:50.64}},
+    {id:17, f:'Ryan', l:'Dube', gr:'Sophomore', out:'injury', t:{f200:116.20,im200:143.53,f50:25.21,fly100:63.27,f100:55.71,f500:349.59,back100:64.68,br100:75.90,back50:31.46,br50:34.88,fly50:28.93,free50:23.82,free100:53.60}},
+    {id:18, f:'Sam', l:'Ito', gr:'Freshman', t:{f200:130.63,im200:152.23,f50:27.21,fly100:66.68,f100:57.22,f500:368.28,back100:71.36,br100:79.13,back50:32.03,br50:37.45,fly50:31.19,free50:25.56,free100:57.17}},
+    {id:19, f:'Theo', l:'Barros', gr:'Junior', req:'wants IM', t:{f200:123.50,im200:148.88,f50:25.38,fly100:64.89,f100:58.01,f500:364.29,back100:69.00,br100:76.86,back50:31.17,br50:36.05,fly50:30.81,free50:26.04,free100:55.46}},
+    {id:20, f:'Umar', l:'Haddad', gr:'Sophomore', t:{f200:119.27,im200:139.31,f50:24.68,fly100:64.05,f100:55.81,f500:346.66,back100:66.64,br100:74.82,br50:34.17,free50:24.35,free100:55.77}},
+    {id:21, f:'Wes', l:'Larkin', gr:'Freshman', out:'absent', t:{f200:131.92,im200:156.36,f50:27.55,fly100:69.34,f100:60.42,f500:384.76,back100:72.23,br100:81.29,back50:34.44,br50:37.96,fly50:32.69,free50:27.62,free100:58.98}},
+    {id:22, f:'Xavier', l:'Cole', gr:'Senior', t:{f200:120.81,im200:134.99,f50:24.03,fly100:61.53,f100:55.19,f500:333.33,back100:65.74,br100:74.69,back50:30.07,br50:33.83,fly50:29.45,free50:23.78,free100:53.82}},
+    {id:23, f:'Yusuf', l:'Brandt', gr:'Junior', req:'no fly', t:{f200:116.41,im200:133.35,f50:24.43,f100:54.34,f500:329.53,back100:65.85,br100:70.86,back50:29.56,br50:33.37,fly50:28.31,free50:24.59,free100:52.33}},
+    {id:24, f:'Zane', l:'Mercer', gr:'Freshman', diver:1, t:{}},
+    {id:25, f:'Caleb', l:'Ruiz', gr:'Sophomore', t:{f200:119.00,im200:138.71,f50:24.60,fly100:62.36,f100:53.58,f500:347.25,back100:66.13,br100:72.50,back50:30.98,br50:35.31,fly50:29.11,free50:25.40,free100:55.78}},
+  ];
+  const START = {
+    1:{mr:'A3',im200:'x',fly100:'x',fr400:'A1'},
+    2:{f200:'x',f500:'x',fr200:'A2'},
+    3:{mr:'A1',f50:'x',f100:'x',back100:'x'},
+    4:{mr:'A2',fr200:'A1',br100:'x',fr400:'A3'},
+    5:{mr:'B1',f200:'x',fr200:'A3',back100:'x',fr400:'A2'},
+    6:{jv50:'x',jv100:'x',fr200:'B1',fr400:'B1'},
+    9:{dive:'x'},
+  };
+  const KEY='swim-entry-mockup-v4';
+  const fresh = () => ({entries:JSON.parse(JSON.stringify(START)), out:{10:'academics',17:'injury',21:'absent'}, limInd:4, limRel:4, sort:null, tab:'grid'});
+
+  // ---------- state ----------
+  let state = fresh();
+  try{ const s=localStorage.getItem(KEY); if(s) state=Object.assign(state,JSON.parse(s)); }catch(e){}
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} };
+  let anchor=null, focus=null;   // selection rectangle corners {sid,k}
+  const extra=new Set();          // cells added with cmd/ctrl-click
+  let past=[], future=[];         // undo / redo stacks
+  const snap=()=>JSON.stringify({entries:state.entries,out:state.out,limInd:state.limInd,limRel:state.limRel});
+  function pushHist(){ past.push(snap()); if(past.length>300) past.shift(); future=[]; }
+  function restore(j){ Object.assign(state,JSON.parse(j)); pending=''; save(); render(); }
+  let pending='';     // relay letter typed, waiting for leg number
+  let listOpen=false;
+  let rowOrder=[];
+
+  // ---------- helpers ----------
+  const fmt = s => {
+    if(s==null||isNaN(s)||!isFinite(s)) return 'NT';
+    const m=Math.floor(s/60), r=s-m*60, rs=r.toFixed(2);
+    return m ? m+':'+(r<10?'0':'')+rs : rs;
+  };
+  const T9 = v => v==null ? Infinity : v;                 // NT counts as slowest
+  const cmpT = (x,y) => (T9(x)>T9(y)) - (T9(x)<T9(y));
+  const ent = (sid,k) => (state.entries[sid]||{})[k];
+  const setEnt = (sid,k,v,noHist) => { if(!noHist) pushHist(); state.entries[sid]=state.entries[sid]||{}; if(v) state.entries[sid][k]=v; else delete state.entries[sid][k]; save(); render(); };
+  const timeFor = (s,e) => s.t[e.tk||e.k];
+  const splitFor = (s,e,leg) => s.t[e.legs[leg-1]];
+  const swimmer = id => SWIMMERS.find(s=>s.id===id);
+  const counts = sid => { let ind=0,rel=0; EVENTS.forEach(e=>{ if(ent(sid,e.k)) e.t==='relay'?rel++:ind++; }); return {ind,rel,tot:ind+rel}; };
+  const swimEvents = EVENTS.filter(e=>e.t!=='dive');
+  function wouldB2B(sid,k){ // does entering sid in k create a back-to-back?
+    const i=swimEvents.findIndex(e=>e.k===k); if(i<0) return null;
+    const prev=swimEvents[i-1], next=swimEvents[i+1];
+    if(prev && !prev.brk && ent(sid,prev.k)) return plain(prev);
+    if(next && !swimEvents[i].brk && ent(sid,next.k)) return plain(next);
+    return null;
+  }
+
+  // ---------- analysis ----------
+  function analyze(){
+    const res={sw:{},ev:{},issues:[]};
+    SWIMMERS.forEach(s=>{
+      const c=counts(s.id); const b2b=new Set();
+      for(let i=0;i<swimEvents.length-1;i++){
+        const a=swimEvents[i], b=swimEvents[i+1];
+        if(a.brk) continue;
+        if(ent(s.id,a.k)&&ent(s.id,b.k)){ b2b.add(a.k); b2b.add(b.k);
+          res.issues.push({lvl:'a',msg:`${s.f} ${s.l}: back-to-back ${plain(a)} → ${plain(b)}`}); }
+      }
+      if(c.ind>2) res.issues.push({lvl:'r',msg:`${s.f} ${s.l}: ${c.ind} individual events (max 2)`});
+      if(c.tot>4) res.issues.push({lvl:'r',msg:`${s.f} ${s.l}: ${c.tot} events total (max 4)`});
+      if(state.out[s.id] && c.tot>0) res.issues.push({lvl:'a',msg:`${s.f} ${s.l} is marked out (${state.out[s.id]}) but has entries`});
+      res.sw[s.id]=Object.assign(c,{b2b});
+    });
+    EVENTS.forEach(e=>{
+      if(e.t!=='relay'){
+        const n=SWIMMERS.filter(s=>ent(s.id,e.k)).length;
+        res.ev[e.k]={n};
+        if(e.t==='ind' && n>state.limInd) res.issues.push({lvl:'r',msg:`${plain(e)}: ${n} entries (limit ${state.limInd})`});
+      } else {
+        const teams={}; const dupCells=new Set();
+        SWIMMERS.forEach(s=>{ const v=ent(s.id,e.k); if(!v) return; const T=v[0], L=+v[1];
+          teams[T]=teams[T]||{legs:{}}; (teams[T].legs[L]=teams[T].legs[L]||[]).push(s); });
+        Object.entries(teams).forEach(([T,t])=>{
+          let sum=0, ok=true;
+          [1,2,3,4].forEach(L=>{ const arr=t.legs[L]||[]; if(arr.length!==1) ok=false;
+            if(arr.length>1){ arr.forEach(s=>dupCells.add(s.id)); res.issues.push({lvl:'r',msg:`${plain(e)} ${T}${L}: ${arr.length} swimmers on one leg`}); }
+            if(arr[0]) sum+=T9(splitFor(arr[0],e,L)); });
+          t.filled=[1,2,3,4].filter(L=>(t.legs[L]||[]).length).length; t.full=ok; t.sum=ok?sum:null;
+          if(!ok && t.filled<4) res.issues.push({lvl:'a',msg:`${plain(e)} ${T} relay has ${t.filled} of 4 legs`});
+        });
+        const nTeams=Object.keys(teams).length;
+        if(nTeams>state.limRel) res.issues.push({lvl:'r',msg:`${plain(e)}: ${nTeams} teams (limit ${state.limRel})`});
+        res.ev[e.k]={teams,dupCells,nTeams};
+      }
+    });
+    return res;
+  }
+
+  // ---------- sorting ----------
+  function sortVal(s,col,A){
+    if(col==='name') return s.l+' '+s.f;
+    if(col==='ind') return -A.sw[s.id].ind;
+    if(col==='rel') return -A.sw[s.id].rel;
+    if(col==='tot') return -A.sw[s.id].tot;
+    const e=EVENTS.find(x=>x.k===col);
+    const v=ent(s.id,col);
+    if(e.t==='relay') return v ? v : 'ZZ';              // A1, A2 ... B1 ... then blanks
+    if(e.t==='dive') return v ? 0 : (s.diver?1:2);
+    return T9(timeFor(s,e));                  // fastest first, NT counts as slowest
+  }
+  function sortedRows(A){
+    const rows=[...SWIMMERS];
+    const sc=state.sort;
+    rows.sort((a,b)=>{
+      const oa=!!state.out[a.id], ob=!!state.out[b.id];
+      if(oa!==ob) return oa-ob;                         // unavailable always at the bottom
+      if(!sc) return 0;
+      const va=sortVal(a,sc.col,A), vb=sortVal(b,sc.col,A);
+      const blankA = va==='ZZ', blankB = vb==='ZZ';
+      if(blankA!==blankB) return blankA-blankB;          // blanks last either direction
+      let r = va<vb?-1:va>vb?1:0;
+      return sc.dir*r;
+    });
+    return rows;
+  }
+
+  // ---------- render grid ----------
+  const grid=document.getElementById('grid');
+  function th(col,label,cls){
+    const sc=state.sort, on=sc&&sc.col===col;
+    return `<th class="${cls||''} ${on?'sorted':''}" data-sort="${col}">${label}<span class="ar">${on?(sc.dir>0?'▲':'▼'):'⇅'}</span></th>`;
+  }
+  function renderGrid(A){
+    const rows=sortedRows(A); rowOrder=rows.map(s=>s.id); const selSet=selectedKeys();
+    let h='<thead><tr>'+th('name','Swimmer','sw');
+    EVENTS.forEach(e=>{ h+=th(e.k,e.n,`${e.t==='relay'?'rel':''} ${e.jv?'jv':''} ${e.t==='dive'?'dv':''}`); if(e.brk) h+='<th class="gap" title="Break after 50 Free"></th>'; });
+    h+=th('ind','Ind')+th('rel','Relay')+th('tot','Total')+'</tr></thead><tbody>';
+    rows.forEach(s=>{
+      const a=A.sw[s.id], out=state.out[s.id];
+      const color=out?'#9aa3b5':COLORS[(s.id-1)%COLORS.length];
+      h+=`<tr class="${out?'off':''} ${out&&a.tot?'used':''}"><td class="sw"><div class="who"><span class="av" style="background:${color}">${s.f[0]}${s.l[0]}</span><div><div class="nm">${s.f} ${s.l}</div><div class="meta">`;
+      h+= out ? `<span class="st out" data-av="${s.id}">OUT · ${out}</span>` : `<span class="st in" data-av="${s.id}">IN</span>`;
+      if(s.diver) h+='<span class="dvtag">DIVER</span>';
+      h+= s.req ? `<span class="req">${s.req}</span>` : `<span class="gr">${s.gr}</span>`;
+      h+='</div></div></div></td>';
+      EVENTS.forEach(e=>{
+        const v=ent(s.id,e.k); let cls='cell', inner='';
+        const isFocus = focus && focus.sid===s.id && focus.k===e.k; const isSel = selSet.has(s.id+'|'+e.k);
+        if(e.t==='relay'){
+          if(isFocus && pending){ cls+=' pending'; inner=`<span class="tag">${pending}_</span><span class="tm">leg?</span>`; }
+          else if(v){ cls+=' rly'; const L=+v[1]; const sp=splitFor(s,e,L); const lab=e.t==='relay'&&e.k==='mr'?`<span class="lab">${e.lab[L-1]} </span>`:'';
+            inner=`<span class="tag">${v}</span><span class="tm">${lab}${fmt(sp)}</span>`;
+            if(A.ev[e.k].dupCells.has(s.id)) cls+=' dup'; }
+        } else if(e.t==='dive'){
+          if(v){ cls+=' dive'; inner='<span class="tag">✓</span>'; }
+        } else {
+          const tm=timeFor(s,e);
+          if(v){ cls+=' ind'; inner=`<span class="tag">✓</span><span class="tm">${fmt(tm)}</span>`; }
+          else inner=fmt(tm);
+        }
+        if(v && a.b2b.has(e.k)) cls+=' b2b';
+        if(isSel) cls+=' sel'; if(isFocus && selSet.size>1) cls+=' foc';
+        h+=`<td><div class="${cls}" data-s="${s.id}" data-e="${e.k}">${inner}</div></td>`;
+        if(e.brk) h+='<td class="gap"></td>';
+      });
+      const ic=a.ind>2?'over':'', tc=a.tot>4?'over':(a.tot===4?'full':'');
+      h+=`<td class="cnt"><span class="${ic}">${a.ind}</span></td><td class="cnt"><span>${a.rel}</span></td><td class="cnt"><span class="${tc}">${a.tot}</span></td></tr>`;
+    });
+    h+='</tbody><tfoot><tr><td class="sw">Event checker</td>';
+    EVENTS.forEach(e=>{
+      const ev=A.ev[e.k];
+      if(e.t==='relay'){
+        const ts=Object.keys(ev.teams).sort();
+        let x='<div class="teams">';
+        if(!ts.length) x+='<span style="color:var(--muted)">none</span>';
+        ts.forEach(T=>{ const t=ev.teams[T]; const bad=[1,2,3,4].some(L=>(t.legs[L]||[]).length>1);
+          x+=`<b class="${bad?'bad':t.full?'full':'part'}">${T} ${t.filled}/4</b>`; if(t.sum) x+=`<span class="sum">${fmt(t.sum)}</span>`; });
+        x+=`<span class="${ev.nTeams>state.limRel?'ovr':''}" style="font-size:10px">${ev.nTeams}/${state.limRel} teams</span></div>`;
+        h+=`<td>${x}</td>`;
+      } else if(e.t==='dive'){
+        h+=`<td>${ev.n} diver${ev.n===1?'':'s'}</td>`;
+      } else {
+        const lim=state.limInd, over=ev.n>lim;
+        let m=`<div class="meter ${over?'over':''}">`; for(let i=0;i<Math.max(lim,ev.n);i++) m+=`<i class="${i<ev.n?'f':''}"></i>`; m+='</div>';
+        h+=`<td>${m}<span class="${over?'ovr':''}">${ev.n} / ${lim}</span></td>`;
+      }
+      if(e.brk) h+='<td class="gap"></td>';
+    });
+    h+='<td></td><td></td><td></td></tr></tfoot>';
+    grid.innerHTML=h;
+    const sc=grid.querySelector('.foc')||grid.querySelector('.sel'); if(sc) sc.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+
+  // ---------- render relay builder ----------
+  const rb=document.getElementById('rb');
+  function renderRelays(A){
+    let h='';
+    EVENTS.filter(e=>e.t==='relay').forEach(e=>{
+      const ev=A.ev[e.k];
+      const letters=['A','B','C','D'].slice(0,Math.max(state.limRel,2));
+      h+=`<div class="rcard"><div class="rhead"><div><h3>${plain(e)}</h3><div class="sub">${ev.nTeams} of ${state.limRel} teams entered · ${e.k==='mr'?'back, breast, fly, free':'splits from best '+(e.k==='fr200'?'50':'100')+' free'}</div></div>
+        <div style="display:flex;gap:6px"><button class="btn go" data-fill="${e.k}">Fastest A and B</button><button class="btn" data-clear="${e.k}">Clear relay</button></div></div><div class="teamsrow">`;
+      letters.forEach(T=>{
+        const t=ev.teams[T];
+        h+=`<div class="team ${t?'':'empty'}"><h4><span>${T} relay</span><span class="tot">${t&&t.sum?fmt(t.sum):(t?t.filled+'/4 legs':'')}</span></h4>`;
+        [1,2,3,4].forEach(L=>{
+          const arr=(t&&t.legs[L])||[];
+          const s=arr[0];
+          let cls='slot', warn='';
+          if(arr.length>1) cls+=' bad';
+          else if(s){ const a=A.sw[s.id]; if(a.tot>4) cls+=' bad'; else if(a.b2b.has(e.k)||state.out[s.id]) cls+=' warn'; }
+          h+=`<div class="${cls}" data-slot="${e.k}|${T}|${L}"><span class="leg">${e.lab[L-1]}</span>`;
+          h+= s ? `<span class="who2">${arr.map(x=>x.f+' '+x.l).join(' + ')}</span><span class="sp">${fmt(splitFor(s,e,L))}</span><span class="x" data-rm="${e.k}|${T}|${L}" title="Remove">×</span>`
+                : `<span class="who2 none">+ pick</span>`;
+          h+='</div>';
+        });
+        h+='</div>';
+      });
+      h+='</div></div>';
+    });
+    rb.innerHTML=h;
+  }
+
+  // ---------- render all ----------
+  function render(){
+    document.getElementById('limInd').value=state.limInd;
+    document.getElementById('limRel').value=state.limRel;
+    document.querySelectorAll('#tabs [data-tab]').forEach(t=>t.classList.toggle('on',t.dataset.tab===state.tab));
+    document.getElementById('viewGrid').style.display=state.tab==='grid'?'':'none';
+    document.getElementById('viewRelays').style.display=state.tab==='relays'?'':'none';
+    const A=analyze();
+    if(state.tab==='grid') renderGrid(A); else renderRelays(A);
+    const r=A.issues.filter(x=>x.lvl==='r').length, am=A.issues.filter(x=>x.lvl==='a').length;
+    document.body.classList.toggle('compact',!!state.compact);
+    let p=`<span class="seg"><button data-density="0" class="${state.compact?'':'on'}">Roomy</button><button data-density="1" class="${state.compact?'on':''}">Compact</button></span>`;
+    p+= r ? `<span class="pill red"><span class="dot"></span>${r} rule ${r===1?'problem':'problems'}</span>` : '';
+    p+= am ? `<span class="pill amber"><span class="dot"></span>${am} ${am===1?'warning':'warnings'}</span>` : '';
+    if(!r&&!am) p+='<span class="pill ok"><span class="dot"></span>Lineup is clean</span>';
+    p+=`<button class="btn" id="undo" ${past.length?'':'disabled'} title="Undo (⌘Z)">↶ Undo</button><button class="btn" id="redo" ${future.length?'':'disabled'} title="Redo (⇧⌘Z)">↷ Redo</button><button class="btn" id="toggleList">${listOpen?'Hide':'Show'} details</button><button class="btn" id="reset">Reset mockup</button>`;
+    document.getElementById('issues').innerHTML=p;
+    const Ls=document.getElementById('issueList');
+    Ls.innerHTML=A.issues.map(x=>`<div class="${x.lvl}">● ${x.msg}</div>`).join('')||'<div>No problems.</div>';
+    Ls.classList.toggle('show',listOpen);
+  }
+
+  // ---------- relay slot picker (builder) ----------
+  const pop=document.getElementById('pop');
+  function openSlot(el,k,T,L){
+    const e=EVENTS.find(x=>x.k===k);
+    const opts=SWIMMERS.filter(s=>!s.diver).map(s=>{
+      const cur=ent(s.id,k); const c=counts(s.id);
+      const totAfter = c.tot + (cur?0:1);
+      const reasons=[]; let lvl='';
+      if(state.out[s.id]){ reasons.push('marked out'); lvl='a'; }
+      if(totAfter>4){ reasons.push(`would have ${totAfter} events`); lvl='r'; }
+      const bb=wouldB2B(s.id,k); if(bb && !cur){ reasons.push('back-to-back with '+bb); lvl=lvl||'a'; }
+      if(cur && cur!==T+L) reasons.push('now on '+cur+' (will move)');
+      const holder=SWIMMERS.find(o=>o.id!==s.id && ent(o.id,k)===T+L);
+      return {s,sp:splitFor(s,e,L),reasons,lvl,c,cur};
+    }).sort((a,b)=>(!!a.cur)-(!!b.cur) || (a.lvl==='r')-(b.lvl==='r') || (!!state.out[a.s.id])-(!!state.out[b.s.id]) || cmpT(a.sp,b.sp));
+    let h=`<h4>${plain(e)} · ${T} relay · ${e.lab[L-1]}</h4>`;
+    let divided=false;
+    opts.forEach((o,i)=>{
+      if(o.cur && !divided){ divided=true; h+=`<div class="divider">Already on a ${plain(e)} team</div>`; }
+      h+=`<div class="opt ${o.lvl==='r'||state.out[o.s.id]?'no':''}" data-pick="${o.s.id}"><span class="rk">${i+1}</span><span class="n">${o.s.f} ${o.s.l}<span class="cap">${o.c.ind} ind · ${o.c.tot} total${o.cur===T+L?' · already here':''}</span>${o.reasons.length?`<span class="why ${o.lvl||'a'}">${o.reasons.join(' · ')}</span>`:''}</span><span class="sp">${fmt(o.sp)}</span></div>`;
+    });
+    pop.innerHTML=h; pop.dataset.forSlot=`${k}|${T}|${L}`; pop.classList.add('show');
+    const r=el.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight;
+    let x=r.left, y=r.bottom+6; if(y+ph>innerHeight-8) y=Math.max(8,r.top-ph-6); x=Math.max(8,Math.min(x,innerWidth-pw-8));
+    pop.style.left=x+'px'; pop.style.top=y+'px';
+  }
+  pop.addEventListener('click',ev=>{
+    const o=ev.target.closest('[data-pick]'); if(!o) return;
+    const [k,T,L]=pop.dataset.forSlot.split('|'); const sid=+o.dataset.pick;
+    // move whoever holds this slot out
+    pushHist();
+    SWIMMERS.forEach(s=>{ if(s.id!==sid && ent(s.id,k)===T+L){ delete state.entries[s.id][k]; } });
+    pop.classList.remove('show'); setEnt(sid,k,T+L,true);
+  });
+
+  // ---------- fastest A and B ----------
+  function eligible(s,k){ if(s.diver||state.out[s.id]) return false; const c=counts(s.id); return c.tot - (ent(s.id,k)?1:0) < 4; }
+  function fillFastest(k){
+    const e=EVENTS.find(x=>x.k===k);
+    pushHist();
+    SWIMMERS.forEach(s=>{ const v=ent(s.id,k); if(v&&(v[0]==='A'||v[0]==='B')) delete state.entries[s.id][k]; });
+    const used=new Set(SWIMMERS.filter(s=>ent(s.id,k)).map(s=>s.id));
+    ['A','B'].forEach(T=>{
+      const pool=SWIMMERS.filter(s=>!used.has(s.id) && eligible(s,k));
+      let best=null;
+      if(k==='mr'){
+        const tops=[1,2,3,4].map(L=>[...pool].sort((a,b)=>cmpT(splitFor(a,e,L),splitFor(b,e,L))).slice(0,6));
+        for(const a of tops[0]) for(const b of tops[1]) for(const c of tops[2]) for(const d of tops[3]){
+          const ids=new Set([a.id,b.id,c.id,d.id]); if(ids.size<4) continue;
+          const sum=splitFor(a,e,1)+splitFor(b,e,2)+splitFor(c,e,3)+splitFor(d,e,4);
+          if(!best||sum<best.sum) best={sum,team:[a,b,c,d]};
+        }
+      } else {
+        const four=[...pool].sort((a,b)=>cmpT(splitFor(a,e,1),splitFor(b,e,1))).slice(0,4);
+        if(four.length===4) best={team:four};
+      }
+      if(best) best.team.forEach((s,i)=>{ state.entries[s.id]=state.entries[s.id]||{}; state.entries[s.id][k]=T+(i+1); used.add(s.id); });
+    });
+    save(); render();
+  }
+
+  // ---------- undo / redo ----------
+  function undo(){ if(!past.length) return; future.push(snap()); restore(past.pop()); }
+  function redo(){ if(!future.length) return; past.push(snap()); restore(future.pop()); }
+
+  // ---------- selection helpers ----------
+  const keyOf = (sid,k) => sid+'|'+k;
+  function rectKeys(a,b){
+    const out=new Set(); if(!a||!b) return out;
+    const r1=rowOrder.indexOf(a.sid), r2=rowOrder.indexOf(b.sid);
+    const c1=EVENTS.findIndex(e=>e.k===a.k), c2=EVENTS.findIndex(e=>e.k===b.k);
+    for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++) for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++) out.add(keyOf(rowOrder[r],EVENTS[c].k));
+    return out;
+  }
+  function selectedKeys(){ const s=rectKeys(anchor,focus); extra.forEach(k=>s.add(k)); return s; }
+  function move(dr,dc,extend){
+    if(!focus) return;
+    let r=rowOrder.indexOf(focus.sid), c=EVENTS.findIndex(e=>e.k===focus.k);
+    r=Math.max(0,Math.min(rowOrder.length-1,r+dr)); c=Math.max(0,Math.min(EVENTS.length-1,c+dc));
+    focus={sid:rowOrder[r],k:EVENTS[c].k};
+    if(!extend){ anchor=focus; extra.clear(); }
+    pending=''; render();
+  }
+
+  // ---------- keyboard ----------
+  document.addEventListener('keydown',ev=>{
+    const mod=ev.metaKey||ev.ctrlKey, key=ev.key;
+    if(mod && (key==='z'||key==='Z')){ if(ev.target.tagName==='INPUT') return; ev.preventDefault(); ev.shiftKey?redo():undo(); return; }
+    if(mod && (key==='y'||key==='Y')){ ev.preventDefault(); redo(); return; }
+    if(ev.target.tagName==='INPUT') return;
+    if(key==='Escape'){ pop.classList.remove('show'); pending=''; anchor=focus=null; extra.clear(); render(); return; }
+    if(state.tab!=='grid' || !focus) return;
+    const nav={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+    if(key==='Tab'){ ev.preventDefault(); move(0,ev.shiftKey?-1:1,false); return; }
+    if(key==='Enter'){ ev.preventDefault(); move(ev.shiftKey?-1:1,0,false); return; }
+    if(nav[key]){ ev.preventDefault(); move(...nav[key],ev.shiftKey); return; }
+    if(key==='Backspace'||key==='Delete'){
+      ev.preventDefault(); pending='';
+      const ks=[...selectedKeys()].filter(x=>{ const [sid,k]=x.split('|'); return ent(+sid,k); });
+      if(!ks.length) return;
+      pushHist(); ks.forEach(x=>{ const [sid,k]=x.split('|'); delete state.entries[sid][k]; }); save(); render(); return;
+    }
+    const fe=EVENTS.find(x=>x.k===focus.k);
+    if(fe.t==='relay'){
+      const K=key.toUpperCase();
+      if(/^[A-D]$/.test(K)){ pending=K; render(); return; }
+      if(/^[1-4]$/.test(K) && pending){ const v=pending+K; pending=''; setEnt(focus.sid,focus.k,v); return; }
+      return;
+    }
+    if(key==='x'||key==='X'||key===' '){
+      ev.preventDefault();
+      const ks=[...selectedKeys()].filter(x=>EVENTS.find(e=>e.k===x.split('|')[1]).t!=='relay');
+      if(!ks.length) return;
+      const anyBlank=ks.some(x=>{ const [sid,k]=x.split('|'); return !ent(+sid,k); });
+      pushHist();
+      ks.forEach(x=>{ const [sid,k]=x.split('|'); state.entries[sid]=state.entries[sid]||{}; if(anyBlank) state.entries[sid][k]='x'; else delete state.entries[sid][k]; });
+      save(); render();
+    }
+  });
+
+  // ---------- mouse selection on the grid ----------
+  let dragging=false, toggleCandidate=null;
+  grid.addEventListener('mousedown',ev=>{
+    const cell=ev.target.closest('.cell'); if(!cell) return;
+    ev.preventDefault();
+    const ns={sid:+cell.dataset.s,k:cell.dataset.e};
+    const e=EVENTS.find(x=>x.k===ns.k);
+    pending='';
+    if(ev.shiftKey && anchor){ focus=ns; render(); return; }
+    if(ev.metaKey||ev.ctrlKey){
+      rectKeys(anchor,focus).forEach(k=>extra.add(k));
+      const kk=keyOf(ns.sid,ns.k);
+      if(extra.has(kk)){ extra.delete(kk); anchor=focus=null; if(extra.size){ const [sid,k]=[...extra].pop().split('|'); focus={sid:+sid,k}; } }
+      else { anchor=focus=ns; }
+      render(); return;
+    }
+    const single = selectedKeys().size===1 && focus && focus.sid===ns.sid && focus.k===ns.k;
+    toggleCandidate = (single && e.t!=='relay') ? ns : null;
+    anchor=focus=ns; extra.clear(); dragging=true; render();
+  });
+  document.addEventListener('mousemove',ev=>{
+    if(!dragging) return;
+    const el=document.elementFromPoint(ev.clientX,ev.clientY); const cell=el&&el.closest&&el.closest('.cell');
+    if(!cell) return;
+    const ns={sid:+cell.dataset.s,k:cell.dataset.e};
+    if(focus && ns.sid===focus.sid && ns.k===focus.k) return;
+    focus=ns; toggleCandidate=null; render();
+  });
+  document.addEventListener('mouseup',()=>{
+    if(!dragging) return; dragging=false;
+    // a second click on an already-selected individual cell toggles it, like ticking a box
+    if(toggleCandidate && focus && toggleCandidate.sid===focus.sid && toggleCandidate.k===focus.k){
+      setEnt(focus.sid,focus.k, ent(focus.sid,focus.k)?'':'x');
+    }
+    toggleCandidate=null;
+  });
+
+  // ---------- clicks ----------
+  document.addEventListener('click',ev=>{
+    const t=ev.target;
+    const tab=t.closest('[data-tab]'); if(tab){ state.tab=tab.dataset.tab; save(); render(); return; }
+    const av=t.closest('[data-av]');
+    if(av){ const id=+av.dataset.av; pushHist(); if(state.out[id]) delete state.out[id]; else state.out[id]=(swimmer(id).out||'out'); save(); render(); return; }
+    const so=t.closest('[data-sort]');
+    if(so){ const col=so.dataset.sort; const sc=state.sort;
+      state.sort = (sc&&sc.col===col) ? (sc.dir>0?{col,dir:-1}:null) : {col,dir:1}; save(); render(); return; }
+    if(t.closest('.cell')) return;
+    const rm=t.closest('[data-rm]'); if(rm){ const [k,T,L]=rm.dataset.rm.split('|'); pushHist(); SWIMMERS.forEach(s=>{ if(ent(s.id,k)===T+L) delete state.entries[s.id][k]; }); save(); render(); return; }
+    const slot=t.closest('[data-slot]'); if(slot){ const [k,T,L]=slot.dataset.slot.split('|'); openSlot(slot,k,T,+L); return; }
+    const fill=t.closest('[data-fill]'); if(fill){ fillFastest(fill.dataset.fill); return; }
+    const clr=t.closest('[data-clear]'); if(clr){ const k=clr.dataset.clear; pushHist(); SWIMMERS.forEach(s=>{ if(state.entries[s.id]) delete state.entries[s.id][k]; }); save(); render(); return; }
+    const dn=t.closest('[data-density]'); if(dn){ state.compact=dn.dataset.density==='1'; save(); render(); return; }
+    if(t.id==='undo'){ undo(); return; }
+    if(t.id==='redo'){ redo(); return; }
+    if(t.id==='toggleList'){ listOpen=!listOpen; render(); return; }
+    if(t.id==='reset'){ pushHist(); const keep={sort:state.sort,tab:state.tab}; state=Object.assign(fresh(),keep); anchor=focus=null; extra.clear(); pending=''; save(); render(); return; }
+    if(!t.closest('.pop')) pop.classList.remove('show');
+  });
+  let limSnap=null;
+  ['limInd','limRel'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.addEventListener('focus',()=>{ limSnap=snap(); });
+    el.addEventListener('change',()=>{ if(limSnap){ past.push(limSnap); if(past.length>300) past.shift(); future=[]; limSnap=snap(); } });
+  });
+  document.getElementById('limInd').addEventListener('input',e=>{ state.limInd=Math.max(1,+e.target.value||1); save(); render(); });
+  document.getElementById('limRel').addEventListener('input',e=>{ state.limRel=Math.max(1,Math.min(4,+e.target.value||1)); save(); render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

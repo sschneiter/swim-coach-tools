@@ -24,3 +24,6 @@ backend/secrets/
 
 # Generated output from photo2program runs
 photo2program/test-out/
+
+# Brainstorm mockups (local only)
+.superpowers/

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swim Coach Tools (app mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1b2433; --muted:#667085; --line:#dfe3ea; --soft:#f0f2f5;
+    --accent:#0b5fa5; --accent-soft:#e6f0fa; --green:#16825d; --green-soft:#e3f4ec;
+    --red:#c63b3b; --red-soft:#fbe7e7; --amber:#b7791f; --amber-soft:#fdf3e1; --navy:#14233b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+  .spike{background:var(--amber-soft);color:#8a5a10;font-size:12px;font-weight:600;padding:6px 16px;border-bottom:1px solid #f0dcb4}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--navy);color:#fff}
+  .brand{font-weight:700;letter-spacing:-.01em}
+  .brand small{font-weight:500;opacity:.7;margin-left:8px}
+  .role{display:flex;align-items:center;gap:8px;font-size:12px}
+  .role select{font:600 12px Inter;padding:5px 8px;border-radius:5px;border:0}
+
+  .shell{display:flex;min-height:calc(100vh - 80px)}
+  nav{width:210px;flex:none;background:#fff;border-right:1px solid var(--line);padding:12px 8px}
+  nav a{display:block;padding:8px 10px;border-radius:5px;color:var(--ink);font-weight:500;margin-bottom:2px}
+  nav a:hover{background:var(--soft)}
+  nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  nav .sec{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:14px 10px 6px}
+  main{flex:1;min-width:0;padding:20px 24px 48px}
+  @media (max-width:760px){ .shell{flex-direction:column} nav{width:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px} nav a{white-space:nowrap} nav .sec{display:none} main{padding:16px} }
+
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2{font-size:15px;margin:0 0 10px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .between{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:5px;padding:7px 12px;font:600 13px Inter;cursor:pointer}
+  .btn:hover{background:var(--soft)}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.pri:hover{background:#094f8a}
+  .btn.sm{padding:4px 9px;font-size:12px}
+  input[type=text],input[type=email],input[type=password],textarea,select.f{font:14px Inter;border:1px solid var(--line);border-radius:5px;padding:7px 9px;width:100%;color:var(--ink);background:#fff}
+  textarea{min-height:60px;resize:vertical}
+  label.l{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
+
+  table.t{width:100%;border-collapse:collapse}
+  .t th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+  .t td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:middle}
+  .t tr:last-child td{border-bottom:0}
+  .t tr.click{cursor:pointer}
+  .t tr.click:hover td{background:#fafbfc}
+  .scroll{overflow-x:auto}
+
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap}
+  .tag.g{background:var(--green-soft);color:var(--green)}
+  .tag.r{background:var(--red-soft);color:var(--red)}
+  .tag.a{background:var(--amber-soft);color:var(--amber)}
+  .tag.b{background:var(--accent-soft);color:var(--accent)}
+  .tag.n{background:var(--soft);color:var(--muted)}
+  .bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;width:110px;display:inline-block;vertical-align:middle;margin-right:6px}
+  .bar i{display:block;height:100%;background:var(--green)}
+
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+  .tabs a{padding:9px 14px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:6px 12px;font:600 12.5px Inter;color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:0}
+  .seg button.on.y{background:var(--green);color:#fff}
+  .seg button.on.n{background:var(--red);color:#fff}
+  .seg button.on.m{background:var(--amber);color:#fff}
+
+  .drop{border:1.5px dashed #c5ccd6;border-radius:6px;padding:20px;text-align:center;color:var(--muted);background:#fafbfc}
+  .note{font-size:12.5px;color:var(--muted)}
+  input.note-in{font-size:13px;padding:5px 8px;background:#fffdf5;border-color:#ece3c8}
+  .msg{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:10px 12px;font-size:13px;white-space:pre-wrap}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:5px;font-weight:600;font-size:13px;display:none;z-index:9}
+  .toast.show{display:block}
+  iframe.grid{width:100%;height:78vh;border:1px solid var(--line);border-radius:6px;background:#fff}
+
+  .relay{border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
+  .relay h3{margin:0;padding:10px 12px;font-size:14px;border-bottom:1px solid var(--line);background:#fafbfc;display:flex;justify-content:space-between}
+  .leg{display:grid;grid-template-columns:70px 1fr 110px 150px;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .leg:last-child{border-bottom:0}
+  .leg input{width:100%;font:500 13px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:5px;padding:6px 8px}
+  @media (max-width:640px){ .leg{grid-template-columns:60px 1fr 90px} .leg .hint{grid-column:1/-1} }
+
+  .meetcard{border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px;background:#fff}
+  .meetcard.done{border-left:4px solid var(--green)}
+  .meetcard.todo{border-left:4px solid var(--amber)}
+  .steps{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 12px}
+  .steps span{font-size:12px;font-weight:600;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:#fff}
+  .steps span.did{color:var(--green);border-color:#bfe3d2}
+  .steps span.cur{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--amber);background:#fff;border-radius:6px;padding:12px 14px;margin-bottom:16px}
+  .banner.open{border-left-color:var(--accent)}
+  .tag.v{background:#efe9fb;color:#5b3fa8}
+  .t th.ck,.t td.ck{width:34px;padding-right:0}
+  .t tr.picked td{background:#f3f8fd}
+  .t tr.multi td{background:#f8f5fe}
+  .t tr.multi td:first-child,.t tr.sess td:first-child{box-shadow:inset 4px 0 0 #7c5cc4}
+  .t tr.sess td{background:#fcfbff;font-size:13px;padding-top:5px;padding-bottom:5px;border-bottom-color:#efeaf8}
+  .sesslab{padding-left:14px;color:#5b3fa8;font-weight:500}
+  .bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--accent);border-radius:6px;padding:10px 12px;margin-bottom:12px}
+  .bulkbar .grp{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);border-left:1px solid var(--line);padding-left:8px}
+  .bulkbar input{width:46px;font:13px Inter;border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+  input.qe{font:13px Inter;border:1px solid #cfd6e0;border-radius:4px;padding:3px 6px;width:100%;min-width:70px;background:#fffef6}
+  .mono input.qe{width:62px;min-width:0;font:12px "JetBrains Mono",monospace;margin-right:2px}
+  input.qd{width:140px}
+  .sessstrip{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}
+  .sessstrip div{border:1px solid #ddd3f3;border-left:4px solid #7c5cc4;background:#fff;border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;font-size:12.5px}
+  .sessstrip span{color:var(--muted)}
+  .meetcard.multi{border-left-color:#7c5cc4 !important;background:#fdfcff}
+  .sessask{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+  .t tr.multi td b{color:#3f2a80}
+  .tchk{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:5px;padding:5px 8px;background:#fff}
+  .tm-in{width:64px;font:12.5px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+  .sessovr{display:flex;flex-direction:column;gap:3px}
+  .sessovr label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .sessovr select{font:12px Inter;border:1px solid var(--line);border-radius:4px;padding:2px 4px;width:105px}
+  .sessovr select.set{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tag.edited{outline:1.5px solid var(--accent);outline-offset:0}
+  .chart text{font:11px Inter;fill:var(--muted)}
+  .login{max-width:380px;margin:40px auto}
+</style>
+</head>
+<body>
+<div class="spike">THROWAWAY APP MOCKUP · made-up swimmers · nothing here is saved to a real server</div>
+<div class="top">
+  <div class="brand">Evergreen Boys Swim &amp; Dive<small>2027 season</small></div>
+  <div class="role">Viewing as
+    <select id="role">
+      <option value="coach">Coach (Steve)</option>
+      <option value="swimmer">Swimmer (Alex Moreno)</option>
+      <option value="invite">New swimmer opening an invite</option>
+    </select>
+  </div>
+</div>
+<div class="shell">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+// ---------------- data (made up) ----------------
+const EVENTS=['200 Free','200 IM','50 Free','100 Fly','100 Free','500 Free','100 Back','100 Breast'];
+const SW=[
+ ['Alex','Moreno','Sr','alex.m@example.com','active'],['Ben','Carter','Jr','bcarter@example.com','active'],
+ ['Chris','Hale','Sr','chale@example.com','active'],['Dylan','Park','Jr','dpark@example.com','active'],
+ ['Henry','Voss','Jr','hvoss@example.com','invited'],['Gabe','Lund','Fr','','none'],
+ ['Ivan','Ortiz','So','iortiz@example.com','active'],['Jack','Nolan','Fr','jnolan@example.com','invited'],
+ ['Felix','Grant','Sr','fgrant@example.com','active'],['Evan','Ross','So','eross@example.com','active'],
+ ['Liam','Becker','Sr','lbecker@example.com','active'],['Mason','Ford','Jr','mford@example.com','active'],
+ ['Noah','Kim','So','','none'],['Owen','Patel','Fr','opatel@example.com','active'],
+ ['Parker','Shaw','Jr','pshaw@example.com','active'],['Quinn','Walsh','Sr','qwalsh@example.com','active'],
+].map((a,i)=>({id:i+1,f:a[0],l:a[1],gr:a[2],email:a[3],acct:a[4]}));
+// Meets: every meet has one or more sessions. Multi-day / multi-session meets have several.
+const S=(day,label,release,warm,start)=>({day,label,release,warm,start});
+const MEETS=[
+ {id:1,name:'Green Mountain, Columbine',host:'Green Mountain',pool:'Green Mountain',opensISO:'2027-02-19',dueISO:'2027-02-24',status:'past',sessions:[S('2027-02-26','','2:00','3:00','4:00')]},
+ {id:2,name:"Home: D'Evelyn, Golden",host:'Evergreen',pool:'Wulf',opensISO:'2027-02-26',dueISO:'2027-03-03',status:'open',sessions:[S('2027-03-05','','2:30','3:00','4:00')]},
+ {id:3,name:'Littleton',host:'Littleton',pool:'Littleton',opensISO:'2027-03-01',dueISO:'2027-03-07',status:'open',sessions:[S('2027-03-09','','2:30','3:35','4:30')]},
+ {id:4,name:'Wheat Ridge, Golden',host:'Wheat Ridge',pool:'Wheat Ridge',opensISO:'2027-03-05',dueISO:'2027-03-10',status:'notyet',sessions:[S('2027-03-12','','2:00','2:30','4:00')]},
+ {id:5,name:'Relay Meet',host:"D'Evelyn",pool:'AAC',opensISO:'',dueISO:'2027-03-31',status:'notyet',sessions:[S('2027-04-03','','','12:00','1:15')]},
+ {id:6,name:'Jeffco Invite',host:'Valor',pool:'AAC',opensISO:'',dueISO:'2027-04-12',status:'notyet',sessions:[
+    S('2027-04-16','Diving prelims, semis, finals','','8:15','10:30'),S('2027-04-16','Swim prelims','All day','11:00','12:15'),S('2027-04-17','Swim finals','','1:00','2:15')]},
+ {id:7,name:'Jeffco League',host:'Green Mountain',pool:'AAC',opensISO:'',dueISO:'2027-04-26',status:'notyet',sessions:[
+    S('2027-04-30','Swim prelims','12:00','2:00','3:30'),S('2027-05-01','Diving prelims, semis, finals','','8:15','10:30'),S('2027-05-01','Swim finals','','2:00','3:30')]},
+ {id:8,name:'State',host:'CHSAA',pool:'VMAC',opensISO:'',dueISO:'2027-05-03',status:'notyet',sessions:[
+    S('2027-05-07','Swim prelims','All day','7:30','9:30'),S('2027-05-08','Diving prelims, semis, finals','','7:30','9:30'),S('2027-05-08','Swim finals','','3:00','5:00')]},
+];
+const TODAY='2026-12-02';
+// Coach-editable settings. **double stars** make text bold.
+const SETTINGS={
+  reqNote:"Enter requests for things you'd like to swim. Requests are **not** guaranteed, and are granted on a case-by-case basis.",
+  attendNote:"You're expected at the whole meet. Arriving late or leaving early is only for emergencies or conflicts you can't move. If that's you, give the time and the reason.",
+  reqPlaceholder:"Example: I'd like to swim the 500.",
+  openDays:7, dueDays:2, maxInd:2, maxTotal:4
+};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const fmtD=iso=>iso? new Date(iso+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',','') : '';
+const addDays=(iso,n)=>{ const d=new Date(iso+'T12:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+function derive(m){
+  const s0=m.sessions[0], last=m.sessions[m.sessions.length-1];
+  m.multi=m.sessions.length>1;
+  m.days=[...new Set(m.sessions.map(s=>s.day))].length;
+  m.date= m.days>1 ? `${fmtD(s0.day)} – ${fmtD(last.day)}` : fmtD(s0.day);
+  m.release=s0.release; m.warm=s0.warm; m.start=s0.start;
+  m.opens=fmtD(m.opensISO); m.due=fmtD(m.dueISO);
+}
+MEETS.forEach(derive);
+// availability: meetId -> swimmerId -> {s:{sessionIndex:'y'|'m'|'n'}, a:summary, req, coach, note}
+const AV={1:{},2:{},3:{}};
+const summarize=a=>{ const v=Object.values(a.s||{}); a.a= v.includes('y')?'y': v.includes('m')?'m': v.length?'n':undefined; return a; };
+const seed=(m,pairs)=>pairs.forEach(([id,a,req])=>AV[m][id]=summarize({s:{0:a},req:req||''}));
+
+seed(1,SW.map(s=>[s.id, s.id===10?'n':'y']));
+seed(2,[[1,'y'],[2,'y','500 free please'],[3,'y','50 and 100 free'],[4,'y','no backstroke'],[6,'y'],[7,'n','family trip'],[9,'y'],[10,'n','academics'],[11,'y'],[12,'y','dentist appt, there by 3:30'],[14,'y'],[15,'y'],[16,'y','no 500']]);
+seed(3,[[1,'y'],[3,'y'],[11,'n','work'],[16,'y']]);
+const ELIG={10:'Academics'};
+AV[2][4].note='Try him in the 200 IM soon'; AV[2][12].note='If late, swap out of medley';
+// times: best + history for Alex
+const BEST={1:{'200 Free':'1:52.40','200 IM':'2:05.31','50 Free':'23.90','100 Fly':'55.40','100 Free':'51.80','500 Free':'5:21.00','100 Back':'59.90','100 Breast':'1:06.20'}};
+const HIST=[ // Alex 100 Fly over seasons
+ {d:'Mar 2025',m:'Littleton',t:59.84},{d:'Apr 2025',m:'Jeffco Invite',t:58.10},{d:'May 2025',m:'League',t:57.42},
+ {d:'Feb 2026',m:'Green Mountain',t:57.90},{d:'Apr 2026',m:'Jeffco Invite',t:56.31},{d:'May 2026',m:'State',t:55.40}];
+const RELAY_SPLITS=[ // Alex relay history, * = hand time
+ {d:'Feb 26, 2027',m:'Green Mountain',ev:'200 Medley Relay',leg:'3 (fly)',t:'25.31*'},
+ {d:'Feb 26, 2027',m:'Green Mountain',ev:'400 Free Relay',leg:'1 (leadoff)',t:'51.94'},
+ {d:'May 8, 2026',m:'State',ev:'400 Free Relay',leg:'2',t:'50.88*'}];
+
+// every swim for Alex (made up): seconds, newest last
+const ALLTIMES=(function(){
+  const meets=[['Mar 11, 2025','Littleton'],['Mar 28, 2025','Ridge Rec'],['Apr 18, 2025','Jeffco Invite'],['May 2, 2025','League'],
+               ['Feb 27, 2026','Green Mountain'],['Mar 13, 2026','Wheat Ridge'],['Apr 17, 2026','Jeffco Invite'],['May 8, 2026','State'],['Feb 26, 2027','Green Mountain']];
+  const base={'200 Free':118.9,'200 IM':131.4,'50 Free':24.78,'100 Fly':59.84,'100 Free':54.1,'500 Free':338.2,'100 Back':63.4,'100 Breast':69.9};
+  const out={}; let seed=3; const rnd=()=>{seed=(seed*9301+49297)%233280; return seed/233280;};
+  Object.entries(base).forEach(([ev,t0])=>{ const rows=[]; let t=t0;
+    meets.forEach((m,i)=>{ if(rnd()<0.45) return; t=t*(1-0.012*rnd())+ (rnd()<0.25? t*0.01:0); rows.push({d:m[0],m:m[1],t:+t.toFixed(2),season:m[0].slice(-4)}); });
+    out[ev]=rows; });
+  return out;
+})();
+const fmtT=s=>{ const m=Math.floor(s/60), r=(s-m*60).toFixed(2); return m? m+':'+(s-m*60<10?'0':'')+r : r; };
+let timesSeason='all', timesEvent='all';
+let role='coach', route='meets', meetId=2, meetTab='avail';
+// ---------------- URLs: every screen has its own address, so Back works ----------------
+const PATHS={settings:'settings',meets:'meets',roster:'roster',times:'times',reports:'reports',imports:'files',mymeets:'me/meets',mytimes:'me/times',myprogress:'me/progress',invite:'invite'};
+const TABS={avail:'availability',entries:'entries',splits:'splits',details:'details'};
+function toHash(){ return '#/'+(route==='meet' ? `meets/${meetId}/${TABS[meetTab]}` : PATHS[route]||'meets'); }
+function fromHash(){
+  const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(p[0]==='meets' && p[1]){ role='coach'; route='meet'; meetId=+p[1]; meetTab=Object.keys(TABS).find(k=>TABS[k]===p[2])||'avail'; }
+  else if(p[0]==='me'){ role='swimmer'; route={meets:'mymeets',times:'mytimes',progress:'myprogress'}[p[1]]||'mymeets'; }
+  else if(p[0]==='invite'){ role='invite'; route='invite'; }
+  else { role='coach'; route=Object.keys(PATHS).find(k=>PATHS[k]===p[0])||'meets'; }
+  const sel=document.getElementById('role'); if(sel) sel.value=role;
+}
+const nav=()=>{ const h=toHash(); if(location.hash===h) render(); else location.hash=h; };
+window.addEventListener('hashchange',()=>{ fromHash(); render(); });
+
+// ---------------- helpers ----------------
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast'); e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),2200);};
+const name=s=>s.f+' '+s.l;
+const meet=id=>MEETS.find(m=>m.id===id);
+const avOf=(m,s)=>(AV[m]||{})[s]||{};
+function respStats(m){ const a=AV[m]||{}; let y=0,n=0,mb=0; SW.forEach(s=>{const v=(a[s.id]||{}).a; if(v==='y')y++; else if(v==='n')n++; else if(v==='m')mb++;}); return {y,n,mb,resp:y+n+mb,tot:SW.length}; }
+const statusTag=m=>m.status==='past'?'<span class="tag n">Done</span>':m.status==='open'?'<span class="tag b">Availability open</span>':m.status==='closed'?'<span class="tag a">Availability closed</span>':'<span class="tag n">Not opened</span>';
+const acctTag=a=>a==='active'?'<span class="tag g">Active</span>':a==='invited'?'<span class="tag a">Invite sent</span>':'<span class="tag n">No account</span>';
+const avTag=v=>v==='y'?'<span class="tag g">Available</span>':v==='n'?'<span class="tag r">Can\'t go</span>':v==='m'?'<span class="tag a">Maybe</span>':'<span class="tag n">No answer</span>';
+
+// ---------------- nav ----------------
+function renderNav(){
+  const items = role==='coach'
+   ? [['sec','Season'],['meets','Meets'],['roster','Roster & invites'],['sec','Data'],['times','Times'],['reports','Reports'],['sec','Files'],['imports','Import & export'],['sec','Team'],['settings','Settings']]
+   : role==='swimmer'
+   ? [['mymeets','My meets'],['mytimes','My times'],['myprogress','My progress']]
+   : [];
+  $('#nav').style.display = items.length?'':'none';
+  $('#nav').innerHTML = items.map(([k,l])=>k==='sec'?`<div class="sec">${l}</div>`:`<a href="${'#/'+PATHS[k]}" data-route="${k}" class="${route===k||(route==='meet'&&k==='meets')?'on':''}">${l}</a>`).join('');
+}
+
+// ---------------- coach screens ----------------
+const V={};
+let quickEdit=false; const picked=new Set();
+const ed=(m,field,val,i,type)=>quickEdit
+  ? `<input class="qe ${type==='date'?'qd':''}" type="${type||'text'}" value="${(val||'').replace(/"/g,'&quot;')}" data-edit="${m.id}|${field}|${i==null?'':i}">`
+  : (type==='date'? fmtD(val) : (val||'–'));
+function signupCell(m){
+  if(quickEdit) return ed(m,'opensISO',m.opensISO,null,'date');
+  if(m.status!=='notyet') return `Opened ${m.opens}`;
+  return m.opens ? `<span class="tag b">Opens ${m.opens}</span><div class="note">scheduled</div>` : `<button class="btn sm" data-act="openFromList" data-id="${m.id}">Open now</button>`;
+}
+function availCell(m){
+  const r=respStats(m.id), pct=Math.round(100*r.resp/r.tot);
+  return m.status==='notyet'?'<span class="note">Not open yet</span>':`<span class="bar"><i style="width:${pct}%"></i></span><span class="note">${r.resp}/${r.tot}</span>`;
+}
+const entCell=m=>m.status==='past'?'<span class="tag g">Exported</span>':m.id===2?'<span class="tag a">Draft</span>':'<span class="tag n">Not started</span>';
+const timesTxt=s=>`${s.release||'–'} / ${s.warm} / ${s.start}`;
+V.meets=()=>{
+  const n=picked.size;
+  const bulk = n ? `<div class="bulkbar"><b>${n} meet${n>1?'s':''} selected</b>
+     <button class="btn sm" data-act="bulkOpen">Open signups now</button>
+     <span class="grp">Open signups <input type="number" id="bOpen" value="${SETTINGS.openDays}" min="0"> days before <button class="btn sm" data-act="bulkSchedule">Apply</button></span>
+     <span class="grp">Answers due <input type="number" id="bDue" value="${SETTINGS.dueDays}" min="0"> days before <button class="btn sm" data-act="bulkDue">Apply</button></span>
+     <button class="btn sm" data-act="bulkClose">Close signups</button>
+     <button class="btn sm" data-act="bulkNone">Clear selection</button></div>` : '';
+  const allOn = n===MEETS.length;
+  const rows = MEETS.map(m=>{
+    const chk=`<td class="ck"><input type="checkbox" data-pick="${m.id}" ${picked.has(m.id)?'checked':''}></td>`;
+    if(!m.multi){
+      const s=m.sessions[0];
+      return `<tr class="click ${picked.has(m.id)?'picked':''}" data-meet="${m.id}">${chk}
+        <td><b>${quickEdit?ed(m,'day',s.day,0,'date'):m.date}</b></td>
+        <td>${ed(m,'name',m.name)}<div class="note">${statusTag(m)}</div></td><td>${ed(m,'pool',m.pool)}</td>
+        <td class="mono">${quickEdit?`${ed(m,'release',s.release,0)} ${ed(m,'warm',s.warm,0)} ${ed(m,'start',s.start,0)}`:timesTxt(s)}</td>
+        <td>${signupCell(m)}</td><td>${quickEdit?ed(m,'dueISO',m.dueISO,null,'date'):m.due}</td><td>${availCell(m)}</td><td>${entCell(m)}</td></tr>`;
+    }
+    let h=`<tr class="click multi ${picked.has(m.id)?'picked':''}" data-meet="${m.id}">${chk}
+      <td><b>${m.date}</b></td>
+      <td>${ed(m,'name',m.name)} <span class="tag v">${m.days>1?m.days+' days · ':''}${m.sessions.length} sessions</span><div class="note">${statusTag(m)}</div></td><td>${ed(m,'pool',m.pool)}</td>
+      <td class="note">${m.sessions.length} sessions below</td>
+      <td>${signupCell(m)}</td><td>${quickEdit?ed(m,'dueISO',m.dueISO,null,'date'):m.due}</td><td>${availCell(m)}</td><td>${entCell(m)}</td></tr>`;
+    m.sessions.forEach((s,i)=>{
+      h+=`<tr class="sess" data-meet="${m.id}"><td class="ck"></td><td>${quickEdit?ed(m,'day',s.day,i,'date'):fmtD(s.day)}</td>
+        <td colspan="2"><span class="sesslab">${quickEdit?ed(m,'label',s.label,i):s.label}</span></td>
+        <td class="mono">${quickEdit?`${ed(m,'release',s.release,i)} ${ed(m,'warm',s.warm,i)} ${ed(m,'start',s.start,i)}`:timesTxt(s)}</td><td colspan="4"></td></tr>`;
+    });
+    if(quickEdit) h+=`<tr class="sess"><td></td><td colspan="8"><button class="btn sm" data-act="addSession" data-id="${m.id}">+ Add session</button></td></tr>`;
+    return h;
+  }).join('');
+  return `<div class="between"><div><h1>Meets</h1><p class="sub">Tick meets to change several at once, or turn on quick edit to change dates and times right in the table.</p></div>
+    <div class="row"><button class="btn ${quickEdit?'pri':''}" data-act="quickEdit">${quickEdit?'Done editing':'Quick edit'}</button><button class="btn" data-act="importMeet">+ Add meet from events file</button></div></div>
+    ${bulk}
+    <div class="card scroll" style="padding:0"><table class="t meets">
+     <tr><th class="ck"><input type="checkbox" data-pickall ${allOn?'checked':''}></th><th>Date</th><th>Meet</th><th>Pool</th><th>Early release / warmup / start</th><th>Signups open</th><th>Due</th><th>Availability</th><th>Entries</th></tr>
+     ${rows}</table></div>
+    <div class="card"><h2>Calendar feed for sportsYou</h2><p class="note" style="margin-top:0">Paste this into sportsYou → team gear menu → Import External Calendar. Every session shows as its own calendar event and stays in sync.</p>
+    <div class="row"><input type="text" value="https://swimcoach.example/cal/evergreen-boys.ics" readonly style="max-width:420px"><button class="btn" data-act="copy" data-txt="feed">Copy</button></div></div>`;
+};
+
+V.meet=()=>{
+  const m=meet(meetId), r=respStats(m.id);
+  const tabs=[['avail','Availability'],['entries','Entries'],['splits','Hand splits'],['details','Meet details']];
+  let body='';
+  if(meetTab==='avail'){
+    body=`<div class="between" style="margin-bottom:12px"><div class="row"><span class="tag g">${r.y} available</span><span class="tag r">${r.n} can't go</span><span class="tag n">${r.tot-r.resp} no answer</span></div>
+      <div class="row"><button class="btn" data-act="announce">Copy sportsYou message</button><button class="btn" data-act="nudge">Email the ${r.tot-r.resp} who haven't answered</button></div></div>
+      <div id="announce" style="display:none" class="card"><label class="l">Paste into sportsYou</label><div class="msg" id="annText">Availability for ${m.name} (${m.date}) is open. Please answer by ${m.due}: https://swimcoach.example/m/${m.id}
+Warmup ${m.warm}, start ${m.start}${m.release?', early release '+m.release:''}.</div><div class="row" style="margin-top:8px"><button class="btn sm" data-act="copy" data-txt="ann">Copy text</button></div></div>
+      <div class="card scroll" style="padding:0"><table class="t"><tr><th>Swimmer</th><th>Their answer</th><th>Requests</th><th>Eligible</th><th>Coach override</th><th>Coach notes <span style="font-weight:500">(only you see these)</span></th></tr>
+      ${SW.map(s=>{const a=avOf(m.id,s.id); const eff=a.coach||a.a; return `<tr><td><b>${name(s)}</b> <span class="note">${s.gr}</span></td><td>${m.multi?sessTags(m,a):avTag(a.a)}</td><td>${a.req?a.req:'<span class="note">–</span>'}</td>
+        <td>${ELIG[s.id]?`<span class="tag r">${ELIG[s.id]}</span>`:'<span class="tag g">Yes</span>'}</td>
+        ${m.multi?sessOvr(m,s.id,a):`<td><select class="f" style="width:150px;padding:4px 6px" data-ovr="${s.id}"><option value="">Use their answer</option><option value="y" ${a.coach==='y'?'selected':''}>Available</option><option value="n" ${a.coach==='n'?'selected':''}>Not available</option></select>${a.coach?' <span class="tag b">edited</span>':''}</td>`}
+        <td style="min-width:220px"><input type="text" class="note-in" data-note="${s.id}" value="${(a.note||'').replace(/"/g,'&quot;')}" placeholder="Private note"></td></tr>`;}).join('')}
+      </table></div><p class="note">Coach notes stay private: swimmers never see them. In the real app they will also show next to the name in the entry grid. Their answers and your overrides feed the entry grid: anyone not available is greyed out and moved to the bottom, and their requests show next to their name.</p>`;
+  } else if(meetTab==='entries'){
+    body=`<div class="between" style="margin-bottom:10px"><p class="note" style="margin:0">${m.multi?'Entries are made once, for prelims. Finals come from prelims results.':'The entry grid from the earlier mockup, pre-filled with availability and requests.'}</p><button class="btn pri" data-act="export">Export entries for Team Manager</button></div>
+      <iframe class="grid" id="gridFrame"></iframe>`;
+  } else if(meetTab==='splits'){
+    const relays=[['200 Medley Relay','A',['Chris Hale','Dylan Park','Alex Moreno','Ben Carter'],['back','breast','fly','free']],
+                  ['200 Free Relay','A',['Dylan Park','Ben Carter','Henry Voss','Quinn Walsh'],['1','2','3','4']],
+                  ['400 Free Relay','A',['Alex Moreno','Henry Voss','Dylan Park','Liam Becker'],['1','2','3','4']]];
+    body=`<p class="note" style="margin-top:0">Enter splits after the meet, relay by relay in swim order. Legs 2–4 are saved as hand times (*) and only show in relay splits. The leadoff can count as an individual time if it was electronically timed.</p>
+      ${relays.map(([ev,T,sw,legs])=>`<div class="relay"><h3><span>${ev} · ${T} relay</span><span class="mono" style="color:var(--muted)">Official final: <input style="width:90px;font:inherit;border:1px solid var(--line);border-radius:4px;padding:2px 6px" placeholder="1:38.21"></span></h3>
+        ${sw.map((n,i)=>`<div class="leg"><span class="note">Leg ${legs[i]}</span><b>${n}</b><input placeholder="${i?'25.31':'26.88'}">
+        <span class="hint note">${i===0?'<label><input type="checkbox" checked> Counts as individual time</label>':'Saved as hand time *'}</span></div>`).join('')}</div>`).join('')}
+      <button class="btn pri" data-act="saveSplits">Save splits</button>`;
+  } else {
+    body=`<div class="grid2"><div class="card"><h2>From the events file</h2><table class="t">
+      <tr><td>Host</td><td>${m.host}</td></tr><tr><td>Pool</td><td>${m.pool}</td></tr>${m.sessions.map(x=>`<tr><td>${fmtD(x.day)}${x.label?' · '+x.label:''}</td><td class="mono">${timesTxt(x)}</td></tr>`).join('')}
+      <tr><td>Events</td><td>14 (2 JV)</td></tr><tr><td>Individual limit per event</td><td><input type="text" value="4" style="width:60px"></td></tr><tr><td>Relay teams per event</td><td><input type="text" value="4" style="width:60px"></td></tr></table></div>
+      <div class="card"><h2>For swimmers</h2><label class="l">Early release</label><input type="text" value="${m.release}"><div style="height:10px"></div>
+      <label class="l">Availability due</label><input type="text" value="${m.due}"><div style="height:10px"></div>
+      <label class="l">Note to swimmers</label><textarea>Bring team suits. Bus leaves at 2:15.</textarea></div></div>`;
+  }
+  return `<a href="#/meets" data-route="meets" class="note">← All meets</a>
+   <div class="between" style="margin-top:6px"><div><h1>${m.name}</h1>${m.multi?`<p class="sub">${m.date} · ${m.pool} <span class="tag v">${m.days} days · ${m.sessions.length} sessions</span></p>`:`<p class="sub">${m.date} · ${m.pool} · early release ${m.release||'none'} · warmup ${m.warm} · start ${m.start}</p>`}</div>${statusTag(m)}</div>
+   ${m.multi?`<div class="sessstrip">${m.sessions.map(x=>`<div><b>${fmtD(x.day)}</b><span>${x.label}</span><span class="mono">${timesTxt(x)}</span></div>`).join('')}</div>`:''}
+   ${lifecycle(m)}
+   <div class="tabs">${tabs.map(([k,l])=>`<a href="#/meets/${m.id}/${TABS[k]}" data-mtab="${k}" class="${meetTab===k?'on':''}">${l}</a>`).join('')}</div>${body}`;
+};
+
+function sessOvr(m,sid,a){
+  const c=a.coachS||{}; const short=l=>l.replace('Swim ','').replace('Diving prelims, semis, finals','Diving');
+  return `<td><div class="sessovr">${m.sessions.map((x,i)=>`<label><span>${fmtD(x.day).slice(0,3)} ${short(x.label)}</span><select data-ovr-s="${sid}|${i}" class="${c[i]?'set':''}"><option value="">Their answer</option><option value="y" ${c[i]==='y'?'selected':''}>Yes</option><option value="n" ${c[i]==='n'?'selected':''}>No</option></select></label>`).join('')}</div></td>`;
+}
+function sessTags(m,a){
+  const s=Object.assign({},a.s||{},a.coachS||{}); const ed=a.coachS||{}; const short=l=>l.replace('Swim ','').replace('Diving prelims, semis, finals','Diving');
+  return m.sessions.map((x,i)=>{ const v=s[i]; const c=v==='y'?'g':v==='n'?'r':v==='m'?'a':'n'; return `<span class="tag ${c} ${ed[i]?'edited':''}" title="${x.label}${ed[i]?' (changed by coach)':''}">${fmtD(x.day).slice(0,3)} ${short(x.label)}${v==='y'?' ✓':v==='n'?' ✗':''}${ed[i]?' ✎':''}</span>`; }).join(' ');
+}
+function lifecycle(m){
+  const steps=[['notyet','Set up'],['open','Availability open'],['closed','Availability closed'],['past','Done']];
+  const idx=steps.findIndex(s=>s[0]===m.status);
+  const strip=`<div class="steps">${steps.map((s,i)=>`<span class="${i<idx?'did':i===idx?'cur':''}">${i+1}. ${s[1]}</span>`).join('')}</div>`;
+  let act='';
+  if(m.status==='notyet') act=`<div class="banner"><div><b>Swimmers can't see this meet yet.</b><div class="note">Opening it shows the meet on every swimmer's "My meets" page and lets them answer.</div></div>
+     <div class="row"><label class="note">Open on <input type="text" value="${m.opens}" placeholder="pick a date" style="width:110px;margin-left:4px"></label><label class="note">Answers due <input type="text" value="${m.due}" style="width:120px;margin-left:4px"></label>
+     <label class="note"><input type="checkbox" checked> Email swimmers</label><button class="btn" data-act="schedule">Schedule</button><button class="btn pri" data-act="openMeet">Open now</button></div></div>`;
+  else if(m.status==='open') act=`<div class="banner open"><div><b>Open for answers until ${m.due}.</b><div class="note">It closes on its own at midnight that day. Swimmers can change their answer until then.</div></div>
+     <div class="row"><button class="btn" data-act="announce">Copy sportsYou message</button><button class="btn" data-act="closeMeet">Close now</button></div></div>`;
+  else if(m.status==='closed') act=`<div class="banner"><div><b>Closed.</b><div class="note">Swimmers can still see the meet, but changes come to you as late requests.</div></div><button class="btn" data-act="reopenMeet">Reopen</button></div>`;
+  return strip+act;
+}
+V.settings=()=>{
+  const preview=`<div class="meetcard todo" style="margin:0"><b>Example meet</b><div class="note">Fri Mar 5 · Wulf</div>
+    <div style="margin:12px 0"><label class="l">Will you be there?</label><div class="seg"><button class="y">Yes</button><button class="n">No</button></div></div>
+    <label class="l">Requests or notes for Coach</label>
+    ${SETTINGS.reqNote?`<p class="note" style="margin:0 0 4px">${rich(SETTINGS.reqNote)}</p>`:''}${SETTINGS.attendNote?`<p class="note" style="margin:0 0 6px">${rich(SETTINGS.attendNote)}</p>`:''}
+    <textarea placeholder="${esc(SETTINGS.reqPlaceholder)}" disabled></textarea></div>`;
+  return `<h1>Settings</h1><p class="sub">Team-wide settings. Changes apply right away.</p>
+  <div class="grid2">
+   <div class="card"><h2>Swimmer availability form</h2>
+    <label class="l">Note about requests</label><textarea data-setting="reqNote">${esc(SETTINGS.reqNote)}</textarea>
+    <div style="height:10px"></div><label class="l">Attendance policy</label><textarea data-setting="attendNote" style="min-height:80px">${esc(SETTINGS.attendNote)}</textarea>
+    <div style="height:10px"></div><label class="l">Example text inside the box</label><input type="text" data-setting="reqPlaceholder" value="${esc(SETTINGS.reqPlaceholder)}">
+    <p class="note">Put **double stars** around words to make them bold. Leave a box empty to hide it.</p></div>
+   <div class="card"><h2>What swimmers see</h2>${preview}</div>
+   <div class="card"><h2>Season defaults</h2>
+    <div class="row"><label class="note">Signups open <input type="number" data-setting="openDays" value="${SETTINGS.openDays}" style="width:56px"> days before a meet</label></div><div style="height:8px"></div>
+    <div class="row"><label class="note">Answers due <input type="number" data-setting="dueDays" value="${SETTINGS.dueDays}" style="width:56px"> days before a meet</label></div>
+    <p class="note">New meets use these, and they fill in the bulk actions on the Meets page. You can still change any single meet.</p></div>
+   <div class="card"><h2>Entry rules</h2>
+    <div class="row"><label class="note">Max individual events per swimmer <input type="number" data-setting="maxInd" value="${SETTINGS.maxInd}" style="width:56px"></label></div><div style="height:8px"></div>
+    <div class="row"><label class="note">Max total events per swimmer <input type="number" data-setting="maxTotal" value="${SETTINGS.maxTotal}" style="width:56px"></label></div>
+    <p class="note">The entry grid flags anyone over these. High school rules are 2 and 4.</p></div>
+  </div>`;
+};
+V.roster=()=>`
+  <div class="between"><div><h1>Roster &amp; invites</h1><p class="sub">Only you can invite. Swimmers pick their own password when they open the invite.</p></div>
+  <button class="btn" data-act="addSwimmer">+ Add swimmer</button></div>
+  <div class="card scroll" style="padding:0"><table class="t"><tr><th>Swimmer</th><th>Grade</th><th>Login email</th><th>Account</th><th></th></tr>
+  ${SW.map(s=>`<tr><td><b>${name(s)}</b></td><td>${s.gr}</td><td>${s.email?s.email:'<input type="email" placeholder="any email" style="max-width:220px" data-email="'+s.id+'">'}</td><td>${acctTag(s.acct)}</td>
+    <td style="text-align:right">${s.acct==='active'?'<button class="btn sm" data-act="disable" data-id="'+s.id+'">Turn off</button>':`<button class="btn sm pri" data-act="invite" data-id="${s.id}">${s.acct==='invited'?'Resend invite':'Send invite'}</button>`}</td></tr>`).join('')}
+  </table></div><p class="note">Version 2: parents get invited the same way and linked to one or more swimmers.</p>`;
+
+V.times=()=>`
+  <h1>Times</h1><p class="sub">Every time in the database: imported from Team Manager, plus every meet since. Hand splits are marked *.</p>
+  <div class="card"><div class="row"><select class="f" style="max-width:220px"><option>All swimmers</option>${SW.map(s=>`<option>${name(s)}</option>`).join('')}</select>
+  <select class="f" style="max-width:180px"><option>100 Fly</option>${EVENTS.map(e=>`<option>${e}</option>`).join('')}</select>
+  <select class="f" style="max-width:160px"><option>All seasons</option><option>2027</option><option>2026</option><option>2025</option></select>
+  <label class="note"><input type="checkbox" checked> Include relay splits</label></div></div>
+  <div class="card scroll" style="padding:0"><table class="t"><tr><th>#</th><th>Swimmer</th><th>Time</th><th>Meet</th><th>Date</th><th>Source</th></tr>
+  ${[['Alex Moreno','55.40','State','May 8, 2026','Meet results'],['Chris Hale','58.20','Jeffco Invite','Apr 17, 2026','Meet results'],['Alex Moreno','25.31*','Green Mountain','Feb 26, 2027','Relay split (fly, hand)'],['Ben Carter','1:01.03','League','May 1, 2026','Team Manager import'],['Dylan Park','1:02.10','Littleton','Mar 10, 2026','Team Manager import'],['Henry Voss','1:03.50','Wheat Ridge','Mar 13, 2026','Team Manager import']]
+    .map((r,i)=>`<tr><td class="note">${i+1}</td><td><b>${r[0]}</b></td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="note">${r[4]}</td></tr>`).join('')}
+  </table></div>`;
+
+V.reports=()=>`
+  <h1>Reports</h1><p class="sub">Built from the times database. Each can be printed or sent to swimmers.</p>
+  <div class="grid2">
+  ${[['Best times by swimmer','Every swimmer\'s best in each event, this season and all-time.'],['Season improvement','Time drops from each swimmer\'s first swim of the season to their best.'],
+     ['Meet recap','After a meet: best times, drops, and relay splits for everyone who swam.'],['Team top 10','Fastest 10 in each event, all-time or this season.'],
+     ['Relay planner','Best splits per stroke, to seed relays.'],['League rankings','Where your swimmers rank in 4A Jeffco (needs other teams\' results).']]
+    .map(([t,d])=>`<div class="card"><h2>${t}</h2><p class="note" style="margin-top:0">${d}</p><button class="btn sm">Open</button></div>`).join('')}
+  </div>`;
+
+V.imports=()=>`
+  <h1>Import &amp; export</h1><p class="sub">Files that move data in and out of the app.</p>
+  <div class="grid2">
+   <div class="card"><h2>Team Manager backup</h2><p class="note" style="margin-top:0">Catches the app up: roster plus every historical time. Run it once now, and again any time Team Manager has data the app doesn't.</p>
+    <div class="drop">Drop a Team Manager backup (.zip) here</div><p class="note">Last import: none yet</p></div>
+   <div class="card"><h2>Meet events file</h2><p class="note" style="margin-top:0">From the host team (Meet Manager). Creates the meet with its events, order and entry limits.</p>
+    <div class="drop">Drop a Meet Manager events file (.zip) here</div></div>
+   <div class="card"><h2>Meet results</h2><p class="note" style="margin-top:0">After a meet, load the results file so new times land in the database. Then add hand splits on the meet's Hand splits tab.</p>
+    <div class="drop">Drop a results file (.hy3 / .zip) here</div></div>
+   <div class="card"><h2>Entries for Team Manager</h2><p class="note" style="margin-top:0">Export a meet's entries, import them into Team Manager, and send them to the host the usual way.</p>
+    <select class="f" style="margin-bottom:8px">${MEETS.filter(m=>m.status!=='past').map(m=>`<option>${m.date} · ${m.name}</option>`).join('')}</select><button class="btn pri" data-act="export">Export entries file</button></div>
+  </div>`;
+
+// ---------------- swimmer screens ----------------
+const ME=1;
+V.mymeets=()=>{
+  const open=MEETS.filter(m=>m.status==='open'), later=MEETS.filter(m=>m.status==='notyet');
+  const seg=(id,i,v)=>`<div class="seg" data-seg="${id}:${i}"><button class="y ${v==='y'?'on':''}" data-v="y">Yes</button><button class="n ${v==='n'?'on':''}" data-v="n">No</button></div>`;
+  return `<h1>Hi Alex</h1><p class="sub">Tell Coach which meets you can make, and anything you want him to know.</p>
+  ${open.map(m=>{const a=avOf(m.id,ME); const s=a.s||{};
+    const ask = m.multi
+      ? `<label class="l">Which sessions will you be at?</label>${m.sessions.map((x,i)=>`<div class="sessask"><div><b>${fmtD(x.day)} · ${x.label}</b><div class="note">warmup ${x.warm}, start ${x.start}${x.release?' · early release '+x.release:''}</div></div>${seg(m.id,i,s[i])}</div>`).join('')}`
+      : `<label class="l">Will you be there?</label>${seg(m.id,0,s[0])}`;
+    return `<div class="meetcard ${m.multi?'multi':''} ${a.a?'done':'todo'}"><div class="between"><div><b>${m.name}</b> ${m.multi?`<span class="tag v">${m.days} days · ${m.sessions.length} sessions</span>`:''}
+      <div class="note">${m.date} · ${m.pool}${m.multi?'':` · warmup ${m.warm}, start ${m.start}${m.release?' · early release '+m.release:''}`}</div></div>
+    ${a.a?'<span class="tag g">Sent</span>':'<span class="tag a">Due '+m.due+'</span>'}</div>
+    <div style="margin:12px 0 12px">${ask}</div>
+    
+    <label class="l">Requests or notes for Coach</label>
+    ${SETTINGS.reqNote?`<p class="note" style="margin:0 0 4px">${rich(SETTINGS.reqNote)}</p>`:''}
+    ${SETTINGS.attendNote?`<p class="note" style="margin:0 0 6px">${rich(SETTINGS.attendNote)}</p>`:''}
+    <textarea data-req="${m.id}" placeholder="${esc(SETTINGS.reqPlaceholder)}">${a.req||''}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn pri sm" data-act="sendAv" data-id="${m.id}">${a.a?'Update':'Send'}</button>${a.coach?'<span class="note">Coach marked you '+(a.coach==='y'?'available':'not available')+'</span>':''}</div></div>`;}).join('')}
+  <h2 style="margin-top:22px">Later this season</h2>
+  <div class="card scroll" style="padding:0"><table class="t">${later.map(m=>`<tr class="${m.multi?'multi':''}"><td><b>${m.date}</b></td><td>${m.name} ${m.multi?`<span class="tag v">${m.sessions.length} sessions</span>`:''}</td><td class="note">${m.opens?'Opens '+m.opens:'Opens soon'}</td></tr>`).join('')}</table></div>`;
+};
+V.mytimes=()=>{
+  const evs=Object.keys(ALLTIMES).filter(e=>timesEvent==='all'||e===timesEvent);
+  const blocks=evs.map(ev=>{
+    const all=ALLTIMES[ev]; if(!all.length) return '';
+    const best=Math.min(...all.map(r=>r.t));
+    const rows=all.filter(r=>timesSeason==='all'||r.season===timesSeason).slice().reverse();
+    let prevBest=Infinity; const pb=new Set(); all.forEach((r,i)=>{ if(r.t<prevBest){ pb.add(i); prevBest=r.t; } });
+    return `<div class="card" style="padding:0"><div class="between" style="padding:12px 14px;border-bottom:1px solid var(--line)"><h2 style="margin:0">${ev}</h2><span>Best <b class="mono">${fmtT(best)}</b> <span class="note">· ${all.length} swims</span></span></div>
+      ${rows.length?`<table class="t"><tr><th>Date</th><th>Meet</th><th>Time</th><th></th></tr>${rows.map(r=>{ const i=all.indexOf(r); const isBest=r.t===best;
+        return `<tr><td>${r.d}</td><td>${r.m}</td><td class="mono" style="${isBest?'font-weight:700':''}">${fmtT(r.t)}</td><td>${isBest?'<span class="tag g">Best</span>':pb.has(i)&&i>0?'<span class="tag b">Was a best</span>':''}</td></tr>`;}).join('')}</table>`
+        :'<p class="note" style="padding:0 14px">No swims this season.</p>'}</div>`;
+  }).join('');
+  return `<h1>My times</h1><p class="sub">Every race you've swum, newest first. Your best in each event is in bold.</p>
+   <div class="row" style="margin-bottom:14px"><select class="f" style="max-width:180px" data-tfilter="event"><option value="all">All events</option>${Object.keys(ALLTIMES).map(e=>`<option ${timesEvent===e?'selected':''}>${e}</option>`).join('')}</select>
+   <select class="f" style="max-width:160px" data-tfilter="season"><option value="all">All seasons</option>${['2027','2026','2025'].map(y=>`<option ${timesSeason===y?'selected':''}>${y}</option>`).join('')}</select></div>
+   ${blocks}
+   <h2>Relay splits</h2><div class="card scroll" style="padding:0"><table class="t"><tr><th>Date</th><th>Meet</th><th>Relay</th><th>Leg</th><th>Split</th></tr>
+   ${RELAY_SPLITS.map(r=>`<tr><td>${r.d}</td><td>${r.m}</td><td>${r.ev}</td><td>${r.leg}</td><td class="mono">${r.t}</td></tr>`).join('')}</table>
+   <p class="note" style="padding:0 14px">* hand timed by a coach. Hand splits don't count as individual times.</p></div>`;
+};
+V.myprogress=()=>{
+  const W=620,H=260,P={l:58,r:16,t:16,b:52}, ts=HIST.map(h=>h.t), lo=Math.floor(Math.min(...ts))-1, hi=Math.ceil(Math.max(...ts))+1;
+  const x=i=>P.l+i*(W-P.l-P.r)/(HIST.length-1), y=t=>P.t+(t-lo)*(H-P.t-P.b)/(hi-lo);
+  let g=''; for(let v=lo; v<=hi; v++){ g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eceff3"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`; }
+  const pts=HIST.map((h,i)=>`${x(i)},${y(h.t)}`).join(' ');
+  const svg=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="100 Fly times by meet">${g}
+    <polyline points="${pts}" fill="none" stroke="#0b5fa5" stroke-width="2"/>
+    ${HIST.map((h,i)=>`<circle cx="${x(i)}" cy="${y(h.t)}" r="4" fill="#0b5fa5"/><text x="${x(i)}" y="${H-P.b+16}" text-anchor="middle">${h.d}</text>`).join('')}
+    <text x="${(P.l+W-P.r)/2}" y="${H-8}" text-anchor="middle" style="font-weight:600">Meet date</text>
+    <text transform="translate(14 ${(P.t+H-P.b)/2}) rotate(-90)" text-anchor="middle" style="font-weight:600">100 Fly time (seconds, lower is faster)</text></svg>`;
+  return `<h1>My progress</h1><p class="sub">How your times have dropped. Pick an event to see your history.</p>
+   <div class="card"><div class="between"><h2>100 Fly</h2><span class="tag g">4.44 seconds faster since March 2025</span></div>${svg}</div>
+   <div class="grid2">${[['200 IM','-6.12'],['100 Free','-2.30'],['50 Free','-0.88']].map(([e,d])=>`<div class="card"><h2>${e}</h2><span class="tag g">${d} s since 2025</span></div>`).join('')}</div>`;
+};
+
+// ---------------- invite screen ----------------
+V.invite=()=>`<div class="login card"><h1>Join Evergreen Boys Swim</h1><p class="sub">Coach Steve invited <b>jnolan@example.com</b> as <b>Jack Nolan</b>.</p>
+  <label class="l">Create a password</label><input type="password" placeholder="At least 10 characters"><div style="height:10px"></div>
+  <label class="l">Type it again</label><input type="password"><div style="height:14px"></div>
+  <button class="btn pri" style="width:100%;justify-content:center" data-act="joined">Create account</button>
+  <p class="note" style="margin-bottom:0">This link works once and expires in 7 days. Wrong person? Ask Coach to resend it.</p></div>`;
+
+// ---------------- render + events ----------------
+function render(){
+  renderNav();
+  if(role==='invite') route='invite';
+  $('#main').innerHTML=(V[route]||V.meets)();
+  const gf=document.getElementById('gridFrame');
+  if(gf) fetch('entry-grid.html').then(r=>r.text()).then(h=>{ gf.srcdoc=h.replace(/<span class="spike">[^<]*<\/span>/,''); });
+  window.scrollTo(0,0);
+}
+$('#role').addEventListener('change',e=>{ role=e.target.value; route= role==='coach'?'meets': role==='swimmer'?'mymeets':'invite'; nav(); });
+document.addEventListener('change',e=>{
+  const tf=e.target.closest('[data-tfilter]'); if(tf){ if(tf.dataset.tfilter==='event') timesEvent=tf.value; else timesSeason=tf.value; render(); return; }
+  const lt=e.target.closest('[data-late],[data-early]'); if(lt){ const k=lt.dataset.late?'late':'early'; const id=lt.dataset.late||lt.dataset.early; const cb=document.querySelector(`[data-${k}-on="${id}"]`); if(cb) cb.checked=!!lt.value; return; }
+  const st=e.target.closest('[data-setting]'); if(st){ const k=st.dataset.setting; SETTINGS[k]= st.type==='number' ? +st.value : st.value; render(); toast('Saved'); return; }
+  const edt=e.target.closest('[data-edit]'); if(edt){ const [id,f,i]=edt.dataset.edit.split('|'); const m=meet(+id); if(i!=='') m.sessions[+i][f]=edt.value; else m[f]=edt.value; derive(m); render(); toast('Saved'); return; }
+  const nt=e.target.closest('[data-note]'); if(nt){ const sid=+nt.dataset.note; AV[meetId]=AV[meetId]||{}; const a=AV[meetId][sid]=AV[meetId][sid]||{}; a.note=nt.value; toast('Note saved'); return; }
+  const os=e.target.closest('[data-ovr-s]'); if(os){ const [sid,i]=os.dataset.ovrS.split('|'); AV[meetId]=AV[meetId]||{}; const a=AV[meetId][sid]=AV[meetId][sid]||{}; a.coachS=a.coachS||{}; if(os.value) a.coachS[i]=os.value; else delete a.coachS[i]; render(); toast('Saved for that session'); return; }
+  const o=e.target.closest('[data-ovr]'); if(o){ const sid=+o.dataset.ovr; AV[meetId]=AV[meetId]||{}; const a=AV[meetId][sid]=AV[meetId][sid]||{}; a.coach=o.value||undefined; render(); toast('Saved. The entry grid uses this now.'); }
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const r=t.closest('[data-route]'); if(r){ e.preventDefault(); route=r.dataset.route; nav(); return; }
+  const ofl=t.closest('[data-act="openFromList"]'); if(ofl){ const m=meet(+ofl.dataset.id); m.status='open'; m.opensISO=TODAY; derive(m); AV[m.id]=AV[m.id]||{}; render(); toast('Open. Swimmers can see it now.'); return; }
+  const pk=t.closest('[data-pick]'); if(pk){ const id=+pk.dataset.pick; pk.checked?picked.add(id):picked.delete(id); render(); return; }
+  const pa=t.closest('[data-pickall]'); if(pa){ if(pa.checked) MEETS.forEach(m=>picked.add(m.id)); else picked.clear(); render(); return; }
+  if(t.closest('table.meets') && (quickEdit || t.closest('input,button,select,textarea'))) { if(!t.closest('[data-act]')) return; }
+  const mr=t.closest('[data-meet]'); if(mr){ meetId=+mr.dataset.meet; meetTab='avail'; route='meet'; nav(); return; }
+  const mt=t.closest('[data-mtab]'); if(mt){ e.preventDefault(); meetTab=mt.dataset.mtab; nav(); return; }
+  const sg=t.closest('[data-seg] button'); if(sg){ const box=sg.parentElement; box.querySelectorAll('button').forEach(b=>b.classList.remove('on')); sg.classList.add('on'); return; }
+  const a=t.closest('[data-act]'); if(!a) return;
+  const act=a.dataset.act;
+  if(act==='sendAv'){ const id=+a.dataset.id; const segs=[...document.querySelectorAll(`[data-seg^="${id}:"]`)];
+    const ans={}; segs.forEach(sg=>{ const on=sg.querySelector('.on'); if(on) ans[sg.dataset.seg.split(':')[1]]=on.dataset.v; });
+    if(Object.keys(ans).length<segs.length){ toast(segs.length>1?'Pick Yes or No for each session':'Pick Yes or No first'); return; }
+    AV[id]=AV[id]||{}; const cur=AV[id][ME]||{}; AV[id][ME]=summarize(Object.assign(cur,{s:ans, req:document.querySelector(`[data-req="${id}"]`).value})); render(); toast('Sent to Coach'); return; }
+  if(act==='announce'){ if(!$('#announce')){ meetTab='avail'; history.pushState(null,'',toHash()); render(); } const b=$('#announce'); b.style.display=b.style.display==='none'?'':'none'; return; }
+  if(act==='copy'){ toast('Copied'); return; }
+  if(act==='invite'){ const s=SW.find(x=>x.id===+a.dataset.id); const inp=document.querySelector(`[data-email="${s.id}"]`); if(inp){ if(!inp.value){ toast('Add an email first'); return; } s.email=inp.value; } s.acct='invited'; render(); toast('Invite sent to '+s.email); return; }
+  if(act==='disable'){ const s=SW.find(x=>x.id===+a.dataset.id); s.acct='none'; render(); toast(name(s)+'\'s login is off. Their times stay.'); return; }
+  if(act==='export'){ toast('Mockup: would download an entries file for Team Manager'); return; }
+  if(act==='saveSplits'){ toast('Splits saved. Legs 2–4 marked as hand times.'); return; }
+  if(act==='schedule'){ toast('Scheduled. It opens on its own that morning and emails swimmers.'); return; }
+  if(act==='openFromList'){ const m=meet(+a.dataset.id); m.status='open'; m.opensISO=TODAY; derive(m); AV[m.id]=AV[m.id]||{}; render(); toast('Open. Swimmers can see it now.'); return; }
+  if(act==='openMeet'){ const m=meet(meetId); m.status='open'; m.opensISO=TODAY; derive(m); AV[m.id]=AV[m.id]||{}; render(); toast('Open. Swimmers can see it now and got an email.'); return; }
+  if(act==='closeMeet'){ meet(meetId).status='closed'; render(); toast('Closed for answers'); return; }
+  if(act==='reopenMeet'){ meet(meetId).status='open'; render(); toast('Reopened'); return; }
+  if(act==='quickEdit'){ quickEdit=!quickEdit; render(); return; }
+  if(act==='addSession'){ const m=meet(+a.dataset.id); const l=m.sessions[m.sessions.length-1]; m.sessions.push(S(l.day,'New session','',l.warm,l.start)); derive(m); render(); return; }
+  if(act==='bulkNone'){ picked.clear(); render(); return; }
+  if(act==='bulkOpen'){ let n=0; picked.forEach(id=>{ const m=meet(id); if(m.status==='notyet'){ m.status='open'; m.opensISO=TODAY; derive(m); AV[m.id]=AV[m.id]||{}; n++; } }); render(); toast(n?`Opened ${n} meet${n>1?'s':''}`:'Those meets are already open'); return; }
+  if(act==='bulkSchedule'){ const d=+$('#bOpen').value||0; let n=0; picked.forEach(id=>{ const m=meet(id); if(m.status==='notyet'){ m.opensISO=addDays(m.sessions[0].day,-d); derive(m); n++; } }); render(); toast(`Scheduled ${n} meet${n===1?'':'s'} to open ${d} days before`); return; }
+  if(act==='bulkDue'){ const d=+$('#bDue').value||0; picked.forEach(id=>{ const m=meet(id); m.dueISO=addDays(m.sessions[0].day,-d); derive(m); }); render(); toast(`Answers due ${d} days before each meet`); return; }
+  if(act==='bulkClose'){ let n=0; picked.forEach(id=>{ const m=meet(id); if(m.status==='open'){ m.status='closed'; n++; } }); render(); toast(n?`Closed ${n}`:'None of those were open'); return; }
+  if(act==='nudge'){ toast('Mockup: would email a reminder'); return; }
+  if(act==='importMeet'){ toast('Mockup: would read a Meet Manager events file'); return; }
+  if(act==='addSwimmer'){ toast('Mockup: would open an add-swimmer form'); return; }
+  if(act==='joined'){ role='swimmer'; $('#role').value='swimmer'; route='mymeets'; nav(); toast('Account created'); return; }
+});
+if(location.hash) fromHash(); else history.replaceState(null,'',toHash());
+render();
+})();
+</script>
+</body>
+</html>
