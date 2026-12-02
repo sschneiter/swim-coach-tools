@@ -1,0 +1,5 @@
+[
+  { "kind": "swimmer", "id": "s_0", "color": "#F48FB1" },
+  { "kind": "swimmer", "id": "s_3", "color": "#A5D6A7" },
+  { "kind": "team",    "id": "t_1", "color": "#90CAF9" }
+]

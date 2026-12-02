@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Heat Sheet Helper</title>
+<style>
+  :root { color-scheme: light; --bg: #e2e8f0; --bar: #ffffff; --fg: #0f172a; --muted: #64748b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center;
+           justify-content: space-between; padding: 10px 16px; background: var(--bar);
+           border-bottom: 1px solid #cbd5e1; padding-top: max(10px, env(safe-area-inset-top)); }
+  header strong { font-size: 15px; }
+  .actions { display: flex; gap: 8px; }
+  a.btn, button.btn { font: inherit; font-size: 14px; border: 0; border-radius: 8px; padding: 8px 12px;
+           background: #1d4ed8; color: #fff; text-decoration: none; cursor: pointer; }
+  a.btn.secondary, button.btn.secondary { background: #e2e8f0; color: var(--fg); }
+  #pages { padding: 12px 8px 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  canvas { width: 100%; max-width: 900px; height: auto; background: #fff;
+           box-shadow: 0 1px 4px rgba(0,0,0,.2); border-radius: 2px; }
+  #status { text-align: center; color: var(--muted); padding: 32px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Heat Sheet Helper</strong>
+  <div class="actions">
+    <button class="btn secondary" id="share" hidden>Share</button>
+    <a class="btn" id="download" href="#">Download</a>
+  </div>
+</header>
+<div id="status">Loading your program…</div>
+<div id="pages"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  const status = document.getElementById('status');
+  const src = new URLSearchParams(location.search).get('src') || '';
+  // Only show this site's own PDFs.
+  if (!/^\/v1\/(result|clean)\/[A-Za-z0-9_]+(\?v=[A-Za-z0-9]+)?$/.test(src)) {
+    status.textContent = 'That link is not valid. Go back and try again.';
+    return;
+  }
+  const base = src.split('?')[0];
+  const dl = document.getElementById('download');
+  dl.href = base + '?download=1';
+
+  const share = document.getElementById('share');
+  if (navigator.share) {
+    share.hidden = false;
+    share.onclick = async () => {
+      try {
+        const blob = await (await fetch(base)).blob();
+        const file = new File([blob], base.includes('/clean/') ? 'meet-program.pdf' : 'highlighted-program.pdf',
+                              { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
+        else await navigator.share({ url: location.href });
+      } catch (_) { /* user cancelled */ }
+    };
+  }
+
+  function report(message, detail) {
+    try {
+      navigator.sendBeacon('/api/error', new Blob([JSON.stringify({ message, page: 'viewer', detail })],
+                                                  { type: 'application/json' }));
+    } catch (_) {}
+  }
+
+  if (!window.pdfjsLib) {  // viewer library blocked: fall back to the browser's own PDF handling
+    location.replace(base);
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  pdfjsLib.getDocument(base).promise.then(async (pdf) => {
+    status.remove();
+    const holder = document.getElementById('pages');
+    const scale = Math.min(3, Math.max(1.5, (window.devicePixelRatio || 1) * 1.25));
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.setAttribute('aria-label', `Page ${n}`);
+      holder.appendChild(canvas);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    }
+  }).catch((e) => {
+    status.textContent = 'This program has expired or could not be opened. Go back and highlight it again.';
+    report('Viewer could not open PDF', String(e && e.message || e));
+  });
+})();
+</script>
+</body>
+</html>

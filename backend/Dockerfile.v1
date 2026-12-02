@@ -1,0 +1,21 @@
+# Slim image for the v1 engine (no AI model, no billing). Used by Cloudflare Containers.
+# Photos and scanned programs are read with Google Cloud Vision (GOOGLE_VISION_SA_JSON).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /srv
+
+RUN pip install "fastapi>=0.115" "uvicorn>=0.30" "pymupdf>=1.24" "python-multipart>=0.0.9" "pydantic>=2.7" \
+    "pillow>=10" "pillow-heif>=0.16" "reportlab>=4" "google-auth>=2.30" "requests>=2.31"
+
+COPY app/__init__.py app/main_v1.py app/
+COPY app/routes/__init__.py app/routes/v1.py app/routes/
+COPY app/services/__init__.py app/services/layout.py app/services/finder.py app/services/painter.py app/services/
+COPY app/services/program_ocr/ app/services/program_ocr/
+COPY app/static/v1.html app/static/viewer.html app/static/
+
+RUN useradd -m appuser && chown -R appuser /srv
+USER appuser
+
+EXPOSE 8080
+CMD ["uvicorn", "app.main_v1:app", "--host", "0.0.0.0", "--port", "8080"]

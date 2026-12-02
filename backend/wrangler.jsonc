@@ -1,0 +1,32 @@
+{
+  // Cloudflare Worker + Container for the v1 highlighter.
+  // Deploy: npm run deploy   (runs the tests first; needs Docker running and Workers Paid plan)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "swim-highlighter",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "heatsheethelper.com", "custom_domain": true },
+    { "pattern": "www.heatsheethelper.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true },
+  // Usage stats and the error log (schema: worker/schema.sql).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "heat-sheet-helper", "database_id": "465f5b5e-caa0-44d4-aeb2-b26b79ba4a34" }
+  ],
+  "containers": [
+    {
+      "class_name": "SwimApp",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile.v1" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "class_name": "SwimApp", "name": "SWIM_APP" }]
+  },
+  "exports": {
+    "SwimApp": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/
+dist/
+build/
+*.pdf
+!backend/tests/fixtures/*.pdf
+/tmp/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.wrangler/
+
+# Google service account keys
+backend/secrets/
+
+# Generated output from photo2program runs
+photo2program/test-out/

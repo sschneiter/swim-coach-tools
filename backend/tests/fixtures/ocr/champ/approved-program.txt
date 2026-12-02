@@ -1,0 +1,1262 @@
+R|Event 15 Girls 8 & Under 100 SC Meter Medley Relay
+H|Heat 1 of 2 Finals|
+T|2|CHCC-CO|B|2:20.75|
+M|1) Michel, Anna 8|2) Pettyjohn, Scarlett 8
+M|3) Keeley, Caroline 7|4) Galbraith, Leighton 5
+T|3|PINE-RE|A|2:04.28|
+M|1) Farrell, Arden 8|2) Kosmach, Savannah 8
+M|3) Zarlengo, Eeva 8|4) Ray, Katherine 8
+T|4|RHCC-CO|B|2:18.68|
+M|1) Miller, Lilia 7|2) Weiland, Leighton 6
+M|3) Rickert, Madeleine 6|4) Lodge, Aiden 5
+H|Heat 2 of 2 Finals|
+T|1|RHCC-CO|A|2:02.91|
+M|1) Lodge, Sawyer 7|2) Dean, Charley 8
+M|3) Deol, Iris 7|4) Lyborg, Ava 7
+T|2|MVCCM-FO|A|1:57.53|
+M|1) Thornton, Exene 8|2) Richard, Wren 8
+M|3) Keslosky, Anna 8|4) Dillon, Ella 8
+T|3|VCS-RM|A|1:45.01|
+M|1) Wells, Vivienne 8|2) Landini, Valentina 8
+M|3) Nourse, Bowen 8|4) Pietsch, Millie 8
+T|4|CCC-CO|A|1:53.68|
+M|1) Ingalls, Eleanor 7|2) Markley, Maggie 8
+M|3) Nickell, Avery 8|4) Raemdonck, Stayton 8
+T|5|CHCC-CO|A|2:00.02|
+M|1) Conn, Cameron 6|2) Galbraith, Grace 7
+M|3) Haskell, Bailey 7|4) Levy, Claire 8
+R|Event 16 Boys 8 & Under 100 SC Meter Medley Relay
+H|Heat 1 of 1 Finals|
+T|1|PINE-RE|A|2:17.04|
+M|1) McNerney, Rory 8|2) Criddle, Dax 7
+M|3) Erreca, Ben 8|4) Zarlengo, X 8
+T|2|RHCC-CO|A|2:04.96|
+M|1) Kackley, James 8|2) Simbric, Nolan 8
+M|3) Turner, Frankie 7|4) Bulger, JJ 7
+T|3|MVCCM-FO|A|1:45.36|
+M|1) Ake, Deacon 8|2) Klein, Gray 8
+M|3) Daugherty, Merit 7|4) Kane, Everett 7
+T|4|CHCC-CO|A|1:50.13|
+M|1) Samek, Jude 8|2) Marsico, Smith 8
+M|3) Mischell, Jimmy 8|4) Gallacher, Cormac 8
+T|5|VCS-RM|A|2:05.53|
+M|1) McMurtry, Weston 7|2) Walker, Bear 8
+M|3) Cashman, Joe 8|4) Ardison, Luke 8
+T|6|RHCC-CO|B|2:19.48|
+M|1) Kellenberger, Jackson 8|2) Schillinger, Reynolds 6
+M|3) Berumen, Burke 7|4) Mansfield, Teddy 7
+R|Event 17 Girls 9-10 200 SC Meter Medley Relay
+H|Heat 1 of 1 Finals|
+T|1|RHCC-CO|A|3:38.20|
+M|1) Irwin, Hadley 10|2) Weiland, Lainey 10
+M|3) Marsh, Charlotte 9|4) Schillinger, Everly 9
+T|2|MVCCM-FO|B|3:17.67|
+M|1) Bridges, Ellyson 10|2) Lane, Emily 10
+M|3) Showalter, Nora 9|4) Weaver, Campbell 10
+T|3|MVCCM-FO|A|3:02.35|
+M|1) Thornton, Dash 10|2) Lane, Brooklyn 9
+M|3) Weaver, Emmy 10|4) Kane, Easley 9
+T|4|CCC-CO|A|3:10.23|
+M|1) Schmahl, Kaylie 9|2) Henrichs, Sorelle 10
+M|3) Mersfelder, Juliet 10|4) Parisi, Francisca 10
+T|5|CHCC-CO|A|3:22.51|
+M|1) Neary, Victoria 10|2) Balakas, Ellie 9
+M|3) Buckley, Maggie 10|4) Koelbel, Reagan 9
+T|6|VCS-RM|A|3:54.02|
+M|1) Holmes, Tessa 9|2) Pietsch, McKenna 10
+M|3) Nourse, Winslow 10|4) Castelo, Evelyn 9
+R|Event 18 Boys 9-10 200 SC Meter Medley Relay
+H|Heat 1 of 1 Finals|
+T|1|VCS-RM|B|4:13.49|
+M|1) Walker, Mac 10|2) McMurtry, Hudson 9
+M|3) Spindler, Gabriel 10|4) Dailey, Peter 10
+T|2|PINE-RE|A|3:26.27|
+M|1) Ray, Liam 10|2) Eby, Luke 10
+M|3) Foster, Aaden 10|4) Canny, Frankie 9
+T|3|VCS-RM|A|3:22.20|
+M|1) Polack, George 10|2) Cashman, Lee 10
+M|3) Rafanelli, Enzo 10|4) Grant, Cal 10
+T|4|CHCC-CO|A|3:24.21|
+M|1) Mischell, Thomas 10|2) Loeffler, Preston 10
+M|3) Haskell, Chip 10|4) Sheehy, Charlie 9
+T|5|RHCC-CO|A|3:45.82|
+M|1) Spears, Gunner 9|2) Mansfield, Patrick 9
+M|3) Vedra, Jake 9|4) Berumen, Blake 9
+R|Event 19 Girls 11-12 200 SC Meter Medley Relay
+H|Heat 1 of 2 Finals|
+T|2|PINE-RE|A|NT|
+M|1) Canny, Eve 12|2) Ahnen, June 12
+M|3) Eby, Anabel 12|4) McClain, Kenzie 11
+T|3|CCC-CO|B|3:01.78|
+M|1) Maley, Vivian 12|2) Rankin, Kate 12
+M|3) Mersfelder, Olivia 12|4) Day, Kiersten 11
+T|4|CCC-CO|C|3:23.73|
+M|1) Audiss, Emily 11|2) Cerise, Siena 11
+M|3) Sonenstein, Gretchen 11|4) Keepers, Kyndall 11
+H|Heat 2 of 2 Finals|
+T|1|CHCC-CO|A|2:57.90|
+M|1) McColgan, Katie 11|2) Muller, Londyn 12
+M|3) Byers, Brooke 11|4) Wickliff, Piper 11
+T|2|RHCC-CO|A|2:53.11|
+M|1) Marsh, Maxy 11|2) Turner, Charlie 11
+M|3) Magner, Marian 12|4) Berumen, Collins 11
+T|3|VCS-RM|A|2:43.56|
+M|1) Grant, Elea 12|2) Rollert, Francesca 12
+M|3) Williams, Brooke 12|4) Kim-Herbert, Sia 12
+T|4|CCC-CO|A|2:52.22|
+M|1) Penza, Zoe 11|2) Bothwell, Ryan 12
+M|3) Vandivere, Rebecca 12|4) Day, Kendall 11
+T|5|MVCCM-FO|A|2:54.26|
+M|1) Sangster, Allie 12|2) Kemery, Tessa 11
+M|3) Daugherty, Montana 12|4) Sitchler, Ellie 11
+T|6|VCS-RM|B|3:00.12|
+M|1) Spindler, Amelia 12|2) Elder, Claire 11
+M|3) Steele, Skye 11|4) Ardison, Hadley 11
+R|Event 20 Boys 11-12 200 SC Meter Medley Relay
+H|Heat 1 of 2 Finals|
+T|2|PINE-RE|A|NT|
+M|1) Ward, Harry 11|2) Carroll, Graham 11
+M|3) Canny, Teddy 11|4) Carroll, Beau 9
+T|3|MVCCM-FO|A|3:18.01|
+M|1) Milner, Luke 11|2) Bridges, Kenneth 11
+M|3) Aguiar, Zak 11|4) Emanuel, Spencer 12
+T|4|VCS-RM|B|3:18.85|
+M|1) Walker, Harry 12|2) Weaver, Elliott 11
+M|3) Walker, Owen 11|4) Winn, Owen 11
+H|Heat 2 of 2 Finals|
+T|2|RHCC-CO|A|2:51.41|
+M|1) Simbric, Brody 11|2) Vedra, Luke 11
+M|3) Clemens, Cooper 12|4) Dean, Hayes 11
+T|3|CHCC-CO|A|2:36.43|
+M|1) Reberry, Dylan 12|2) Flavin, Rowan 12
+M|3) Loeffler, Lincoln 12|4) Lercara, Linus 11
+T|4|VCS-RM|A|2:47.47|
+M|1) Duplessis, Luc 12|2) Rafanelli, Leo 12
+M|3) Polack, Ford 11|4) Pietsch, Wyatt 11
+T|5|CCC-CO|A|3:17.91|
+M|1) Jaccaud, Teddy 11|2) Dover, Miles 11
+M|3) Henrichs, Owen 12|4) Plummer, Ryan 11
+R|Event 21 Girls 13-18 200 SC Meter Medley Relay
+H|Heat 1 of 2 Finals|
+T|2|RHCC-CO|A|3:07.28|
+M|1) Pomerenke, Susan 11|2) Jones, Charlotte 16
+M|3) Berumen, Karalina 13|4) Mullinix, Corinne 15
+T|3|VCS-RM|A|2:43.99|
+M|1) Sznewajs, Maeve 15|2) Kovalak, Maya 15
+M|3) Sznewajs, Ella 16|4) Howell, Kennedy 13
+T|4|MVCCM-FO|B|2:57.92|
+M|1) Hammond, Annie 15|2) Clark, Keighan 13
+M|3) Aguiar, Alina 13|4) Aldrich, Bitsy 14
+H|Heat 2 of 2 Finals|
+T|2|CHCC-CO|A|2:21.48|
+M|1) Hunt, Taylor 14|2) Engles, Lucy 14
+M|3) Hunt, Kayla 15|4) Byers, Reece 14
+T|3|CCC-CO|A|2:18.23|
+M|1) Sedbrook, Ellie 17|2) Blanding, Ruby 17
+M|3) Macaulay, Ann Marie 17|4) Macaulay, Emily 14
+T|4|MVCCM-FO|A|2:18.92|
+M|1) Sung, Elsa 15|2) Sung, Eva 17
+M|3) Silleck, Mira 15|4) Bridges, Ashlynn 13
+T|5|PINE-RE|A|2:26.00|
+M|1) Carroll, Grace 17|2) Eby, Reagan 16
+M|3) Oslick, Genevieve 17|4) Keever, Logan 16
+R|Event 22 Boys 13-18 200 SC Meter Medley Relay
+H|Heat 1 of 1 Finals|
+T|2|CHCC-CO|A|2:15.15|
+M|1) Flavin, Callum 14|2) Muller, Caden 16
+M|3) Clevenger, Charlie 13|4) Wickliff, Connor 14
+T|3|VCS-RM|A|2:06.99|
+M|1) Steele, Grant 17|2) Steele, Simon 15
+M|3) Kim-Herbert, Grayson 15|4) Fleischer, Charlie 17
+T|4|MVCCM-FO|A|2:08.85|
+M|1) Sitchler, Isaac 15|2) Howe, Oliver 16
+M|3) Howe, Asher 15|4) Howe, Connor 18
+T|5|VCS-RM|B|2:30.99|
+M|1) Serafin, Drew 15|2) Walker, Graham 13
+M|3) Dayton, Sam 13|4) Mussoline, Michael 13
+E|Event 23 Girls 8 & Under 25 SC Meter Freestyle
+S|22.00|AS
+S|24.00|DIV1
+H|Heat 1 of 4 Finals|
+L|2|Conn, Cameron|6|CHCC-CO|30.26|
+L|3|Keeley, Caroline|7|CHCC-CO|26.81|
+L|4|Keslosky, Anna|8|MVCCM-FO|29.01|
+H|Heat 2 of 4 Finals|
+L|2|Sangster, Joanna|8|MVCCM-FO|26.56|
+L|3|Hopper, Evelyn|7|CCC-CO|25.33|
+L|4|Ingalls, Eleanor|7|CCC-CO|26.27|
+L|5|Ray, Katherine|8|PINE-RE|26.70|
+H|Heat 3 of 4 Finals|
+L|1|Dillon, Ella|8|MVCCM-FO|24.72|
+L|2|Nourse, Bowen|8|VCS-RM|24.01|
+L|3|Nickell, Avery|8|CCC-CO|23.97|DIV1
+L|4|Lodge, Sawyer|7|RHCC-CO|24.00|BDIV1
+L|5|Landini, Valentina|8|VCS-RM|24.45|
+L|6|Michel, Anna|8|CHCC-CO|25.30|
+H|Heat 4 of 4 Finals|
+L|1|Pettyjohn, Scarlett|8|CHCC-CO|23.92|DIV1
+L|2|Kosmach, Savannah|8|PINE-RE|23.40|DIV1
+L|3|Pietsch, Millie|8|VCS-RM|21.82|AS
+L|4|Thornton, Exene|8|MVCCM-FO|23.25|DIV1
+L|5|Levy, Claire|8|CHCC-CO|23.58|DIV1
+L|6|Wells, Vivienne|8|VCS-RM|23.96|DIV1
+E|Event 24 Boys 8 & Under 25 SC Meter Freestyle
+S|22.00|AS
+S|24.00|DIV1
+H|Heat 1 of 4 Finals|
+L|2|Stallworthy, Maxwell|8|VCS-RM|33.70|
+L|3|McMurtry, Weston|7|VCS-RM|29.06|
+L|4|McNerney, Rory|8|PINE-RE|29.06|
+H|Heat 2 of 4 Finals|
+L|2|Walker, Bear|8|VCS-RM|26.71|
+L|3|Samek, Jude|8|CHCC-CO|26.14|
+L|4|Klein, Gray|8|MVCCM-FO|26.23|
+L|5|Stasiowski, Owen|8|VCS-RM|28.50|
+H|Heat 3 of 4 Finals|
+L|1|Gallacher, Cormac|8|CHCC-CO|24.28|
+L|2|Kellenberger, Jackson|8|RHCC-CO|24.00|BDIV1
+L|3|Mansfield, Teddy|7|RHCC-CO|24.00|BDIV1
+L|4|Kackley, James|8|RHCC-CO|24.00|BDIV1
+L|5|Criddle, Dax|7|PINE-RE|24.25|
+L|6|Ake, Deacon|8|MVCCM-FO|24.82|
+H|Heat 4 of 4 Finals|
+L|1|Weaver, Bentley|8|VCS-RM|23.29|DIV1
+L|2|Marsico, Smith|8|CHCC-CO|21.48|AS
+L|3|Daugherty, Merit|7|MVCCM-FO|20.43|AS
+L|4|Dover, Gus|8|CCC-CO|20.64|AS
+L|5|Zarlengo, X|8|PINE-RE|23.25|DIV1
+L|6|Simbric, Nolan|8|RHCC-CO|24.00|BDIV1
+E|Event 25 Girls 9-10 50 SC Meter Freestyle
+S|42.00|AS
+S|45.50|DIV1
+H|Heat 1 of 4 Finals|
+L|2|Holmes, Tessa|9|VCS-RM|48.37|
+L|3|Sonenstein, Kate|9|CCC-CO|46.72|
+L|4|Schmahl, Kaylie|9|CCC-CO|46.94|
+H|Heat 2 of 4 Finals|
+L|1|Lane, Emily|10|MVCCM-FO|45.88|
+L|2|Weiland, Lainey|10|RHCC-CO|45.50|BDIV1
+L|3|Trepka, Joanna|9|PINE-RE|44.61|DIV1
+L|4|Balakas, Ellie|9|CHCC-CO|44.77|DIV1
+L|5|Whittaker, Clara|10|CCC-CO|45.79|
+H|Heat 3 of 4 Finals|
+L|1|McAffee, Grace|10|MVCCM-FO|41.90|AS
+L|2|Irwin, Hadley|10|RHCC-CO|41.54|AS
+L|3|Weaver, Campbell|10|MVCCM-FO|40.39|AS
+L|4|Mersfelder, Juliet|10|CCC-CO|40.43|AS
+L|5|Goldstein, Lee|9|CCC-CO|41.64|AS
+L|6|Kirsch, Natalie|9|MVCCM-FO|43.25|DIV1
+H|Heat 4 of 4 Finals|
+L|1|Nourse, Winslow|10|VCS-RM|39.62|AS
+L|2|Kane, Easley|9|MVCCM-FO|39.46|AS
+L|3|Miller, Reese|10|PINE-RE|34.72|AS
+L|4|Neary, Victoria|10|CHCC-CO|36.15|AS
+L|5|Thornton, Dash|10|MVCCM-FO|39.50|AS
+L|6|Pietsch, McKenna|10|VCS-RM|40.21|AS
+E|Event 26 Boys 9-10 50 SC Meter Freestyle
+S|42.00|AS
+S|45.50|DIV1
+H|Heat 1 of 3 Finals|
+L|2|Walker, Mac|10|VCS-RM|54.65|
+L|3|Dailey, Peter|10|VCS-RM|49.82|
+L|4|Eby, Luke|10|PINE-RE|51.70|
+H|Heat 2 of 3 Finals|
+L|2|Vedra, Jake|9|RHCC-CO|45.50|BDIV1
+L|3|Berumen, Blake|9|RHCC-CO|45.50|BDIV1
+L|4|Mansfield, Patrick|9|RHCC-CO|45.50|BDIV1
+L|5|Spindler, Gabriel|10|VCS-RM|47.42|
+H|Heat 3 of 3 Finals|
+L|1|Ray, Liam|10|PINE-RE|43.72|DIV1
+L|2|Canny, Frankie|9|PINE-RE|41.09|AS
+L|3|Loeffler, Preston|10|CHCC-CO|37.80|AS
+L|4|Polack, George|10|VCS-RM|40.58|AS
+L|5|Grant, Cal|10|VCS-RM|41.47|AS
+L|6|Sheehy, Charlie|9|CHCC-CO|44.73|DIV1
+E|Event 27 Girls 11-12 50 SC Meter Freestyle
+S|37.00|AS
+S|40.50|DIV1
+H|Heat 1 of 4 Finals|
+L|1|Cerise, Siena|11|CCC-CO|47.02|
+L|2|Audiss, Emily|11|CCC-CO|44.74|
+L|3|Rankin, Kate|12|CCC-CO|42.10|
+L|4|Keepers, Kyndall|11|CCC-CO|43.60|
+L|5|McColgan, Katie|11|CHCC-CO|45.08|
+H|Heat 2 of 4 Finals|
+L|1|Elder, Claire|11|VCS-RM|41.41|
+L|2|Pomerenke, Susan|11|RHCC-CO|40.50|BDIV1
+L|3|Ponting, Emery|11|RHCC-CO|40.26|DIV1
+L|4|Koelbel, Harper|11|CHCC-CO|40.39|DIV1
+L|5|Turner, Charlie|11|RHCC-CO|40.50|BDIV1
+L|6|Haley, Lola|12|VCS-RM|41.45|
+H|Heat 3 of 4 Finals|
+L|1|Ardison, Hadley|11|VCS-RM|39.27|DIV1
+L|2|Penza, Zoe|11|CCC-CO|38.78|DIV1
+L|3|Spindler, Amelia|12|VCS-RM|37.75|DIV1
+L|4|Bothwell, Ryan|12|CCC-CO|38.10|DIV1
+L|5|Mersfelder, Olivia|12|CCC-CO|39.15|DIV1
+L|6|Wickliff, Piper|11|CHCC-CO|39.54|DIV1
+H|Heat 4 of 4 Finals|
+L|1|Sitchler, Ellie|11|MVCCM-FO|37.50|DIV1
+L|2|Muller, Londyn|12|CHCC-CO|36.71|AS
+L|3|Byers, Brooke|11|CHCC-CO|32.85|AS
+L|4|Daugherty, Montana|12|MVCCM-FO|33.20|AS
+L|5|Kim-Herbert, Sia|12|VCS-RM|37.34|DIV1
+L|6|Berumen, Collins|11|RHCC-CO|37.70|DIV1
+E|Event 28 Boys 11-12 50 SC Meter Freestyle
+S|37.00|AS
+S|45.50|DIV1
+H|Heat 1 of 5 Finals|
+L|2|Langefels, Ethan|12|CCC-CO|48.32|
+L|3|Stallworthy, Harrison|12|VCS-RM|47.55|
+L|4|Bridges, Kenneth|11|MVCCM-FO|48.08|
+H|Heat 2 of 5 Finals|
+L|2|Jaccaud, Teddy|11|CCC-CO|44.88|DIV1
+L|3|Carroll, Graham|11|PINE-RE|43.17|DIV1
+L|4|Dover, Miles|11|CCC-CO|43.86|DIV1
+L|5|Ruthven, Britton|11|RHCC-CO|45.50|BDIV1
+H|Heat 3 of 5 Finals|
+L|1|Lercara, Linus|11|CHCC-CO|41.89|DIV1
+L|2|Hensley, Gavin|11|RHCC-CO|41.44|DIV1
+L|3|Walker, Owen|11|VCS-RM|41.06|DIV1
+L|4|Vedra, Luke|11|RHCC-CO|41.20|DIV1
+L|5|Ward, Harry|11|PINE-RE|41.54|DIV1
+L|6|Canny, Teddy|11|PINE-RE|42.88|DIV1
+H|Heat 4 of 5 Finals|
+L|1|Simbric, Brody|11|RHCC-CO|40.14|DIV1
+L|2|Walker, Harry|12|VCS-RM|40.07|DIV1
+L|3|Duplessis, Luc|12|VCS-RM|38.41|DIV1
+L|4|Winn, Owen|11|VCS-RM|39.56|DIV1
+L|5|Rafanelli, Leo|12|VCS-RM|40.12|DIV1
+L|6|Dean, Hayes|11|RHCC-CO|40.74|DIV1
+H|Heat 5 of 5 Finals|
+L|1|Weaver, Elliott|11|VCS-RM|37.94|DIV1
+L|2|Polack, Ford|11|VCS-RM|34.39|AS
+L|3|Flavin, Rowan|12|CHCC-CO|31.60|AS
+L|4|Emanuel, Spencer|12|MVCCM-FO|33.62|AS
+L|5|Pietsch, Wyatt|11|VCS-RM|37.72|DIV1
+L|6|Plummer, Ryan|11|CCC-CO|38.32|DIV1
+E|Event 29 Girls 13-14 50 SC Meter Freestyle
+S|34.50|AS
+H|Heat 1 of 2 Finals|
+L|2|Sznewajs, Annie|13|VCS-RM|41.19|
+L|3|Engles, Lucy|14|CHCC-CO|36.93|
+L|4|Aldrich, Bitsy|14|MVCCM-FO|38.31|
+H|Heat 2 of 2 Finals|
+L|1|Berumen, Karalina|13|RHCC-CO|35.85|
+L|2|Clark, Keighan|13|MVCCM-FO|33.23|AS
+L|3|Byers, Reece|14|CHCC-CO|30.02|AS
+L|4|Bridges, Ashlynn|13|MVCCM-FO|30.99|AS
+L|5|McClain, Reagan|14|PINE-RE|35.79|
+E|Event 30 Boys 13-14 50 SC Meter Freestyle
+S|34.50|AS
+H|Heat 1 of 2 Finals|
+L|2|Pomerenke, Michael|13|RHCC-CO|43.08|
+L|3|Stallworthy, Jack|14|VCS-RM|34.77|
+L|4|Duplessis, Derek|13|VCS-RM|34.78|
+H|Heat 2 of 2 Finals|
+L|1|Mussoline, Michael|13|VCS-RM|33.31|AS
+L|2|Mullinix, Reid|13|RHCC-CO|32.86|AS
+L|3|Flavin, Callum|14|CHCC-CO|27.83|AS
+L|4|Wickliff, Connor|14|CHCC-CO|32.40|AS
+L|5|Dayton, Sam|13|VCS-RM|33.31|AS
+L|6|Penza, Colter|13|CCC-CO|33.91|AS
+E|Event 31 Girls 15-18 50 SC Meter Freestyle
+S|33.00|AS
+H|Heat 1 of 3 Finals|
+L|2|Jones, Charlotte|16|RHCC-CO|40.23|
+L|3|Sznewajs, Maeve|15|VCS-RM|37.92|
+L|4|Mullinix, Corinne|15|RHCC-CO|40.01|
+L|5|Fedorowicz, Mimi|16|CHCC-CO|44.63|
+H|Heat 2 of 3 Finals|
+L|1|Hammond, Annie|15|MVCCM-FO|33.92|
+L|2|Eby, Reagan|16|PINE-RE|33.21|
+L|3|Carroll, Grace|17|PINE-RE|32.53|AS
+L|4|Sznewajs, Ella|16|VCS-RM|32.95|AS
+L|5|Kovalak, Maya|15|VCS-RM|33.71|
+L|6|Stewart, Mackenzie|15|PINE-RE|35.32|
+H|Heat 3 of 3 Finals|
+L|1|Keever, Logan|16|PINE-RE|30.75|AS
+L|2|Oslick, Genevieve|17|PINE-RE|29.98|AS
+L|3|Sung, Eva|17|MVCCM-FO|27.94|AS
+L|4|Macaulay, Ann Marie|17|CCC-CO|29.27|AS
+L|5|Blanding, Ruby|17|CCC-CO|30.39|AS
+L|6|Silleck, Mira|15|MVCCM-FO|31.46|AS
+E|Event 32 Boys 15-18 50 SC Meter Freestyle
+S|31.00|AS
+H|Heat 1 of 2 Finals|
+L|2|Carroll, Jack|15|PINE-RE|30.62|AS
+L|3|Howe, Oliver|16|MVCCM-FO|30.06|AS
+L|4|Fleischer, Charlie|17|VCS-RM|30.37|AS
+L|5|Serafin, Drew|15|VCS-RM|31.67|
+H|Heat 2 of 2 Finals|
+L|1|Muller, Caden|16|CHCC-CO|27.67|AS
+L|2|Sitchler, Isaac|15|MVCCM-FO|26.83|AS
+L|3|Sagrati, Bennett|18|CCC-CO|26.06|AS
+L|4|Howe, Connor|18|MVCCM-FO|26.77|AS
+L|5|Howe, Asher|15|MVCCM-FO|27.47|AS
+L|6|Steele, Grant|17|VCS-RM|29.25|AS
+E|Event 33 Girls 8 & Under 25 SC Meter Butterfly
+S|27.00|AS
+S|30.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Conn, Cameron|6|CHCC-CO|42.30|
+L|3|Zarlengo, Eeva|8|PINE-RE|34.72|
+L|4|Ingalls, Eleanor|7|CCC-CO|36.28|
+H|Heat 2 of 2 Finals|
+L|1|Nickell, Avery|8|CCC-CO|29.76|DIV1
+L|2|Pietsch, Millie|8|VCS-RM|27.22|DIV1
+L|3|Markley, Maggie|8|CCC-CO|26.27|AS
+L|4|Nourse, Bowen|8|VCS-RM|26.30|AS
+L|5|Haskell, Bailey|7|CHCC-CO|29.14|DIV1
+E|Event 34 Boys 8 & Under 25 SC Meter Butterfly
+S|27.00|AS
+S|35.00|DIV1
+H|Heat 1 of 1 Finals|
+L|1|Mischell, Jimmy|8|CHCC-CO|35.18|
+L|2|Goldstein, Brooks|7|CCC-CO|30.35|DIV1
+L|3|Daugherty, Merit|7|MVCCM-FO|23.33|AS
+L|4|Dover, Gus|8|CCC-CO|26.87|AS
+L|5|Simbric, Nolan|8|RHCC-CO|32.63|DIV1
+E|Event 35 Girls 9-10 50 SC Meter Butterfly
+S|54.00|AS
+S|57.00|DIV1
+H|Heat 1 of 2 Finals|
+L|1|Sonenstein, Kate|9|CCC-CO|1:08.41|
+L|2|Whittaker, Clara|10|CCC-CO|1:01.98|
+L|3|Trepka, Joanna|9|PINE-RE|1:01.12|
+L|4|Parisi, Francisca|10|CCC-CO|1:01.42|
+L|5|Schmahl, Kaylie|9|CCC-CO|1:03.60|
+H|Heat 2 of 2 Finals|
+L|1|Marsh, Charlotte|9|RHCC-CO|51.06|AS
+L|2|Buckley, Maggie|10|CHCC-CO|50.04|AS
+L|3|Weaver, Emmy|10|MVCCM-FO|43.16|AS
+L|4|Mersfelder, Juliet|10|CCC-CO|45.53|AS
+L|5|Nourse, Winslow|10|VCS-RM|50.35|AS
+L|6|Lane, Brooklyn|9|MVCCM-FO|55.38|DIV1
+E|Event 36 Boys 9-10 50 SC Meter Butterfly
+S|59.00|AS
+S|1:12.00|DIV1
+H|Heat 1 of 1 Finals|
+L|1|Vedra, Jake|9|RHCC-CO|1:07.57|DIV1
+L|2|Armstrong, Liam|10|MVCCM-FO|1:02.44|DIV1
+L|3|Haskell, Chip|10|CHCC-CO|51.17|AS
+L|4|Rafanelli, Enzo|10|VCS-RM|1:01.90|DIV1
+L|5|Berumen, Blake|9|RHCC-CO|1:02.66|DIV1
+L|6|Spears, Gunner|9|RHCC-CO|1:12.00|BDIV1
+E|Event 37 Girls 11-12 50 SC Meter Butterfly
+S|42.00|AS
+S|53.00|DIV1
+H|Heat 1 of 3 Finals|
+L|1|Rankin, Kate|12|CCC-CO|1:00.23|
+L|2|Ponting, Emery|11|RHCC-CO|49.43|DIV1
+L|3|Ardison, Hadley|11|VCS-RM|47.12|DIV1
+L|4|Bothwell, Ryan|12|CCC-CO|49.10|DIV1
+L|5|Sonenstein, Gretchen|11|CCC-CO|50.87|DIV1
+H|Heat 2 of 3 Finals|
+L|1|Berumen, Collins|11|RHCC-CO|46.03|DIV1
+L|2|Magner, Marian|12|RHCC-CO|44.14|DIV1
+L|3|Sangster, Allie|12|MVCCM-FO|43.48|DIV1
+L|4|Haley, Lola|12|VCS-RM|43.65|DIV1
+L|5|Day, Kendall|11|CCC-CO|44.35|DIV1
+L|6|Mersfelder, Olivia|12|CCC-CO|46.07|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Marsh, Maxy|11|RHCC-CO|41.29|AS
+L|2|Williams, Brooke|12|VCS-RM|38.64|AS
+L|3|Daugherty, Montana|12|MVCCM-FO|33.65|AS
+L|4|Eby, Anabel|12|PINE-RE|35.52|AS
+L|5|Steele, Skye|11|VCS-RM|41.00|AS
+L|6|Vandivere, Rebecca|12|CCC-CO|43.36|DIV1
+E|Event 38 Boys 11-12 50 SC Meter Butterfly
+S|46.00|AS
+S|59.50|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Hensley, Gavin|11|RHCC-CO|57.01|BDIV1
+L|3|Aguiar, Zak|11|MVCCM-FO|52.04|DIV1
+L|4|Lercara, Linus|11|CHCC-CO|56.66|DIV1
+H|Heat 2 of 2 Finals|
+L|1|Duplessis, Luc|12|VCS-RM|43.99|AS
+L|2|Clemens, Cooper|12|RHCC-CO|38.77|AS
+L|3|Reberry, Dylan|12|CHCC-CO|33.67|AS
+L|4|Polack, Ford|11|VCS-RM|36.43|AS
+L|5|Henrichs, Owen|12|CCC-CO|42.71|AS
+L|6|Walker, Harry|12|VCS-RM|49.44|DIV1
+E|Event 39 Girls 13-14 100 SC Meter Butterfly
+N|**COMBINED EVENT
+N|COMBINE EVENTS #39, #40, & #341
+S|1:30.00|AS
+H|Heat 1 of 1 Finals|
+L|4|Byers, Reece|14|CHCC-CO|1:15.40|AS
+E|Event 40 Boys 13-14 100 SC Meter Butterfly
+N|**COMBINED EVENT
+N|COMBINE EVENTS #39, #40, & #41
+S|1:30.00|AS
+H|Heat 1 of 1 Finals|
+L|1|Stallworthy, Jack|14|VCS-RM|1:50.35|
+L|2|Walker, Graham|13|VCS-RM|1:23.00|AS
+E|Event 41 Girls 15-18 100 SC Meter Butterfly
+N|**COMBINED EVENT
+N|COMBINE EVENTS #39, #40, & #41
+S|1:25.00|AS
+H|Heat 1 of 1 Finals|
+L|5|Macaulay, Ann Marie|17|CCC-CO|1:13.46|AS
+L|6|Silleck, Mira|15|MVCCM-FO|1:34.91|
+E|Event 42 Boys 15-18 100 SC Meter Butterfly
+S|1:25.00|AS
+H|Heat 1 of 1 Finals|
+L|1|Howe, Connor|18|MVCCM-FO|1:12.58|AS
+L|2|Howe, Asher|15|MVCCM-FO|1:09.25|AS
+L|3|Kim-Herbert, Grayson|15|VCS-RM|1:05.75|AS
+L|4|Moore, Spencer|18|CCC-CO|1:07.06|AS
+L|5|Muller, Caden|16|CHCC-CO|1:12.19|AS
+E|Event 43 Girls 8 & Under 25 SC Meter Backstroke
+S|27.50|AS
+S|31.00|DIV1
+H|Heat 1 of 3 Finals|
+L|2|Zarlengo, Eeva|8|PINE-RE|31.15|
+L|3|Conn, Cameron|6|CHCC-CO|30.96|DIV1
+L|4|Raemdonck, Stayton|8|CCC-CO|30.98|DIV1
+L|5|Pettyjohn, Scarlett|8|CHCC-CO|38.78|
+H|Heat 2 of 3 Finals|
+L|1|Sangster, Joanna|8|MVCCM-FO|29.29|DIV1
+L|2|Ingalls, Eleanor|7|CCC-CO|29.08|DIV1
+L|3|Lodge, Sawyer|7|RHCC-CO|28.52|DIV1
+L|4|Dillon, Ella|8|MVCCM-FO|28.64|DIV1
+L|5|Ray, Katherine|8|PINE-RE|29.11|DIV1
+L|6|Benshoof, June|7|MVCCM-FO|30.03|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Hopper, Evelyn|7|CCC-CO|27.74|DIV1
+L|2|Wells, Vivienne|8|VCS-RM|26.69|AS
+L|3|Richard, Wren|8|MVCCM-FO|23.78|AS
+L|4|Thornton, Exene|8|MVCCM-FO|24.34|AS
+L|5|Keslosky, Anna|8|MVCCM-FO|27.44|AS
+L|6|Nourse, Bowen|8|VCS-RM|27.77|DIV1
+E|Event 44 Boys 8 & Under 25 SC Meter Backstroke
+S|27.50|AS
+S|31.00|DIV1
+H|Heat 1 of 3 Finals|
+L|2|Simbric, Nolan|8|RHCC-CO|30.94|DIV1
+L|3|Criddle, Dax|7|PINE-RE|30.68|DIV1
+L|4|Stasiowski, Owen|8|VCS-RM|30.79|DIV1
+L|5|Stallworthy, Maxwell|8|VCS-RM|37.06|
+H|Heat 2 of 3 Finals|
+L|1|Ake, Deacon|8|MVCCM-FO|30.00|DIV1
+L|2|Klein, Gray|8|MVCCM-FO|29.74|DIV1
+L|3|McMurtry, Weston|7|VCS-RM|29.12|DIV1
+L|4|Walker, Bear|8|VCS-RM|29.21|DIV1
+L|5|Goldstein, Brooks|7|CCC-CO|29.90|DIV1
+L|6|Samek, Jude|8|CHCC-CO|30.40|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Mansfield, Teddy|7|RHCC-CO|29.08|DIV1
+L|2|Zarlengo, X|8|PINE-RE|28.13|DIV1
+L|3|Daugherty, Merit|7|MVCCM-FO|24.73|AS
+L|4|McNerney, Rory|8|PINE-RE|27.48|AS
+L|5|Kackley, James|8|RHCC-CO|28.82|DIV1
+L|6|Kellenberger, Jackson|8|RHCC-CO|29.09|DIV1
+E|Event 45 Girls 9-10 50 SC Meter Backstroke
+S|50.00|AS
+S|1:00.00|DIV1
+H|Heat 1 of 4 Finals|
+L|1|Koelbel, Reagan|9|CHCC-CO|1:04.26|
+L|2|Holmes, Tessa|9|VCS-RM|56.75|DIV1
+L|3|Parisi, Francisca|10|CCC-CO|54.65|DIV1
+L|4|Kirsch, Natalie|9|MVCCM-FO|54.69|DIV1
+L|5|Sonenstein, Kate|9|CCC-CO|58.01|DIV1
+H|Heat 2 of 4 Finals|
+L|1|Lane, Emily|10|MVCCM-FO|52.92|DIV1
+L|2|Irwin, Hadley|10|RHCC-CO|52.76|DIV1
+L|3|Houstouon, Zoe|10|MVCCM-FO|51.80|DIV1
+L|4|Neyens, Lily|9|PINE-RE|52.62|DIV1
+L|5|Marsh, Charlotte|9|RHCC-CO|52.88|DIV1
+L|6|Lane, Brooklyn|9|MVCCM-FO|54.29|DIV1
+H|Heat 3 of 4 Finals|
+L|1|Nourse, Winslow|10|VCS-RM|51.28|DIV1
+L|2|Goldstein, Lee|9|CCC-CO|50.63|DIV1
+L|3|Schmahl, Kaylie|9|CCC-CO|48.96|AS
+L|4|Henrichs, Sorelle|10|CCC-CO|49.42|AS
+L|5|McAffee, Grace|10|MVCCM-FO|50.66|DIV1
+L|6|Weaver, Campbell|10|MVCCM-FO|51.53|DIV1
+H|Heat 4 of 4 Finals|
+L|1|Bridges, Ellyson|10|MVCCM-FO|48.24|AS
+L|2|Neary, Victoria|10|CHCC-CO|47.56|AS
+L|3|Miller, Reese|10|PINE-RE|42.84|AS
+L|4|Mersfelder, Juliet|10|CCC-CO|45.85|AS
+L|5|Thornton, Dash|10|MVCCM-FO|47.70|AS
+L|6|Showalter, Nora|9|MVCCM-FO|48.54|AS
+E|Event 46 Boys 9-10 50 SC Meter Backstroke
+S|51.00|AS
+S|1:03.00|DIV1
+H|Heat 1 of 3 Finals|
+L|1|Eby, Luke|10|PINE-RE|1:03.19|
+L|2|Armstrong, Liam|10|MVCCM-FO|1:01.56|DIV1
+L|3|Dailey, Peter|10|VCS-RM|59.62|DIV1
+L|4|Mansfield, Patrick|9|RHCC-CO|1:00.30|DIV1
+L|5|Vedra, Jake|9|RHCC-CO|1:03.00|BDIV1
+H|Heat 2 of 3 Finals|
+L|1|Spears, Gunner|9|RHCC-CO|58.71|DIV1
+L|2|Canny, Frankie|9|PINE-RE|57.84|DIV1
+L|3|Spindler, Gabriel|10|VCS-RM|55.77|DIV1
+L|4|Walker, Mac|10|VCS-RM|56.09|DIV1
+L|5|Grant, Cal|10|VCS-RM|58.70|DIV1
+L|6|Sheehy, Charlie|9|CHCC-CO|59.19|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Cashman, Lee|10|VCS-RM|53.39|DIV1
+L|2|Foster, Aaden|10|PINE-RE|48.08|AS
+L|3|Polack, George|10|VCS-RM|46.29|AS
+L|4|Sangster, Lou|10|MVCCM-FO|46.93|AS
+L|5|Mischell, Thomas|10|CHCC-CO|52.15|DIV1
+L|6|Ray, Liam|10|PINE-RE|53.93|DIV1
+E|Event 47 Girls 11-12 50 SC Meter Backstroke
+S|45.00|AS
+S|56.00|DIV1
+H|Heat 1 of 4 Finals|
+L|2|Cerise, Siena|11|CCC-CO|53.16|DIV1
+L|3|McColgan, Katie|11|CHCC-CO|52.86|DIV1
+L|4|Keepers, Kyndall|11|CCC-CO|52.97|DIV1
+L|5|Audiss, Emily|11|CCC-CO|53.97|DIV1
+H|Heat 2 of 4 Finals|
+L|1|Pomerenke, Susan|11|RHCC-CO|51.14|DIV1
+L|2|Day, Kendall|11|CCC-CO|49.06|DIV1
+L|3|Spindler, Amelia|12|VCS-RM|47.95|DIV1
+L|4|Day, Kiersten|11|CCC-CO|48.52|DIV1
+L|5|Turner, Charlie|11|RHCC-CO|49.56|DIV1
+L|6|Magner, Marian|12|RHCC-CO|51.19|DIV1
+H|Heat 3 of 4 Finals|
+L|1|Vandivere, Rebecca|12|CCC-CO|47.61|DIV1
+L|2|Sangster, Allie|12|MVCCM-FO|45.95|DIV1
+L|3|Showalter, Layla|12|MVCCM-FO|44.49|AS
+L|4|Kim-Herbert, Sia|12|VCS-RM|45.21|DIV1
+L|5|Mersfelder, Olivia|12|CCC-CO|46.93|DIV1
+L|6|Maley, Vivian|12|CCC-CO|47.81|DIV1
+H|Heat 4 of 4 Finals|
+L|1|Canny, Eve|12|PINE-RE|43.24|AS
+L|2|Sitchler, Ellie|11|MVCCM-FO|41.52|AS
+L|3|Grant, Elea|12|VCS-RM|41.23|AS
+L|4|Williams, Brooke|12|VCS-RM|41.44|AS
+L|5|Kemery, Tessa|11|MVCCM-FO|41.94|AS
+L|6|Marsh, Maxy|11|RHCC-CO|44.32|AS
+E|Event 48 Boys 11-12 50 SC Meter Backstroke
+S|46.00|AS
+S|1:03.00|DIV1
+H|Heat 1 of 3 Finals|
+L|2|Jaccaud, Teddy|11|CCC-CO|1:01.75|DIV1
+L|3|Milner, Luke|11|MVCCM-FO|56.66|DIV1
+L|4|Plummer, Ryan|11|CCC-CO|56.69|DIV1
+H|Heat 2 of 3 Finals|
+L|1|Aguiar, Zak|11|MVCCM-FO|56.55|DIV1
+L|2|Dean, Hayes|11|RHCC-CO|51.32|DIV1
+L|3|Rafanelli, Leo|12|VCS-RM|49.91|DIV1
+L|4|Winn, Owen|11|VCS-RM|51.16|DIV1
+L|5|Ruthven, Britton|11|RHCC-CO|54.14|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Canny, Teddy|11|PINE-RE|49.50|DIV1
+L|2|Ward, Harry|11|PINE-RE|47.09|DIV1
+L|3|Duplessis, Luc|12|VCS-RM|43.91|AS
+L|4|Simbric, Brody|11|RHCC-CO|44.02|AS
+L|5|Walker, Harry|12|VCS-RM|48.31|DIV1
+L|6|Dover, Miles|11|CCC-CO|49.82|DIV1
+E|Event 49 Girls 13-14 100 SC Meter Backstroke
+S|1:38.00|AS
+H|Heat 1 of 1 Finals|
+L|2|Howell, Kennedy|13|VCS-RM|1:44.92|
+L|3|Macaulay, Emily|14|CCC-CO|1:20.30|AS
+L|4|Bridges, Ashlynn|13|MVCCM-FO|1:33.99|AS
+L|5|Sznewajs, Annie|13|VCS-RM|1:49.56|
+E|Event 50 Boys 13-14 100 SC Meter Backstroke
+S|1:38.00|AS
+H|Heat 1 of 1 Finals|
+L|2|Penza, Colter|13|CCC-CO|1:37.48|AS
+L|3|Flavin, Callum|14|CHCC-CO|1:08.44|AS
+L|4|Dayton, Sam|13|VCS-RM|1:34.26|AS
+L|5|Clevenger, Charlie|13|CHCC-CO|1:41.29|
+E|Event 51 Girls 15-18 100 SC Meter Backstroke
+S|1:32.00|AS
+H|Heat 1 of 2 Finals|
+L|2|Stewart, Mackenzie|15|PINE-RE|1:34.59|
+L|3|Carroll, Grace|17|PINE-RE|1:24.46|AS
+L|4|Hammond, Annie|15|MVCCM-FO|1:31.86|AS
+H|Heat 2 of 2 Finals|
+L|1|Sznewajs, Ella|16|VCS-RM|1:21.44|AS
+L|2|Macaulay, Ann Marie|17|CCC-CO|1:14.56|AS
+L|3|Sung, Elsa|15|MVCCM-FO|1:03.62|AS
+L|4|Sedbrook, Ellie|17|CCC-CO|1:14.03|AS
+L|5|Oslick, Genevieve|17|PINE-RE|1:17.25|AS
+E|Event 52 Boys 15-18 100 SC Meter Backstroke
+S|1:32.00|AS
+H|Heat 1 of 1 Finals|
+L|1|Fleischer, Charlie|17|VCS-RM|1:30.60|AS
+L|2|Sitchler, Isaac|15|MVCCM-FO|1:12.07|AS
+L|3|Kim-Herbert, Grayson|15|VCS-RM|1:08.56|AS
+L|4|Moore, Spencer|18|CCC-CO|1:11.99|AS
+L|5|Howe, Connor|18|MVCCM-FO|1:14.08|AS
+E|Event 53 Girls 8 & Under 25 SC Meter Breaststroke
+S|31.00|AS
+S|33.00|DIV1
+H|Heat 1 of 2 Finals|
+L|1|Benshoof, June|7|MVCCM-FO|42.92|
+L|2|Sangster, Joanna|8|MVCCM-FO|35.42|
+L|3|Haskell, Bailey|7|CHCC-CO|34.95|
+L|4|Wells, Vivienne|8|VCS-RM|35.00|
+L|5|Raemdonck, Stayton|8|CCC-CO|41.44|
+H|Heat 2 of 2 Finals|
+L|1|Dillon, Ella|8|MVCCM-FO|33.43|
+L|2|Markley, Maggie|8|CCC-CO|31.96|DIV1
+L|3|Landini, Valentina|8|VCS-RM|30.20|AS
+L|4|Kosmach, Savannah|8|PINE-RE|30.57|AS
+L|5|Galbraith, Grace|7|CHCC-CO|32.96|DIV1
+L|6|Thornton, Exene|8|MVCCM-FO|34.76|
+E|Event 54 Boys 8 & Under 25 SC Meter Breaststroke
+S|32.00|AS
+S|35.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Gallacher, Cormac|8|CHCC-CO|36.57|
+L|3|Stallworthy, Maxwell|8|VCS-RM|32.65|DIV1
+L|4|Mansfield, Teddy|7|RHCC-CO|35.00|BDIV1
+L|5|Samek, Jude|8|CHCC-CO|38.61|
+H|Heat 2 of 2 Finals|
+L|1|Cashman, Joe|8|VCS-RM|30.35|AS
+L|2|Marsico, Smith|8|CHCC-CO|28.64|AS
+L|3|Klein, Gray|8|MVCCM-FO|26.59|AS
+L|4|Kane, Everett|7|MVCCM-FO|28.41|AS
+L|5|Walker, Bear|8|VCS-RM|29.79|AS
+L|6|Erreca, Ben|8|PINE-RE|32.31|DIV1
+E|Event 55 Girls 9-10 50 SC Meter Breaststroke
+S|56.00|AS
+S|1:00.00|DIV1
+H|Heat 1 of 2 Finals|
+L|1|Kirsch, Natalie|9|MVCCM-FO|1:05.57|
+L|2|Houstouon, Zoe|10|MVCCM-FO|58.17|DIV1
+L|3|Pietsch, McKenna|10|VCS-RM|55.93|AS
+L|4|Lane, Emily|10|MVCCM-FO|57.58|DIV1
+L|5|Weiland, Lainey|10|RHCC-CO|1:00.00|BDIV1
+L|6|Koelbel, Reagan|9|CHCC-CO|1:13.14|
+H|Heat 2 of 2 Finals|
+L|1|Balakas, Ellie|9|CHCC-CO|55.00|AS
+L|2|Lane, Brooklyn|9|MVCCM-FO|51.71|AS
+L|3|Neary, Victoria|10|CHCC-CO|50.17|AS
+L|4|Thornton, Dash|10|MVCCM-FO|50.39|AS
+L|5|Kane, Easley|9|MVCCM-FO|52.78|AS
+L|6|Bridges, Ellyson|10|MVCCM-FO|55.63|AS
+E|Event 56 Boys 9-10 50 SC Meter Breaststroke
+S|56.00|AS
+S|1:06.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Spindler, Gabriel|10|VCS-RM|1:10.11|
+L|3|Mischell, Thomas|10|CHCC-CO|1:02.94|DIV1
+L|4|Berumen, Blake|9|RHCC-CO|1:06.00|BDIV1
+H|Heat 2 of 2 Finals|
+L|1|Walker, Mac|10|VCS-RM|1:01.35|DIV1
+L|2|Eby, Luke|10|PINE-RE|56.47|DIV1
+L|3|Cashman, Lee|10|VCS-RM|52.54|AS
+L|4|Sangster, Lou|10|MVCCM-FO|54.19|AS
+L|5|Ahnen, Jacob|9|PINE-RE|57.08|DIV1
+L|6|Rafanelli, Enzo|10|VCS-RM|1:02.57|DIV1
+E|Event 57 Girls 11-12 50 SC Meter Breaststroke
+S|49.00|AS
+S|52.50|DIV1
+H|Heat 1 of 3 Finals|
+L|1|Sonenstein, Gretchen|11|CCC-CO|56.12|
+L|2|Koelbel, Harper|11|CHCC-CO|53.67|
+L|3|Elder, Claire|11|VCS-RM|51.90|DIV1
+L|4|Penza, Zoe|11|CCC-CO|52.99|
+L|5|Cerise, Siena|11|CCC-CO|55.29|
+L|6|Keepers, Kyndall|11|CCC-CO|1:00.38|
+H|Heat 2 of 3 Finals|
+L|1|Grant, Elea|12|VCS-RM|50.65|DIV1
+L|2|Rankin, Kate|12|CCC-CO|48.79|AS
+L|3|Steele, Skye|11|VCS-RM|48.05|AS
+L|4|Muller, Londyn|12|CHCC-CO|48.52|AS
+L|5|Canny, Eve|12|PINE-RE|49.39|DIV1
+L|6|Maley, Vivian|12|CCC-CO|51.51|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Ahnen, June|12|PINE-RE|46.79|AS
+L|2|Rollert, Francesca|12|VCS-RM|46.35|AS
+L|3|Eby, Anabel|12|PINE-RE|38.56|AS
+L|4|Kemery, Tessa|11|MVCCM-FO|44.44|AS
+L|5|McClain, Kenzie|11|PINE-RE|46.55|AS
+L|6|Turner, Charlie|11|RHCC-CO|46.95|AS
+E|Event 58 Boys 11-12 50 SC Meter Breaststroke
+S|49.00|AS
+S|1:04.50|DIV1
+H|Heat 1 of 3 Finals|
+L|2|Plummer, Ryan|11|CCC-CO|1:01.00|DIV1
+L|3|Hensley, Gavin|11|RHCC-CO|57.54|DIV1
+L|4|Walker, Owen|11|VCS-RM|1:00.73|DIV1
+H|Heat 2 of 3 Finals|
+L|2|Stallworthy, Harrison|12|VCS-RM|56.13|DIV1
+L|3|Dover, Miles|11|CCC-CO|55.13|DIV1
+L|4|Bridges, Kenneth|11|MVCCM-FO|55.69|DIV1
+L|5|Carroll, Graham|11|PINE-RE|56.19|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Weaver, Elliott|11|VCS-RM|52.73|DIV1
+L|2|Rafanelli, Leo|12|VCS-RM|49.41|DIV1
+L|3|Flavin, Rowan|12|CHCC-CO|43.41|AS
+L|4|Emanuel, Spencer|12|MVCCM-FO|46.07|AS
+L|5|Vedra, Luke|11|RHCC-CO|51.60|DIV1
+L|6|Simbric, Brody|11|RHCC-CO|54.45|DIV1
+E|Event 59 Girls 13-14 100 SC Meter Breaststroke
+S|1:44.00|AS
+H|Heat 1 of 2 Finals|
+L|2|Sznewajs, Annie|13|VCS-RM|2:09.41|
+L|3|McClain, Reagan|14|PINE-RE|1:47.30|
+L|4|Berumen, Karalina|13|RHCC-CO|1:57.25|
+H|Heat 2 of 2 Finals|
+L|2|Aguiar, Alina|13|MVCCM-FO|1:41.92|AS
+L|3|Bridges, Ashlynn|13|MVCCM-FO|1:30.15|AS
+L|4|Clark, Keighan|13|MVCCM-FO|1:33.71|AS
+L|5|Engles, Lucy|14|CHCC-CO|1:44.74|
+E|Event 60 Boys 13-14 100 SC Meter Breaststroke
+S|1:44.00|AS
+H|Heat 1 of 1 Finals|
+L|2|Mullinix, Reid|13|RHCC-CO|1:48.52|
+L|3|Duplessis, Derek|13|VCS-RM|1:41.43|AS
+L|4|Mussoline, Michael|13|VCS-RM|1:44.53|
+L|5|Pomerenke, Michael|13|RHCC-CO|2:07.63|
+E|Event 61 Girls 15-18 100 SC Meter Breaststroke
+S|1:44.00|AS
+H|Heat 1 of 2 Finals|
+L|2|Mullinix, Corinne|15|RHCC-CO|2:01.33|
+L|3|Jones, Charlotte|16|RHCC-CO|1:46.48|
+L|4|Hammond, Annie|15|MVCCM-FO|1:52.03|
+L|5|Fedorowicz, Mimi|16|CHCC-CO|2:09.93|
+H|Heat 2 of 2 Finals|
+L|1|Kovalak, Maya|15|VCS-RM|1:40.84|AS
+L|2|Blanding, Ruby|17|CCC-CO|1:28.42|AS
+L|3|Sung, Eva|17|MVCCM-FO|1:19.69|AS
+L|4|Keever, Logan|16|PINE-RE|1:27.33|AS
+L|5|Eby, Reagan|16|PINE-RE|1:32.07|AS
+L|6|Sznewajs, Maeve|15|VCS-RM|1:45.77|
+E|Event 62 Boys 15-18 100 SC Meter Breaststroke
+S|1:44.00|AS
+H|Heat 1 of 1 Finals|
+L|1|Serafin, Drew|15|VCS-RM|1:35.58|AS
+L|2|Steele, Grant|17|VCS-RM|1:27.36|AS
+L|3|Howe, Oliver|16|MVCCM-FO|1:14.18|AS
+L|4|Steele, Simon|15|VCS-RM|1:15.50|AS
+L|5|Carroll, Jack|15|PINE-RE|1:33.95|AS
+E|Event 63 Girls 8 & Under 50 SC Meter Freestyle
+S|50.00|AS
+S|55.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Keslosky, Anna|8|MVCCM-FO|1:18.92|
+L|3|Levy, Claire|8|CHCC-CO|1:05.10|
+L|4|Michel, Anna|8|CHCC-CO|1:05.49|
+H|Heat 2 of 2 Finals|
+L|1|Raemdonck, Stayton|8|CCC-CO|1:03.45|
+L|2|Hopper, Evelyn|7|CCC-CO|59.67|
+L|3|Richard, Wren|8|MVCCM-FO|49.47|AS
+L|4|Pietsch, Millie|8|VCS-RM|52.97|DIV1
+L|5|Nickell, Avery|8|CCC-CO|1:03.24|
+E|Event 64 Boys 8 & Under 50 SC Meter Freestyle
+S|50.00|AS
+S|55.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Stasiowski, Owen|8|VCS-RM|1:06.90|
+L|3|Cashman, Joe|8|VCS-RM|1:03.29|
+L|4|Mischell, Jimmy|8|CHCC-CO|1:04.07|
+L|5|McNerney, Rory|8|PINE-RE|1:07.11|
+H|Heat 2 of 2 Finals|
+L|1|Kane, Everett|7|MVCCM-FO|57.91|
+L|2|Kellenberger, Jackson|8|RHCC-CO|55.00|BDIV1
+L|3|Kackley, James|8|RHCC-CO|52.19|DIV1
+L|4|Gallacher, Cormac|8|CHCC-CO|54.53|DIV1
+L|5|Criddle, Dax|7|PINE-RE|56.12|
+L|6|Weaver, Bentley|8|VCS-RM|1:00.73|
+E|Event 65 Girls 9-10 100 SC Meter Freestyle
+S|1:35.00|AS
+S|1:43.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Weaver, Campbell|10|MVCCM-FO|1:42.00|DIV1
+L|3|Irwin, Hadley|10|RHCC-CO|1:40.78|DIV1
+L|4|Buckley, Maggie|10|CHCC-CO|1:41.28|DIV1
+H|Heat 2 of 2 Finals|
+L|1|Goldstein, Lee|9|CCC-CO|1:39.27|DIV1
+L|2|Weiland, Lainey|10|RHCC-CO|1:29.20|AS
+L|3|Weaver, Emmy|10|MVCCM-FO|1:22.58|AS
+L|4|Kane, Easley|9|MVCCM-FO|1:24.09|AS
+L|5|Showalter, Nora|9|MVCCM-FO|1:37.13|DIV1
+L|6|Bridges, Ellyson|10|MVCCM-FO|1:39.36|DIV1
+E|Event 66 Boys 9-10 100 SC Meter Freestyle
+S|1:35.00|AS
+S|1:43.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Mansfield, Patrick|9|RHCC-CO|1:43.00|BDIV1
+L|3|Ray, Liam|10|PINE-RE|1:42.87|DIV1
+L|4|Spears, Gunner|9|RHCC-CO|1:43.00|BDIV1
+L|5|Sheehy, Charlie|9|CHCC-CO|1:44.73|
+H|Heat 2 of 2 Finals|
+L|1|Ahnen, Jacob|9|PINE-RE|1:39.78|DIV1
+L|2|Loeffler, Preston|10|CHCC-CO|1:36.24|DIV1
+L|3|Sangster, Lou|10|MVCCM-FO|1:32.49|AS
+L|4|Polack, George|10|VCS-RM|1:33.00|AS
+L|5|Grant, Cal|10|VCS-RM|1:39.45|DIV1
+L|6|Canny, Frankie|9|PINE-RE|1:40.91|DIV1
+E|Event 67 Girls 11-12 100 SC Meter Freestyle
+S|1:27.00|AS
+S|1:34.00|DIV1
+H|Heat 1 of 3 Finals|
+L|1|McColgan, Katie|11|CHCC-CO|1:46.95|
+L|2|Pomerenke, Susan|11|RHCC-CO|1:34.00|BDIV1
+L|3|Ardison, Hadley|11|VCS-RM|1:31.55|DIV1
+L|4|Wickliff, Piper|11|CHCC-CO|1:32.50|DIV1
+L|5|Audiss, Emily|11|CCC-CO|1:44.27|
+H|Heat 2 of 3 Finals|
+L|1|Penza, Zoe|11|CCC-CO|1:30.69|DIV1
+L|2|Bothwell, Ryan|12|CCC-CO|1:28.33|DIV1
+L|3|Ahnen, June|12|PINE-RE|1:27.20|DIV1
+L|4|Berumen, Collins|11|RHCC-CO|1:27.55|DIV1
+L|5|Vandivere, Rebecca|12|CCC-CO|1:29.61|DIV1
+L|6|Day, Kiersten|11|CCC-CO|1:30.74|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Spindler, Amelia|12|VCS-RM|1:24.13|AS
+L|2|Showalter, Layla|12|MVCCM-FO|1:17.38|AS
+L|3|Daugherty, Montana|12|MVCCM-FO|1:14.18|AS
+L|4|Byers, Brooke|11|CHCC-CO|1:14.94|AS
+L|5|McClain, Kenzie|11|PINE-RE|1:20.03|AS
+L|6|Rollert, Francesca|12|VCS-RM|1:25.62|AS
+E|Event 68 Boys 11-12 100 SC Meter Freestyle
+S|1:27.00|AS
+S|1:40.00|DIV1
+H|Heat 1 of 3 Finals|
+L|2|Jaccaud, Teddy|11|CCC-CO|1:43.39|
+L|3|Ward, Harry|11|PINE-RE|1:40.07|
+L|4|Walker, Owen|11|VCS-RM|1:42.16|
+L|5|Stallworthy, Harrison|12|VCS-RM|1:49.77|
+H|Heat 2 of 3 Finals|
+L|1|Langefels, Ethan|12|CCC-CO|1:39.36|DIV1
+L|2|Vedra, Luke|11|RHCC-CO|1:37.22|DIV1
+L|3|Winn, Owen|11|VCS-RM|1:27.47|DIV1
+L|4|Dean, Hayes|11|RHCC-CO|1:33.59|DIV1
+L|5|Carroll, Graham|11|PINE-RE|1:38.35|DIV1
+L|6|Ruthven, Britton|11|RHCC-CO|1:40.00|BDIV1
+H|Heat 3 of 3 Finals|
+L|1|Loeffler, Lincoln|12|CHCC-CO|1:21.00|AS
+L|2|Emanuel, Spencer|12|MVCCM-FO|1:19.67|AS
+L|3|Reberry, Dylan|12|CHCC-CO|1:06.44|AS
+L|4|Clemens, Cooper|12|RHCC-CO|1:18.22|AS
+L|5|Henrichs, Owen|12|CCC-CO|1:20.13|AS
+L|6|Pietsch, Wyatt|11|VCS-RM|1:24.88|AS
+E|Event 69 Girls 13-14 100 SC Meter Freestyle
+S|1:15.00|AS
+H|Heat 1 of 1 Finals|
+L|1|Aldrich, Bitsy|14|MVCCM-FO|1:28.43|
+L|2|McClain, Reagan|14|PINE-RE|1:24.03|
+L|3|Byers, Reece|14|CHCC-CO|1:06.01|AS
+L|4|Macaulay, Emily|14|CCC-CO|1:11.51|AS
+L|5|Howell, Kennedy|13|VCS-RM|1:24.93|
+L|6|Engles, Lucy|14|CHCC-CO|1:31.42|
+E|Event 70 Boys 13-14 100 SC Meter Freestyle
+S|1:15.00|AS
+H|Heat 1 of 2 Finals|
+L|2|Pomerenke, Michael|13|RHCC-CO|1:48.82|
+L|3|Mullinix, Reid|13|RHCC-CO|1:20.95|
+L|4|Stallworthy, Jack|14|VCS-RM|1:23.57|
+H|Heat 2 of 2 Finals|
+L|2|Duplessis, Derek|13|VCS-RM|1:18.05|
+L|3|Walker, Graham|13|VCS-RM|1:14.20|AS
+L|4|Wickliff, Connor|14|CHCC-CO|1:17.98|
+L|5|Penza, Colter|13|CCC-CO|1:18.38|
+E|Event 71 Girls 15-18 100 SC Meter Freestyle
+S|1:12.00|AS
+H|Heat 1 of 2 Finals|
+L|1|Fedorowicz, Mimi|16|CHCC-CO|1:54.03|
+L|2|Jones, Charlotte|16|RHCC-CO|1:32.13|
+L|3|Kovalak, Maya|15|VCS-RM|1:19.56|
+L|4|Sznewajs, Maeve|15|VCS-RM|1:25.99|
+L|5|Mullinix, Corinne|15|RHCC-CO|1:39.26|
+H|Heat 2 of 2 Finals|
+L|1|Sznewajs, Ella|16|VCS-RM|1:14.11|
+L|2|Oslick, Genevieve|17|PINE-RE|1:09.09|AS
+L|3|Sung, Elsa|15|MVCCM-FO|57.13|AS
+L|4|Sedbrook, Ellie|17|CCC-CO|1:05.60|AS
+L|5|Carroll, Grace|17|PINE-RE|1:11.89|AS
+L|6|Eby, Reagan|16|PINE-RE|1:14.79|
+E|Event 72 Boys 15-18 100 SC Meter Freestyle
+S|1:12.00|AS
+H|Heat 1 of 1 Finals|
+L|2|Fleischer, Charlie|17|VCS-RM|1:12.41|
+L|3|Sagrati, Bennett|18|CCC-CO|57.53|AS
+L|4|Steele, Grant|17|VCS-RM|1:08.69|AS
+L|5|Carroll, Jack|15|PINE-RE|1:17.10|
+E|Event 73 Girls 8 & Under 100 SC Meter IM
+S|2:20.00|AS
+S|2:30.00|DIV1
+H|Heat 1 of 1 Finals|
+L|1|Galbraith, Grace|7|CHCC-CO|2:50.43|
+L|2|Haskell, Bailey|7|CHCC-CO|2:34.17|
+L|3|Richard, Wren|8|MVCCM-FO|2:00.87|AS
+L|4|Landini, Valentina|8|VCS-RM|2:22.75|DIV1
+L|5|Kosmach, Savannah|8|PINE-RE|2:47.59|
+L|6|Ray, Katherine|8|PINE-RE|NT|
+E|Event 74 Boys 8 & Under 100 SC Meter IM
+S|2:20.00|AS
+S|2:35.00|DIV1
+H|Heat 1 of 1 Finals|
+L|2|Cashman, Joe|8|VCS-RM|2:37.69|
+L|3|Erreca, Ben|8|PINE-RE|2:15.82|AS
+L|4|Kane, Everett|7|MVCCM-FO|2:18.92|AS
+E|Event 75 Girls 9-10 100 SC Meter IM
+S|1:50.00|AS
+S|1:55.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Houstouon, Zoe|10|MVCCM-FO|2:17.47|
+L|3|Balakas, Ellie|9|CHCC-CO|2:01.49|
+L|4|Whittaker, Clara|10|CCC-CO|2:04.67|
+H|Heat 2 of 2 Finals|
+L|1|McAffee, Grace|10|MVCCM-FO|1:53.67|DIV1
+L|2|Henrichs, Sorelle|10|CCC-CO|1:42.86|AS
+L|3|Miller, Reese|10|PINE-RE|1:31.55|AS
+L|4|Showalter, Nora|9|MVCCM-FO|1:36.65|AS
+L|5|Pietsch, McKenna|10|VCS-RM|1:53.25|DIV1
+L|6|Marsh, Charlotte|9|RHCC-CO|1:55.00|BDIV1
+E|Event 76 Boys 9-10 100 SC Meter IM
+S|1:50.00|AS
+S|2:00.00|DIV1
+H|Heat 1 of 1 Finals|
+L|1|Mischell, Thomas|10|CHCC-CO|2:13.80|
+L|2|Haskell, Chip|10|CHCC-CO|2:04.23|
+L|3|Foster, Aaden|10|PINE-RE|1:40.11|AS
+L|4|Cashman, Lee|10|VCS-RM|1:57.64|DIV1
+L|5|Rafanelli, Enzo|10|VCS-RM|2:13.20|
+E|Event 77 Girls 11-12 100 SC Meter IM
+S|1:40.00|AS
+S|1:49.50|DIV1
+H|Heat 1 of 3 Finals|
+L|1|Wickliff, Piper|11|CHCC-CO|1:55.35|
+L|2|Ponting, Emery|11|RHCC-CO|1:49.50|BDIV1
+L|3|Haley, Lola|12|VCS-RM|1:49.12|DIV1
+L|4|Elder, Claire|11|VCS-RM|1:49.22|DIV1
+L|5|Magner, Marian|12|RHCC-CO|1:49.50|BDIV1
+L|6|Koelbel, Harper|11|CHCC-CO|2:01.03|
+H|Heat 2 of 3 Finals|
+L|1|Muller, Londyn|12|CHCC-CO|1:47.17|DIV1
+L|2|Kim-Herbert, Sia|12|VCS-RM|1:42.48|DIV1
+L|3|McClain, Kenzie|11|PINE-RE|1:35.25|AS
+L|4|Day, Kendall|11|CCC-CO|1:41.26|DIV1
+L|5|Maley, Vivian|12|CCC-CO|1:45.53|DIV1
+L|6|Sonenstein, Gretchen|11|CCC-CO|1:49.00|DIV1
+H|Heat 3 of 3 Finals|
+L|1|Steele, Skye|11|VCS-RM|1:33.72|AS
+L|2|Kemery, Tessa|11|MVCCM-FO|1:32.01|AS
+L|3|Eby, Anabel|12|PINE-RE|1:22.09|AS
+L|4|Williams, Brooke|12|VCS-RM|1:29.75|AS
+L|5|Marsh, Maxy|11|RHCC-CO|1:33.47|AS
+L|6|Canny, Eve|12|PINE-RE|1:33.78|AS
+E|Event 78 Boys 11-12 100 SC Meter IM
+S|1:40.00|AS
+S|2:00.00|DIV1
+H|Heat 1 of 2 Finals|
+L|2|Aguiar, Zak|11|MVCCM-FO|2:04.63|
+L|3|Canny, Teddy|11|PINE-RE|1:58.81|DIV1
+L|4|Milner, Luke|11|MVCCM-FO|2:04.09|
+L|5|Bridges, Kenneth|11|MVCCM-FO|2:07.73|
+H|Heat 2 of 2 Finals|
+L|1|Weaver, Elliott|11|VCS-RM|1:55.93|DIV1
+L|2|Loeffler, Lincoln|12|CHCC-CO|1:36.64|AS
+L|3|Reberry, Dylan|12|CHCC-CO|1:20.00|AS
+L|4|Clemens, Cooper|12|RHCC-CO|1:33.11|AS
+L|5|Langefels, Ethan|12|CCC-CO|1:44.20|DIV1
+L|6|Lercara, Linus|11|CHCC-CO|1:57.43|DIV1
+E|Event 79 Girls 13-14 200 SC Meter IM
+N|**COMBINED EVENT
+N|COMBINE W/ #80
+S|3:20.00|AS
+H|Heat 1 of 1 Finals|
+L|3|Aguiar, Alina|13|MVCCM-FO|3:24.92|
+L|4|Macaulay, Emily|14|CCC-CO|2:58.21|AS
+L|5|Clark, Keighan|13|MVCCM-FO|3:12.22|AS
+L|6|Berumen, Karalina|13|RHCC-CO|3:34.69|
+E|Event 80 Boys 13-14 200 SC Meter IM
+N|**COMBINED EVENT
+N|COMBINE W/ #79
+S|3:20.00|AS
+H|Heat 1 of 1 Finals|
+L|1|Walker, Graham|13|VCS-RM|3:05.58|AS
+E|Event 81 Girls 15-18 200 SC Meter IM
+N|**COMBINED EVENT
+N|COMBINE W/ #82
+S|3:15.00|AS
+H|Heat 1 of 1 Finals|
+L|2|Blanding, Ruby|17|CCC-CO|2:57.32|AS
+L|3|Sung, Eva|17|MVCCM-FO|2:39.07|AS
+E|Event 82 Boys 15-18 200 SC Meter IM
+N|**COMBINED EVENT
+N|COMBINE W/ #81
+S|3:15.00|AS
+H|Heat 1 of 1 Finals|
+L|5|Steele, Simon|15|VCS-RM|2:41.87|AS
+R|Event 83 Girls 8 & Under 100 SC Meter Freestyle Relay
+H|Heat 1 of 2 Finals|
+T|2|RHCC-CO|B|2:05.15|
+M|1) Weiland, Leighton 6|2) Miller, Lilia 7
+M|3) Lyborg, Ava 7|4) Lodge, Aiden 5
+T|3|RHCC-CO|A|1:55.95|
+M|1) Lodge, Sawyer 7|2) Deol, Iris 7
+M|3) Rickert, Madeleine 6|4) Dean, Charley 8
+T|4|CHCC-CO|B|1:57.10|
+M|1) Conn, Cameron 6|2) Keeley, Caroline 7
+M|3) Galbraith, Grace 7|4) Galbraith, Leighton 5
+H|Heat 2 of 2 Finals|
+T|1|PINE-RE|A|1:47.22|
+M|1) Ray, Katherine 8|2) Farrell, Arden 8
+M|3) Zarlengo, Eeva 8|4) Kosmach, Savannah 8
+T|2|MVCCM-FO|A|1:41.95|
+M|1) Thornton, Exene 8|2) Dillon, Ella 8
+M|3) Sangster, Joanna 8|4) Richard, Wren 8
+T|3|VCS-RM|A|1:34.24|
+M|1) Wells, Vivienne 8|2) Nourse, Bowen 8
+M|3) Landini, Valentina 8|4) Pietsch, Millie 8
+T|4|CCC-CO|A|1:35.83|
+M|1) Nickell, Avery 8|2) Hopper, Evelyn 7
+M|3) Raemdonck, Stayton 8|4) Markley, Maggie 8
+T|5|CHCC-CO|A|1:43.32|
+M|1) Haskell, Bailey 7|2) Michel, Anna 8
+M|3) Pettyjohn, Scarlett 8|4) Levy, Claire 8
+R|Event 84 Boys 8 & Under 100 SC Meter Freestyle Relay
+H|Heat 1 of 1 Finals|
+T|1|RHCC-CO|A|1:50.10|
+M|1) Kackley, James 8|2) Kellenberger, Jackson 8
+M|3) Bulger, JJ 7|4) Simbric, Nolan 8
+T|2|VCS-RM|A|1:43.70|
+M|1) Ardison, Luke 8|2) Weaver, Bentley 8
+M|3) Walker, Bear 8|4) Stasiowski, Owen 8
+T|3|CHCC-CO|A|1:33.28|
+M|1) Samek, Jude 8|2) Mischell, Jimmy 8
+M|3) Gallacher, Cormac 8|4) Marsico, Smith 8
+T|4|PINE-RE|A|1:38.22|
+M|1) McNerney, Rory 8|2) Criddle, Dax 7
+M|3) Zarlengo, X 8|4) Erreca, Ben 8
+T|5|MVCCM-FO|A|1:48.05|
+M|1) Ake, Deacon 8|2) Kane, Everett 7
+M|3) Klein, Gray 8|4) Daugherty, Merit 7
+T|6|RHCC-CO|B|2:06.69|
+M|1) Turner, Frankie 7|2) Mansfield, Teddy 7
+M|3) Berumen, Burke 7|4) Schillinger, Reynolds 6
+R|Event 85 Girls 9-10 200 SC Meter Freestyle Relay
+H|Heat 1 of 1 Finals|
+T|1|VCS-RM|A|3:03.99|
+M|1) Pietsch, McKenna 10|2) Holmes, Tessa 9
+M|3) Nourse, Winslow 10|4) Castelo, Evelyn 9
+T|2|MVCCM-FO|A|2:48.80|
+M|1) Weaver, Emmy 10|2) Kirsch, Natalie 9
+M|3) Bridges, Ellyson 10|4) Kane, Easley 9
+T|3|CCC-CO|A|2:44.12|
+M|1) Sonenstein, Kate 9|2) Goldstein, Lee 9
+M|3) Whittaker, Clara 10|4) Henrichs, Sorelle 10
+T|4|MVCCM-FO|B|2:46.42|
+M|1) McAffee, Grace 10|2) Houstouon, Zoe 10
+M|3) Showalter, Nora 9|4) Thornton, Dash 10
+T|5|CHCC-CO|A|2:57.30|
+M|1) Balakas, Ellie 9|2) Koelbel, Reagan 9
+M|3) Buckley, Maggie 10|4) Neary, Victoria 10
+T|6|RHCC-CO|A|3:12.11|
+M|1) Marsh, Charlotte 9|2) Weiland, Lainey 10
+M|3) Schillinger, Everly 9|4) Deol, Haleena 9
+R|Event 86 Boys 9-10 200 SC Meter Freestyle Relay
+H|Heat 1 of 1 Finals|
+T|1|CHCC-CO|A|3:36.34|
+M|1) Loeffler, Preston 10|2) Mischell, Thomas 10
+M|3) Haskell, Chip 10|4) Sheehy, Charlie 9
+T|2|RHCC-CO|A|3:06.49|
+M|1) Berumen, Blake 9|2) Mansfield, Patrick 9
+M|3) Rickert, William 10|4) Vedra, Jake 9
+T|3|PINE-RE|A|2:49.17|
+M|1) Canny, Frankie 9|2) Ray, Liam 10
+M|3) Ahnen, Jacob 9|4) Foster, Aaden 10
+T|4|VCS-RM|A|2:58.46|
+M|1) Grant, Cal 10|2) Spindler, Gabriel 10
+M|3) Cashman, Lee 10|4) Polack, George 10
+T|5|VCS-RM|B|3:35.54|
+M|1) Dailey, Peter 10|2) McMurtry, Hudson 9
+M|3) Walker, Mac 10|4) Rafanelli, Enzo 10
+R|Event 87 Girls 11-12 200 SC Meter Freestyle Relay
+H|Heat 1 of 2 Finals|
+T|2|CCC-CO|C|2:58.42|
+M|1) Keepers, Kyndall 11|2) Cerise, Siena 11
+M|3) Audiss, Emily 11|4) Maley, Vivian 12
+T|3|RHCC-CO|A|2:38.60|
+M|1) Berumen, Collins 11|2) Turner, Charlie 11
+M|3) Ponting, Emery 11|4) Marsh, Maxy 11
+T|4|CCC-CO|B|2:43.45|
+M|1) Vandivere, Rebecca 12|2) Rankin, Kate 12
+M|3) Sonenstein, Gretchen 11|4) Mersfelder, Olivia 12
+H|Heat 2 of 2 Finals|
+T|1|CCC-CO|A|2:32.03|
+M|1) Bothwell, Ryan 12|2) Day, Kiersten 11
+M|3) Penza, Zoe 11|4) Day, Kendall 11
+T|2|CHCC-CO|A|2:27.43|
+M|1) Wickliff, Piper 11|2) McColgan, Katie 11
+M|3) Muller, Londyn 12|4) Byers, Brooke 11
+T|3|MVCCM-FO|A|2:24.56|
+M|1) Sangster, Allie 12|2) Sitchler, Ellie 11
+M|3) Showalter, Layla 12|4) Daugherty, Montana 12
+T|4|VCS-RM|A|2:26.94|
+M|1) Grant, Elea 12|2) Rollert, Francesca 12
+M|3) Kim-Herbert, Sia 12|4) Williams, Brooke 12
+T|5|PINE-RE|A|2:27.57|
+M|1) Canny, Eve 12|2) McClain, Kenzie 11
+M|3) Ahnen, June 12|4) Eby, Anabel 12
+T|6|VCS-RM|B|2:37.77|
+M|1) Ardison, Hadley 11|2) Steele, Skye 11
+M|3) Elder, Claire 11|4) Spindler, Amelia 12
+R|Event 88 Boys 11-12 200 SC Meter Freestyle Relay
+H|Heat 1 of 2 Finals|
+T|2|PINE-RE|A|3:08.33|
+M|1) Canny, Teddy 11|2) Carroll, Beau 9
+M|3) Carroll, Graham 11|4) Ward, Harry 11
+T|3|VCS-RM|B|2:48.80|
+M|1) Rafanelli, Leo 12|2) Walker, Owen 11
+M|3) Stallworthy, Harrison 12|4) Walker, Harry 12
+T|4|MVCCM-FO|A|2:57.62|
+M|1) Aguiar, Zak 11|2) Milner, Luke 11
+M|3) Bridges, Kenneth 11|4) Emanuel, Spencer 12
+H|Heat 2 of 2 Finals|
+T|2|RHCC-CO|A|2:35.12|
+M|1) Vedra, Luke 11|2) Dean, Hayes 11
+M|3) Simbric, Brody 11|4) Clemens, Cooper 12
+T|3|CHCC-CO|A|2:22.13|
+M|1) Reberry, Dylan 12|2) Lercara, Linus 11
+M|3) Loeffler, Lincoln 12|4) Flavin, Rowan 12
+T|4|VCS-RM|A|2:30.08|
+M|1) Pietsch, Wyatt 11|2) Duplessis, Luc 12
+M|3) Winn, Owen 11|4) Polack, Ford 11
+T|5|CCC-CO|A|2:41.16|
+M|1) Plummer, Ryan 11|2) Jaccaud, Teddy 11
+M|3) Dover, Miles 11|4) Henrichs, Owen 12
+R|Event 89 Girls 13-18 200 SC Meter Freestyle Relay
+H|Heat 1 of 2 Finals|
+T|2|RHCC-CO|A|2:54.95|
+M|1) Mullinix, Corinne 15|2) Jones, Charlotte 16
+M|3) Pomerenke, Susan 11|4) Berumen, Karalina 13
+T|3|MVCCM-FO|B|2:23.92|
+M|1) Aguiar, Alina 13|2) Aldrich, Bitsy 14
+M|3) Hammond, Annie 15|4) Clark, Keighan 13
+T|4|VCS-RM|A|2:25.77|
+M|1) Kovalak, Maya 15|2) Sznewajs, Maeve 15
+M|3) Sznewajs, Annie 13|4) Sznewajs, Ella 16
+H|Heat 2 of 2 Finals|
+T|2|PINE-RE|A|2:06.47|
+M|1) Carroll, Grace 17|2) Eby, Reagan 16
+M|3) Keever, Logan 16|4) Oslick, Genevieve 17
+T|3|MVCCM-FO|A|1:57.32|
+M|1) Sung, Eva 17|2) Silleck, Mira 15
+M|3) Bridges, Ashlynn 13|4) Sung, Elsa 15
+T|4|CCC-CO|A|2:00.88|
+M|1) Sedbrook, Ellie 17|2) Macaulay, Emily 14
+M|3) Blanding, Ruby 17|4) Macaulay, Ann Marie 17
+T|5|CHCC-CO|A|2:09.43|
+M|1) Byers, Reece 14|2) Engles, Lucy 14
+M|3) Hunt, Taylor 14|4) Hunt, Kayla 15
+R|Event 90 Boys 13-18 200 SC Meter Freestyle Relay
+H|Heat 1 of 1 Finals|
+T|2|CHCC-CO|A|2:06.68|
+M|1) Neary, Michael 13|2) Clevenger, Charlie 13
+M|3) Wickliff, Connor 14|4) Flavin, Callum 14
+T|3|MVCCM-FO|A|1:48.48|
+M|1) Howe, Asher 15|2) Howe, Oliver 16
+M|3) Sitchler, Isaac 15|4) Howe, Connor 18
+T|4|VCS-RM|A|1:57.04|
+M|1) Steele, Simon 15|2) Steele, Grant 17
+M|3) Fleischer, Charlie 17|4) Kim-Herbert, Grayson 15
+T|5|VCS-RM|B|2:13.78|
+M|1) Walker, Graham 13|2) Stallworthy, Jack 14
+M|3) Duplessis, Derek 13|4) Serafin, Drew 15

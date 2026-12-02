@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Highlight My Heat — Local Test</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .swatch { width: 28px; height: 28px; border-radius: 999px; border: 2px solid rgba(0,0,0,0.08); }
+  .swatch-large { width: 36px; height: 36px; }
+  .row { min-height: 56px; }
+  .palette-color {
+    width: 36px; height: 36px; border-radius: 999px; cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .palette-color.selected { border-color: #1e40af; }
+  [x-cloak] { display: none !important; }
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-32" x-data="app()" x-init="init()" x-cloak>
+
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-lg font-semibold text-slate-900">Highlight My Heat</h1>
+      <p class="text-xs text-slate-500">Local test — runs entirely on your machine</p>
+    </div>
+    <div class="flex items-center gap-3 text-xs">
+      <template x-if="serverVersion">
+        <span class="flex items-center gap-1.5"
+              :class="serverVersion.in_sync ? 'text-green-700' : 'text-amber-700'"
+              :title="`Server started: ${serverVersion.started_iso}\nNewest source file: ${serverVersion.latest_source_iso}\n${serverVersion.in_sync ? 'Server has the newest code.' : 'Server is older than your last edit — file change not picked up yet.'}`">
+          <span class="w-2 h-2 rounded-full"
+                :class="serverVersion.in_sync ? 'bg-green-500' : 'bg-amber-500'"></span>
+          <span x-text="`v ${serverVersion.started_iso}`"></span>
+          <template x-if="!serverVersion.in_sync">
+            <span class="text-amber-700 font-medium">· STALE</span>
+          </template>
+        </span>
+      </template>
+      <button @click="checkVersion()" class="text-slate-400 hover:text-slate-600" title="Re-check version">↻</button>
+      <a href="/docs" target="_blank" class="text-slate-400 hover:text-slate-600">API docs →</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-6 space-y-6">
+
+  <!-- Error banner -->
+  <template x-if="error">
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm">
+      <strong>Error:</strong> <span x-text="error"></span>
+      <button class="float-right text-red-600 hover:text-red-800" @click="error = null">×</button>
+    </div>
+  </template>
+
+  <!-- STEP 1: Upload -->
+  <section x-show="step === 'upload'" class="space-y-4">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="font-semibold text-slate-900 mb-1">Step 1 — Upload a meet program PDF</h2>
+      <p class="text-sm text-slate-500 mb-4">
+        Drag and drop, or tap below. We extract every swimmer and team using AI.
+      </p>
+
+      <label
+        class="block border-2 border-dashed rounded-xl text-center cursor-pointer transition"
+        :class="dragOver ? 'border-blue-500 bg-blue-50' : 'border-slate-300 hover:border-slate-400'"
+        @dragover.prevent="dragOver = true"
+        @dragleave.prevent="dragOver = false"
+        @drop.prevent="dragOver = false; upload($event.dataTransfer.files[0])"
+      >
+        <input type="file" accept="application/pdf" class="hidden"
+               @change="upload($event.target.files[0])" />
+        <div class="py-12 px-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-10 w-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.9 5 5 0 019.9-1.2A4.5 4.5 0 0118 17h-1m-9-4l4-4m0 0l4 4m-4-4v12" />
+          </svg>
+          <p class="mt-3 font-medium text-slate-900">Drop your PDF here or tap to choose</p>
+          <p class="text-xs text-slate-500 mt-1">Max 50 MB · text-based PDFs only (Hy-Tek / Meet Manager exports work great)</p>
+        </div>
+      </label>
+    </div>
+
+  </section>
+
+  <!-- STEP 1.5: Extracting (live progress) -->
+  <section x-show="step === 'extracting'" class="space-y-4">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center gap-3 mb-4">
+        <svg class="animate-spin h-5 w-5 text-blue-600 flex-shrink-0" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+        <div class="flex-1">
+          <h2 class="font-semibold text-slate-900">Reading your program</h2>
+          <p class="text-xs text-slate-500">~30s–2min depending on length</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500 uppercase tracking-wide">Elapsed</div>
+          <div class="text-lg font-mono font-semibold tabular-nums text-slate-900" x-text="elapsedFmt()"></div>
+        </div>
+      </div>
+
+      <ul class="space-y-3 text-sm">
+        <template x-for="(p, i) in extractPhases()" :key="p.phase">
+          <li class="flex items-start gap-3">
+            <div class="mt-0.5 flex-shrink-0 w-5 h-5 flex items-center justify-center">
+              <template x-if="p.state === 'done'">
+                <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </template>
+              <template x-if="p.state === 'active'">
+                <svg class="animate-spin w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+              </template>
+              <template x-if="p.state === 'pending'">
+                <div class="w-2 h-2 rounded-full bg-slate-300"></div>
+              </template>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-medium"
+                   :class="p.state === 'done' ? 'text-slate-700' : (p.state === 'active' ? 'text-slate-900' : 'text-slate-400')"
+                   x-text="p.label"></div>
+              <div class="text-xs text-slate-500" x-text="p.detail || ''"></div>
+
+              <template x-if="thinking[p.phase]">
+                <div class="mt-2">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] uppercase tracking-wide text-violet-700 font-medium">Claude's thinking</span>
+                    <template x-if="p.state === 'active'">
+                      <span class="text-[10px] text-violet-500">live</span>
+                    </template>
+                  </div>
+                  <div :data-thinking="p.phase"
+                       class="text-xs text-slate-700 bg-violet-50 border border-violet-100 rounded-lg p-3 max-h-40 overflow-y-auto whitespace-pre-wrap leading-relaxed font-mono"
+                       x-text="thinking[p.phase]"></div>
+                </div>
+              </template>
+            </div>
+          </li>
+        </template>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 2: Select -->
+  <section x-show="step === 'select'" class="space-y-4">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-semibold text-slate-900">Step 2 — Pick who to highlight</h2>
+          <p class="text-xs text-slate-500">
+            Tap a swatch to change its color. <strong x-text="extraction.swimmers.length"></strong> swimmers ·
+            <strong x-text="extraction.teams.length"></strong> teams found.
+          </p>
+        </div>
+        <button @click="reset()" class="text-xs text-slate-500 hover:text-slate-700">Start over</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 border-b border-slate-200 mb-3">
+        <button
+          @click="tab = 'swimmers'"
+          class="px-3 py-2 text-sm font-medium border-b-2 -mb-px"
+          :class="tab === 'swimmers' ? 'border-blue-600 text-blue-700' : 'border-transparent text-slate-500'">
+          Swimmers <span class="text-slate-400" x-text="`(${extraction.swimmers.length})`"></span>
+        </button>
+        <button
+          @click="tab = 'teams'"
+          class="px-3 py-2 text-sm font-medium border-b-2 -mb-px"
+          :class="tab === 'teams' ? 'border-blue-600 text-blue-700' : 'border-transparent text-slate-500'">
+          Teams <span class="text-slate-400" x-text="`(${extraction.teams.length})`"></span>
+        </button>
+      </div>
+
+      <input
+        x-model="search"
+        placeholder="Search…"
+        class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3" />
+
+      <!-- Swimmer list -->
+      <div x-show="tab === 'swimmers'" class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+        <template x-for="sw in filteredSwimmers()" :key="sw.id">
+          <div class="row flex items-center gap-3 px-1 py-2">
+            <input type="checkbox" class="w-5 h-5 accent-blue-600"
+                   :checked="!!selections[sw.id]"
+                   @change="toggle(sw.id, 'swimmer')" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium text-slate-900 truncate" x-text="sw.name"></div>
+              <div class="text-xs text-slate-500 truncate" x-text="sw.team || ''"></div>
+            </div>
+            <button
+              @click="pickerFor = pickerFor === sw.id ? null : sw.id"
+              class="swatch swatch-large flex-shrink-0"
+              :style="`background-color: ${selections[sw.id] || '#E5E7EB'}`"
+              :title="selections[sw.id] ? 'Change color' : 'Not selected'">
+            </button>
+          </div>
+        </template>
+        <template x-if="filteredSwimmers().length === 0">
+          <div class="text-center text-sm text-slate-400 py-6">No swimmers match.</div>
+        </template>
+      </div>
+
+      <!-- Team list -->
+      <div x-show="tab === 'teams'" class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+        <template x-for="t in filteredTeams()" :key="t.id">
+          <div class="row flex items-center gap-3 px-1 py-2">
+            <input type="checkbox" class="w-5 h-5 accent-blue-600"
+                   :checked="!!selections[t.id]"
+                   @change="toggle(t.id, 'team')" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium text-slate-900 truncate" x-text="t.name"></div>
+              <div class="text-xs text-slate-500" x-text="`${t.swimmer_count} swimmers`"></div>
+            </div>
+            <button
+              @click="pickerFor = pickerFor === t.id ? null : t.id"
+              class="swatch swatch-large flex-shrink-0"
+              :style="`background-color: ${selections[t.id] || '#E5E7EB'}`">
+            </button>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2.5: Generating (live progress) -->
+  <section x-show="step === 'generating'" class="space-y-4">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center gap-3 mb-4">
+        <svg class="animate-spin h-5 w-5 text-blue-600 flex-shrink-0" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+        <div class="flex-1">
+          <h2 class="font-semibold text-slate-900">Generating your highlighted PDF</h2>
+          <p class="text-xs text-slate-500">3 Claude passes · typically 30s to ~3 min depending on program size</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500 uppercase tracking-wide">Elapsed</div>
+          <div class="text-lg font-mono font-semibold tabular-nums text-slate-900" x-text="elapsedFmt()"></div>
+        </div>
+      </div>
+
+      <ul class="space-y-3 text-sm">
+        <template x-for="(p, i) in progressPhases()" :key="p.phase">
+          <li class="flex items-start gap-3">
+            <div class="mt-0.5 flex-shrink-0 w-5 h-5 flex items-center justify-center">
+              <template x-if="p.state === 'done'">
+                <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </template>
+              <template x-if="p.state === 'active'">
+                <svg class="animate-spin w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+              </template>
+              <template x-if="p.state === 'pending'">
+                <div class="w-2 h-2 rounded-full bg-slate-300"></div>
+              </template>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-medium"
+                   :class="p.state === 'done' ? 'text-slate-700' : (p.state === 'active' ? 'text-slate-900' : 'text-slate-400')"
+                   x-text="p.label"></div>
+              <div class="text-xs"
+                   :class="p.state === 'done' ? 'text-slate-500' : 'text-slate-500'"
+                   x-text="p.detail || ''"></div>
+
+              <!-- Streaming thinking text from Claude (when available) -->
+              <template x-if="thinking[p.phase]">
+                <div class="mt-2">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] uppercase tracking-wide text-violet-700 font-medium">Claude's thinking</span>
+                    <template x-if="p.state === 'active'">
+                      <span class="text-[10px] text-violet-500">live</span>
+                    </template>
+                  </div>
+                  <div :data-thinking="p.phase"
+                       class="text-xs text-slate-700 bg-violet-50 border border-violet-100 rounded-lg p-3 max-h-40 overflow-y-auto whitespace-pre-wrap leading-relaxed font-mono"
+                       x-text="thinking[p.phase]"></div>
+                </div>
+              </template>
+            </div>
+          </li>
+        </template>
+      </ul>
+
+      <!-- Verbose log toggle -->
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <button @click="showLog = !showLog" class="text-xs text-slate-500 hover:text-slate-700">
+          <span x-show="!showLog">▸ Show full event log</span>
+          <span x-show="showLog">▾ Hide event log</span>
+        </button>
+        <pre x-show="showLog" class="mt-2 text-xs text-slate-600 bg-slate-50 rounded p-2 max-h-48 overflow-y-auto whitespace-pre-wrap"><template x-for="(line, i) in progress" :key="i"><span x-text="`[${line.ts}] ${line.message}\n`"></span></template></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: Done -->
+  <section x-show="step === 'done'" class="space-y-4">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="font-semibold text-slate-900 mb-1">Done!</h2>
+      <p class="text-sm text-slate-500 mb-4">
+        <strong x-text="annotationCount"></strong> highlights added.
+      </p>
+      <div class="flex gap-2 justify-center">
+        <a :href="resultUrl" download="highlighted.pdf"
+           class="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg text-sm hover:bg-blue-700">
+          Download PDF
+        </a>
+        <a :href="resultUrl" target="_blank"
+           class="px-4 py-2 border border-slate-300 text-slate-700 font-medium rounded-lg text-sm hover:bg-slate-50">
+          Open in new tab
+        </a>
+      </div>
+      <div class="mt-4">
+        <button @click="step = 'select'" class="text-xs text-slate-500 hover:text-slate-700">← Back to selection</button>
+      </div>
+    </div>
+
+    <!-- Verification report (from Claude's verify pass) -->
+    <template x-if="report">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 text-left text-sm space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="font-semibold text-slate-900">Verification</div>
+          <div class="ml-auto text-xs text-slate-500" x-text="`${report.applied_count}/${report.plan_count} planned highlights drawn`"></div>
+        </div>
+
+        <template x-if="report.verification && report.verification.summary">
+          <p class="text-slate-700" x-text="report.verification.summary"></p>
+        </template>
+
+        <template x-if="report.verification && report.verification.issues && report.verification.issues.length">
+          <div>
+            <div class="text-xs font-medium text-amber-700 uppercase tracking-wide mb-2">Things to double-check</div>
+            <ul class="space-y-2">
+              <template x-for="issue in report.verification.issues" :key="issue.description">
+                <li class="border-l-2 border-amber-300 pl-3">
+                  <div class="text-xs uppercase text-amber-600" x-text="issue.kind.replace(/_/g, ' ')"></div>
+                  <div class="text-slate-800" x-text="issue.description"></div>
+                  <template x-if="issue.suggestion">
+                    <div class="text-xs text-slate-500 mt-0.5" x-text="`Suggested: ${issue.suggestion}`"></div>
+                  </template>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </template>
+
+        <template x-if="report.missed && report.missed.length">
+          <div>
+            <div class="text-xs font-medium text-red-700 uppercase tracking-wide mb-2">Couldn't locate on page</div>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <template x-for="m in report.missed" :key="m.needle + m.page">
+                <li>p<span x-text="m.page"></span> — <span x-text="m.reason"></span> <span class="text-slate-400" x-text="`(needle: ${m.needle.slice(0,60)}…)`"></span></li>
+              </template>
+            </ul>
+          </div>
+        </template>
+
+        <template x-if="report.plan_notes">
+          <div class="text-xs text-slate-500 italic" x-text="`Planner notes: ${report.plan_notes}`"></div>
+        </template>
+      </div>
+    </template>
+  </section>
+
+</main>
+
+<!-- Color picker popover (mobile bottom sheet style) -->
+<div x-show="pickerFor"
+     class="fixed inset-0 z-40 bg-slate-900/30"
+     @click="pickerFor = null">
+  <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl shadow-xl p-5 pb-8" @click.stop>
+    <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-4"></div>
+    <h3 class="text-sm font-semibold text-slate-900 mb-3">Pick a highlight color</h3>
+    <div class="flex flex-wrap gap-3 mb-4">
+      <template x-for="color in palette" :key="color">
+        <button
+          class="palette-color"
+          :class="(selections[pickerFor] || '') === color ? 'selected' : ''"
+          :style="`background-color: ${color}`"
+          @click="setColor(pickerFor, color); pickerFor = null">
+        </button>
+      </template>
+    </div>
+    <div class="flex items-center gap-2">
+      <label class="text-xs text-slate-500">Custom:</label>
+      <input type="color"
+             :value="selections[pickerFor] || '#FFEB3B'"
+             @change="setColor(pickerFor, $event.target.value)"
+             class="w-12 h-10 border border-slate-200 rounded-lg cursor-pointer" />
+      <button @click="clear(pickerFor); pickerFor = null"
+              class="ml-auto text-xs text-red-600 hover:text-red-700">Remove selection</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom action bar -->
+<div x-show="step === 'select'"
+     class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-4 py-3"
+     style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+  <div class="max-w-3xl mx-auto flex items-center gap-3">
+    <div class="flex-1 text-sm">
+      <strong x-text="selectedCount()"></strong>
+      <span class="text-slate-500">selected</span>
+    </div>
+    <button
+      @click="generate()"
+      :disabled="selectedCount() === 0 || loading"
+      class="px-5 py-2.5 bg-blue-600 text-white font-medium rounded-lg text-sm disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-blue-700">
+      <span x-show="!loading">Generate highlighted PDF →</span>
+      <span x-show="loading">Planning · drawing · verifying… (1–2 min)</span>
+    </button>
+  </div>
+</div>
+
+<script>
+function app() {
+  return {
+    step: 'upload',
+    sessionId: null,
+    extraction: null,
+    selections: {},        // { id: "#RRGGBB" }
+    selectionKind: {},     // { id: "swimmer" | "team" }
+    tab: 'swimmers',
+    search: '',
+    loading: false,
+    loadingMessage: '',
+    dragOver: false,
+    pickerFor: null,
+    resultUrl: null,
+    annotationCount: 0,
+    report: null,
+    error: null,
+    progress: [],          // [{ts, kind, phase, message, detail}]
+    phaseState: {},        // {phase: 'pending'|'active'|'done'}
+    thinking: {},          // {phase: accumulated thinking text}
+    showLog: false,
+    palette: ['#FFEB3B', '#A5D6A7', '#F48FB1', '#90CAF9', '#FFCC80', '#CE93D8'],
+    serverVersion: null,
+    jobStartedAt: null,
+    tickNow: Date.now(),
+    _tickInterval: null,
+
+    init() {
+      this.checkVersion();
+    },
+
+    elapsedFmt() {
+      if (!this.jobStartedAt) return '00:00';
+      const total = Math.floor((this.tickNow - this.jobStartedAt) / 1000);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    },
+
+    _startTicker() {
+      this.jobStartedAt = Date.now();
+      this.tickNow = Date.now();
+      if (this._tickInterval) clearInterval(this._tickInterval);
+      this._tickInterval = setInterval(() => { this.tickNow = Date.now(); }, 1000);
+    },
+
+    _stopTicker() {
+      if (this._tickInterval) clearInterval(this._tickInterval);
+      this._tickInterval = null;
+    },
+
+    async checkVersion() {
+      try {
+        const r = await fetch('/version', { cache: 'no-store' });
+        if (r.ok) this.serverVersion = await r.json();
+      } catch (_) { /* ignore */ }
+    },
+
+    reset() {
+      this.step = 'upload';
+      this.sessionId = null;
+      this.extraction = null;
+      this.selections = {};
+      this.selectionKind = {};
+      this.resultUrl = null;
+      this.annotationCount = 0;
+      this.report = null;
+      this.error = null;
+      this.progress = [];
+      this.phaseState = {};
+      this.thinking = {};
+      this.showLog = false;
+      this.search = '';
+    },
+
+    async upload(file) {
+      this.error = null;
+      if (!file) return;
+      if (file.type && !file.type.includes('pdf')) {
+        this.error = 'Please upload a PDF file.';
+        return;
+      }
+      if (file.size > 50 * 1024 * 1024) {
+        this.error = 'File too large (>50 MB).';
+        return;
+      }
+
+      this.loading = true;
+      this.progress = [];
+      this.phaseState = {};
+      this.thinking = {};
+      this._startTicker();
+      this.step = 'extracting';
+
+      try {
+        const fd = new FormData();
+        fd.append('pdf', file);
+        const r = await fetch('/local/extract/start', { method: 'POST', body: fd });
+        if (!r.ok) {
+          const txt = await r.text();
+          throw new Error(`Couldn't start extraction (${r.status}): ${txt}`);
+        }
+        const { job_id } = await r.json();
+        await this._streamExtractEvents(job_id);
+      } catch (e) {
+        this.error = e.message || String(e);
+        this.step = 'upload';
+      } finally {
+        this.loading = false;
+        this._stopTicker();
+      }
+    },
+
+    _streamExtractEvents(jobId) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const es = new EventSource(`/local/extract/events/${jobId}`);
+        es.onmessage = (msg) => {
+          let ev;
+          try { ev = JSON.parse(msg.data); }
+          catch (_) { return; }
+          this._logEvent(ev);
+          if (ev.kind === 'done') {
+            settled = true;
+            es.close();
+            this.sessionId = ev.session_id;
+            this.extraction = ev.extraction;
+            this.step = 'select';
+            resolve();
+          } else if (ev.kind === 'error') {
+            settled = true;
+            es.close();
+            reject(new Error(ev.message));
+          }
+        };
+        es.onerror = () => {
+          if (settled) return;
+          es.close();
+          reject(new Error('Lost connection to the server.'));
+        };
+      });
+    },
+
+    extractPhases() {
+      const phases = [
+        { phase: 'reading',     label: 'Reading PDF text' },
+        { phase: 'identifying', label: 'Claude identifies swimmers and teams' },
+      ];
+      return phases.map(p => {
+        const ev = [...this.progress].reverse().find(e => e.phase === p.phase);
+        return {
+          ...p,
+          state: this.phaseState[p.phase] || 'pending',
+          detail: ev ? ev.message : '',
+        };
+      });
+    },
+
+    toggle(id, kind) {
+      if (this.selections[id]) {
+        delete this.selections[id];
+        delete this.selectionKind[id];
+      } else {
+        this.selections[id] = '#FFEB3B';
+        this.selectionKind[id] = kind;
+      }
+      this.selections = { ...this.selections };
+    },
+
+    setColor(id, color) {
+      if (!this.selectionKind[id]) {
+        this.selectionKind[id] = id.startsWith('t_') ? 'team' : 'swimmer';
+      }
+      this.selections[id] = color;
+      this.selections = { ...this.selections };
+    },
+
+    clear(id) {
+      delete this.selections[id];
+      delete this.selectionKind[id];
+      this.selections = { ...this.selections };
+    },
+
+    filteredSwimmers() {
+      const q = this.search.trim().toLowerCase();
+      if (!q) return this.extraction.swimmers;
+      return this.extraction.swimmers.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        (s.team && s.team.toLowerCase().includes(q))
+      );
+    },
+
+    filteredTeams() {
+      const q = this.search.trim().toLowerCase();
+      if (!q) return this.extraction.teams;
+      return this.extraction.teams.filter(t => t.name.toLowerCase().includes(q));
+    },
+
+    selectedCount() {
+      return Object.keys(this.selections).length;
+    },
+
+    progressPhases() {
+      const phases = [
+        { phase: 'reading',   label: 'Re-reading PDF text' },
+        { phase: 'planning',  label: 'Claude plans which lines to highlight' },
+        { phase: 'drawing',   label: 'Drawing full-row highlights' },
+        { phase: 'verifying', label: 'Claude verifies the result' },
+      ];
+      return phases.map(p => {
+        const ev = [...this.progress].reverse().find(e => e.phase === p.phase);
+        return {
+          ...p,
+          state: this.phaseState[p.phase] || 'pending',
+          detail: ev ? ev.message : '',
+        };
+      });
+    },
+
+    _logEvent(ev) {
+      const ts = new Date().toLocaleTimeString();
+      this.progress.push({ ts, ...ev });
+      this.progress = this.progress.slice(-500);
+      if (ev.phase) {
+        if (ev.kind === 'phase_start') this.phaseState[ev.phase] = 'active';
+        if (ev.kind === 'phase_end')   this.phaseState[ev.phase] = 'done';
+        this.phaseState = { ...this.phaseState };
+      }
+      if (ev.kind === 'claude_thinking' && ev.phase) {
+        const prev = this.thinking[ev.phase] || '';
+        this.thinking = { ...this.thinking, [ev.phase]: prev + (ev.chunk || '') };
+        // Autoscroll the thinking pane after the DOM updates.
+        this.$nextTick(() => {
+          const el = document.querySelector(`[data-thinking="${ev.phase}"]`);
+          if (el) el.scrollTop = el.scrollHeight;
+        });
+      }
+    },
+
+    async generate() {
+      if (this.selectedCount() === 0) return;
+      this.loading = true;
+      this.error = null;
+      this.progress = [];
+      this.phaseState = {};
+      this.thinking = {};
+      this.report = null;
+      this._startTicker();
+      try {
+        const sels = Object.entries(this.selections).map(([id, color]) => ({
+          kind: this.selectionKind[id] || (id.startsWith('t_') ? 'team' : 'swimmer'),
+          id,
+          color,
+        }));
+        const fd = new FormData();
+        fd.append('session_id', this.sessionId);
+        fd.append('selections_json', JSON.stringify(sels));
+
+        const r = await fetch('/local/highlight/start', { method: 'POST', body: fd });
+        if (!r.ok) {
+          const txt = await r.text();
+          throw new Error(`Couldn't start job (${r.status}): ${txt}`);
+        }
+        const { job_id } = await r.json();
+        this.step = 'generating';
+
+        await this._streamEvents(job_id);
+      } catch (e) {
+        this.error = e.message || String(e);
+        this.step = 'select';
+      } finally {
+        this.loading = false;
+        this._stopTicker();
+      }
+    },
+
+    _streamEvents(jobId) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const es = new EventSource(`/local/highlight/events/${jobId}`);
+        es.onmessage = async (msg) => {
+          let ev;
+          try { ev = JSON.parse(msg.data); }
+          catch (_) { return; }
+          this._logEvent(ev);
+          if (ev.kind === 'done') {
+            settled = true;
+            es.close();
+            try {
+              const resp = await fetch(ev.result_url);
+              if (!resp.ok) throw new Error(`Couldn't fetch result (${resp.status})`);
+              const blob = await resp.blob();
+              if (this.resultUrl) URL.revokeObjectURL(this.resultUrl);
+              this.resultUrl = URL.createObjectURL(blob);
+              this.annotationCount = ev.annotation_count || 0;
+              this.report = ev.report || null;
+              this.step = 'done';
+              resolve();
+            } catch (e) { reject(e); }
+          } else if (ev.kind === 'error') {
+            settled = true;
+            es.close();
+            reject(new Error(ev.message));
+          }
+        };
+        es.onerror = () => {
+          if (settled) return;     // normal close after done — ignore
+          es.close();
+          reject(new Error('Lost connection to the server.'));
+        };
+      });
+    },
+  };
+}
+</script>
+
+</body>
+</html>

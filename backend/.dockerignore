@@ -1,0 +1,8 @@
+secrets/
+.env
+.env.*
+.venv/
+node_modules/
+.wrangler/
+.pytest_cache/
+**/__pycache__/

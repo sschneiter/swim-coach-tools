@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Heat Sheet Helper</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .dot { width: 28px; height: 28px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+  .dot.on { border-color: #1e3a8a; }
+  [x-cloak] { display: none !important; }
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-24" x-data="app()" x-cloak>
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-2xl mx-auto px-4 py-4">
+    <h1 class="text-lg font-semibold text-slate-900">Heat Sheet Helper</h1>
+    <p class="text-sm text-slate-600">Find your swimmers in any heat sheet: PDF, scan or photo.</p>
+    <p class="text-xs text-slate-500">Uploads are deleted after an hour. We count visits and errors anonymously to improve the site; swimmer names are never stored.</p>
+    <p class="mt-2 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+      <strong>Beta version.</strong> This is an early test, so some programs may not highlight
+      perfectly. Found a bug or a missed swimmer? Please tell Steve Schneiter.
+    </p>
+  </div>
+</header>
+
+<main class="max-w-2xl mx-auto px-4 py-6 space-y-5">
+  <template x-if="error">
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm">
+      <span x-text="error"></span>
+      <button class="float-right" @click="error = null">×</button>
+    </div>
+  </template>
+
+  <!-- Upload -->
+  <section class="bg-white rounded-xl border border-slate-200 p-5">
+    <h2 class="font-semibold mb-3">1. Meet program</h2>
+    <label class="block border-2 border-dashed border-slate-300 rounded-xl text-center cursor-pointer py-8 hover:border-slate-400"
+           @dragover.prevent @drop.prevent="pick($event.dataTransfer.files)">
+      <input type="file" accept="application/pdf,image/*" multiple class="hidden" @change="pick($event.target.files)" />
+      <span class="font-medium" x-text="busy === 'upload' || busy === 'convert' ? fileName : (fileName || 'Drop a PDF or photos, or tap to choose')"></span>
+      <span class="block text-xs text-slate-500 mt-1">Photos of a posted program work too. Choose them in page order.</span>
+    </label>
+    <div x-show="progress.on" class="mt-3" role="progressbar" :aria-valuenow="progress.pct" aria-valuemin="0" aria-valuemax="100">
+      <div class="flex justify-between text-xs text-slate-600 mb-1">
+        <span x-text="progress.label"></span><span x-text="progress.pct + '%'"></span>
+      </div>
+      <div class="h-2.5 w-full bg-slate-200 rounded-full overflow-hidden">
+        <div class="h-full bg-blue-600 rounded-full transition-all duration-500" :style="`width:${progress.pct}%`"></div>
+      </div>
+    </div>
+    <template x-if="session">
+      <p class="text-sm text-slate-600 mt-3">
+        <span x-text="session.pages"></span> pages ·
+        <span x-text="session.swimmers.length"></span> swimmers found ·
+        read in <span x-text="session.seconds"></span>s
+      </p>
+    </template>
+    <template x-if="session && session.converted">
+      <div class="mt-4 border-t border-slate-200 pt-4 space-y-3">
+        <p class="text-sm text-slate-700">
+          We rebuilt this program from <span x-text="session.converted.pages_in"></span>
+          page image<span x-show="session.converted.pages_in !== 1">s</span>:
+          <span x-text="session.converted.events"></span> events,
+          <span x-text="session.converted.entries"></span> entries.
+          <a class="text-blue-700 underline" :href="viewUrl(cleanUrl)" target="_blank" rel="noopener">Open the clean PDF</a>
+        </p>
+        <details class="text-sm">
+          <summary class="cursor-pointer text-slate-700">Edit the page header</summary>
+          <p class="text-xs text-slate-500 mt-2">Photos sometimes cut off the club name or title. Fix them here.</p>
+          <div class="grid gap-2 mt-2">
+            <label class="text-xs text-slate-600">Club name
+              <input x-model="header.club_name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></label>
+            <label class="text-xs text-slate-600">Meet title
+              <input x-model="header.meet_title" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></label>
+            <label class="text-xs text-slate-600">Session
+              <input x-model="header.session_title" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></label>
+            <label class="text-xs text-slate-600">Software line (top right)
+              <input x-model="header.software_line" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></label>
+            <button class="bg-slate-800 text-white rounded-lg py-2 text-sm disabled:opacity-40" :disabled="busy"
+                    @click="saveHeader()" x-text="busy === 'header' ? 'Saving…' : 'Save header'"></button>
+          </div>
+        </details>
+        <details class="text-sm" x-show="session.converted.checks.length">
+          <summary class="cursor-pointer text-amber-800">
+            <span x-text="session.converted.checks.length"></span> things worth checking against the original
+          </summary>
+          <p class="text-xs text-slate-500 mt-2">Tap "Compare" to see the original next to what we rebuilt.</p>
+          <ul class="mt-2 space-y-2">
+            <template x-for="(c, i) in session.converted.checks" :key="i">
+              <li class="text-xs text-slate-700 border border-slate-200 rounded-lg p-2">
+                <div class="flex gap-2 items-start justify-between">
+                  <span x-text="c"></span>
+                  <button x-show="placeOf(i)" class="shrink-0 text-blue-700 underline"
+                          @click="openCheck = openCheck === i ? null : i"
+                          x-text="openCheck === i ? 'Hide' : 'Compare'"></button>
+                </div>
+                <template x-if="openCheck === i && placeOf(i)">
+                  <div class="grid gap-2 mt-2">
+                    <figure>
+                      <figcaption class="text-[11px] text-slate-500 mb-1">Original (page <span x-text="placeOf(i).page"></span>)</figcaption>
+                      <img :src="cropUrl(placeOf(i))" alt="The original photo or scan for this item"
+                           class="w-full border border-slate-200 rounded" loading="lazy" />
+                    </figure>
+                    <figure x-show="placeOf(i).lines.length">
+                      <figcaption class="text-[11px] text-slate-500 mb-1">What we rebuilt</figcaption>
+                      <pre class="text-[11px] leading-snug bg-slate-50 border border-slate-200 rounded p-2 overflow-x-auto"
+                           x-text="placeOf(i).lines.map(readableLine).join('\n')"></pre>
+                    </figure>
+                  </div>
+                </template>
+              </li>
+            </template>
+          </ul>
+        </details>
+      </div>
+    </template>
+    <template x-if="session && !session.all_scanned && session.scanned_pages.length">
+      <p class="text-sm text-amber-800 bg-amber-50 rounded-lg p-3 mt-3">
+        Pages <span x-text="session.scanned_pages.join(', ')"></span> look like images (cover, map, or scan) — we skip those.
+      </p>
+    </template>
+  </section>
+
+  <!-- Pick -->
+  <section class="bg-white rounded-xl border border-slate-200 p-5" x-show="session && !session.all_scanned">
+    <h2 class="font-semibold mb-3">2. Who should we highlight?</h2>
+    <div class="relative">
+      <input x-model="q" @keydown.enter.prevent="addTyped()" @keydown.escape="q=''"
+             placeholder="Type a swimmer's name or a team…"
+             class="w-full border border-slate-300 rounded-lg px-3 py-2 text-base" />
+      <div x-show="q.length >= 2" class="absolute z-10 left-0 right-0 bg-white border border-slate-200 rounded-lg mt-1 shadow max-h-72 overflow-auto">
+        <template x-for="s in matches()" :key="s.kind + s.name + s.team">
+          <button class="w-full text-left px-3 py-2 hover:bg-slate-50 text-sm flex justify-between"
+                  @click="add(s.kind, s.name, s.kind === 'swimmer' ? s.team : null)">
+            <span><span x-text="s.name"></span>
+              <span class="text-slate-500" x-text="s.kind === 'team' ? ' · team' : (s.team || s.age ? ` · ${[s.team, s.age].filter(Boolean).join(', ')}` : '')"></span></span>
+            <span class="text-slate-400 text-xs" x-text="`${s.count}×`"></span>
+          </button>
+        </template>
+        <button class="w-full text-left px-3 py-2 hover:bg-slate-50 text-sm text-blue-700" @click="addTyped()">
+          Search for "<span x-text="q"></span>" anyway
+        </button>
+      </div>
+    </div>
+
+    <ul class="mt-4 space-y-3">
+      <template x-for="(sel, i) in selections" :key="i">
+        <li class="flex items-center gap-3">
+          <div class="flex-1 min-w-0">
+            <p class="font-medium truncate" x-text="sel.text"></p>
+            <p class="text-xs text-slate-500" x-text="sel.kind === 'team' ? 'Whole team' : (sel.team ? `Swimmer · ${sel.team}` : 'Swimmer')"></p>
+          </div>
+          <div class="flex gap-1">
+            <template x-for="c in palette" :key="c">
+              <span class="dot" :class="sel.color === c && 'on'" :style="`background:${c}`" @click="sel.color = c"></span>
+            </template>
+          </div>
+          <button class="text-slate-400 hover:text-red-600 text-lg" @click="selections.splice(i,1)">×</button>
+        </li>
+      </template>
+    </ul>
+
+    <!-- Browse everything found -->
+    <div class="mt-5 border-t border-slate-200 pt-4">
+      <div class="flex gap-2 mb-3">
+        <button class="px-3 py-1.5 rounded-full text-sm" :class="tab==='teams' ? 'bg-slate-900 text-white' : 'bg-slate-100'"
+                @click="tab='teams'">Teams (<span x-text="session ? session.teams.length : 0"></span>)</button>
+        <button class="px-3 py-1.5 rounded-full text-sm" :class="tab==='swimmers' ? 'bg-slate-900 text-white' : 'bg-slate-100'"
+                @click="tab='swimmers'">All swimmers (<span x-text="session ? session.swimmers.length : 0"></span>)</button>
+      </div>
+
+      <div x-show="tab==='teams'" class="space-y-2">
+        <p class="text-xs text-slate-500 mb-1">
+          Relay rows sometimes list a team differently than individual events do (for example,
+          "EVER" on entries but "Evergreen" on relays). If you see both versions in the list, highlight both.
+        </p>
+        <template x-for="t in (session ? session.teams : [])" :key="t.name">
+          <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-2">
+            <div>
+              <p class="font-medium" x-text="t.name"></p>
+              <p class="text-xs text-slate-500" x-text="`${teamSwimmers(t.name).length} swimmers · ${t.count} entries`"></p>
+            </div>
+            <div class="flex gap-2">
+              <button class="text-sm text-slate-700 underline" @click="tab='swimmers'; filter=t.name">See swimmers</button>
+              <button class="text-sm bg-blue-700 text-white rounded-lg px-3 py-1.5"
+                      :disabled="selected('team', t.name)" :class="selected('team', t.name) && 'opacity-40'"
+                      @click="add('team', t.name, null)">Highlight team</button>
+            </div>
+          </div>
+        </template>
+        <p x-show="session && !session.teams.length" class="text-sm text-slate-500">No team codes detected — type a team name above instead.</p>
+      </div>
+
+      <div x-show="tab==='swimmers'">
+        <input x-model="filter" placeholder="Filter by name or team…" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm mb-2" />
+        <div class="max-h-96 overflow-auto divide-y divide-slate-100 border border-slate-100 rounded-lg">
+          <template x-for="s in browse()" :key="s.name + '|' + s.team">
+            <button class="w-full text-left px-3 py-2 text-sm flex justify-between hover:bg-slate-50"
+                    :class="selected('swimmer', s.name) && 'bg-blue-50'"
+                    @click="selected('swimmer', s.name) || add('swimmer', s.name, s.team)">
+              <span><span x-text="s.name"></span>
+                <span class="text-slate-500" x-text="[s.team, s.age].filter(Boolean).length ? ' · ' + [s.team, s.age].filter(Boolean).join(', ') : ''"></span></span>
+              <span class="text-xs" :class="selected('swimmer', s.name) ? 'text-blue-700' : 'text-slate-400'"
+                    x-text="selected('swimmer', s.name) ? 'added' : `${s.count}×`"></span>
+            </button>
+          </template>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Not listed? Type the name in the box above — we search the whole program either way.</p>
+      </div>
+    </div>
+
+    <button class="mt-5 w-full bg-blue-700 text-white rounded-lg py-3 font-medium disabled:opacity-40"
+            :disabled="!selections.length || busy" @click="highlight()"
+            x-text="busy === 'highlight' ? 'Highlighting…' : 'Highlight my program'"></button>
+  </section>
+
+  <!-- Result -->
+  <section class="bg-white rounded-xl border border-slate-200 p-5" x-show="result">
+    <h2 class="font-semibold mb-3">3. Your highlighted program</h2>
+    <ul class="space-y-2 text-sm">
+      <template x-for="s in (result ? result.summary : [])" :key="s.text">
+        <li class="flex gap-2 items-start">
+          <span class="dot shrink-0" :style="`background:${s.color}`"></span>
+          <div>
+            <p><strong x-text="s.text"></strong> —
+              <span x-text="s.rows === 0 ? 'not found' : `${s.rows} row${s.rows === 1 ? '' : 's'}`"></span>
+              <span x-show="s.relays" x-text="`(incl. ${s.relays} relay leg${s.relays === 1 ? '' : 's'})`"></span>
+              <span x-show="s.pages.length" class="text-slate-500" x-text="`· page${s.pages.length === 1 ? '' : 's'} ${s.pages.join(', ')}`"></span></p>
+            <p x-show="s.rows === 0" class="text-amber-700">Check the spelling, or try just the last name.</p>
+            <p x-show="s.kind === 'swimmer' && distinctPeople(s.identities) > 1" class="text-amber-700">
+              Heads up: this matched <span x-text="distinctPeople(s.identities)"></span> different entries
+              (<span x-text="s.identities.join('; ')"></span>). Pick the exact one from the suggestions if that's wrong.
+            </p>
+          </div>
+        </li>
+      </template>
+    </ul>
+    <a class="mt-4 block text-center bg-green-700 text-white rounded-lg py-3 font-medium" :href="result && viewUrl(result.result_url)" target="_blank" rel="noopener">Open highlighted program</a>
+    <a class="mt-2 block text-center text-sm text-slate-600 underline" :href="result && (result.result_url + '?download=1')">Download the PDF instead</a>
+    <iframe x-show="result" :src="result && viewUrl(result.result_url)" title="Highlighted program preview" class="mt-4 w-full h-[70vh] border rounded-lg bg-slate-200"></iframe>
+  </section>
+</main>
+
+<script>
+// Send browser-side errors to the site's error log (no swimmer names).
+function reportError(message, extra) {
+  try {
+    const body = JSON.stringify({ message: String(message).slice(0, 500), ...(extra || {}) });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/error', new Blob([body], { type: 'application/json' }));
+    else fetch('/api/error', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+  } catch (_) { /* never let error reporting break the page */ }
+}
+window.addEventListener('error', (e) => reportError(e.message || 'Script error',
+  { page: 'window', detail: `${e.filename || ''}:${e.lineno || ''}:${e.colno || ''} ${(e.error && e.error.stack) || ''}`.slice(0, 1500) }));
+window.addEventListener('unhandledrejection', (e) => reportError(String((e.reason && e.reason.message) || e.reason),
+  { page: 'promise', detail: String((e.reason && e.reason.stack) || '').slice(0, 1500) }));
+
+function norm(s) {
+  return (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\- ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function app() {
+  return {
+    palette: ['#F48FB1', '#A5D6A7', '#90CAF9', '#FFE082', '#CE93D8', '#FFAB91'],
+    session: null, fileName: '', cleanUrl: '', header: {}, q: '',
+    progress: { on: false, pct: 0, label: '' },
+    openCheck: null,
+    placeOf(i) {
+      const p = this.session && this.session.converted && (this.session.converted.check_places || [])[i];
+      return p || null;
+    },
+    cropUrl(p) {
+      const [x0, y0, x1, y1] = p.box;
+      return `/v1/convert/${this.session.session_id}/crop?page=${p.page}&x0=${x0}&y0=${y0}&x1=${x1}&y1=${y1}`;
+    },
+    // Turn a stored program line (L|lane|name|age|team|seed|qual) into readable text.
+    readableLine(line) {
+      const p = line.split('|');
+      switch (p[0]) {
+        case 'E': case 'R': return p[1];
+        case 'H': return `${p[1]}  ${p[2] || ''}`.trim();
+        case 'N': return p[1];
+        case 'S': return `   ${p[1]} ${p[2]}`;
+        case 'L': return `${(p[1] || '').padStart(2)}  ${(p[2] || '').padEnd(24)} ${(p[3] || '').padStart(2)}  ${(p[4] || '').padEnd(9)} ${(p[5] || '').padStart(8)} ${p[6] || ''}`;
+        case 'T': return `${(p[1] || '').padStart(2)}  ${(p[2] || '').padEnd(10)} ${p[3] || ''}  ${p[4] || ''} ${p[5] || ''}`;
+        case 'M': return `      ${(p[1] || '').padEnd(26)} ${p[2] || ''}`;
+        default: return line;
+      }
+    },
+    viewUrl(pdfUrl) { return '/v1/view?src=' + encodeURIComponent(pdfUrl || ''); },
+    setProgress(pct, label) { this.progress = { on: true, pct: Math.max(this.progress.pct, Math.min(100, Math.round(pct))), label }; },
+    resetProgress() { this.progress = { on: false, pct: 0, label: '' }; },
+    // POST with real upload progress (fetch can't report upload progress).
+    send(url, formData, onUpload) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url);
+        xhr.upload.onprogress = (e) => { if (e.lengthComputable) onUpload(e.loaded / e.total); };
+        xhr.onload = () => {
+          let j = {};
+          try { j = JSON.parse(xhr.responseText); } catch { j = { detail: xhr.responseText || 'Unexpected response' }; }
+          if (xhr.status >= 400) { const err = new Error(j.detail || `Request failed (${xhr.status})`); err.status = xhr.status; reject(err); }
+          else resolve(j);
+        };
+        xhr.onerror = () => reject(new Error('Network problem. Check your connection and try again.'));
+        xhr.send(formData);
+      });
+    }, tab: 'teams', filter: '', selections: [], result: null, busy: null, error: null,
+    pick(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const isPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+      if (files.length === 1 && isPdf(files[0])) return this.upload(files[0]);
+      if (files.some(isPdf)) { this.error = 'Choose one PDF, or several photos, but not both.'; return; }
+      return this.convert(files);
+    },
+    async convert(files, fromSession) {
+      this.fileName = files.length === 1 ? files[0].name : `${files.length} photos`;
+      this.busy = 'convert'; this.error = null; this.result = null; this.selections = []; this.session = null;
+      this.resetProgress();
+      const fd = new FormData();
+      files.forEach(f => fd.append('files', f));
+      const n = files.length;
+      try {
+        // Upload: first 30% of the bar. Server stages fill the rest.
+        let job_id;
+        if (fromSession) {  // the scan is already on the server: no second upload
+          this.setProgress(30, 'This is a scan. Reading it…');
+          const r = await fetch(`/v1/convert/from/${fromSession}`, { method: 'POST' });
+          const j0 = await r.json();
+          if (!r.ok) { const err = new Error(j0.detail || 'Reading the scan failed'); err.status = r.status; throw err; }
+          job_id = j0.job_id;
+        } else {
+          ({ job_id } = await this.send('/v1/convert/start', fd,
+            (f) => this.setProgress(f * 30, `Uploading ${n === 1 ? 'file' : n + ' photos'}…`)));
+        }
+        const stageLabel = (j) => ({
+          queued: 'Starting…',
+          preparing: 'Preparing pages…',
+          reading: j.total ? `Reading page ${Math.min(j.done + 1, j.total)} of ${j.total}…` : 'Reading pages…',
+          rebuilding: 'Rebuilding the program…',
+          drawing: 'Drawing the clean PDF…',
+          indexing: 'Finding swimmers and teams…',
+        })[j.stage] || 'Working…';
+        let j;
+        for (;;) {
+          await new Promise(r => setTimeout(r, 700));
+          const r = await fetch(`/v1/convert/job/${job_id}`);
+          j = await r.json();
+          if (!r.ok) { const err = new Error(j.detail || 'Reading the photos failed'); err.status = r.status; throw err; }
+          if (j.stage === 'done') break;
+          this.setProgress(30 + j.percent * 0.7, stageLabel(j));
+        }
+        this.setProgress(100, 'Done');
+        const res = j.result;
+        this.session = res; this.tab = 'teams'; this.filter = ''; this.openCheck = null;
+        this.cleanUrl = res.converted.clean_url;
+        this.header = { ...res.converted.header };
+      } catch (e) { this.error = e.message; reportError(e.message, { status: e.status, page: 'convert' }); }
+      this.busy = null;
+      setTimeout(() => this.resetProgress(), 1200);
+    },
+    async saveHeader() {
+      this.busy = 'header'; this.error = null;
+      try {
+        const r = await fetch(`/v1/convert/${this.session.session_id}/header`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            club_name: this.header.club_name || '', meet_title: this.header.meet_title || '',
+            session_title: this.header.session_title || '', software_line: this.header.software_line || '',
+          }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.detail ? JSON.stringify(j.detail) : 'Saving the header failed');
+        this.cleanUrl = j.clean_url; this.result = null;
+      } catch (e) { this.error = e.message; reportError(e.message, { page: 'header' }); }
+      this.busy = null;
+    },
+    async upload(file) {
+      if (!file) return;
+      this.fileName = file.name; this.busy = 'upload'; this.error = null; this.result = null; this.selections = [];
+      this.resetProgress();
+      const fd = new FormData(); fd.append('pdf', file);
+      try {
+        const j = await this.send('/v1/upload', fd, (f) => {
+          this.setProgress(f * 70, 'Uploading PDF…');
+          if (f >= 1) this.setProgress(80, 'Finding swimmers and teams…');
+        });
+        if (j.all_scanned) {  // a scan: rebuild it from the images already uploaded
+          this.busy = null;
+          return this.convert([file], j.session_id);
+        }
+        this.setProgress(100, 'Done');
+        this.session = j; this.tab = 'teams'; this.filter = '';
+      } catch (e) { this.error = e.message; reportError(e.message, { status: e.status, page: 'upload' }); }
+      this.busy = null;
+      setTimeout(() => this.resetProgress(), 1200);
+    },
+    matches() {
+      const words = norm(this.q).split(' ').filter(Boolean);
+      if (!this.session || !words.length) return [];
+      const hit = (s) => { const n = norm(s); return words.every(w => n.split(' ').some(t => t.startsWith(w))); };
+      const people = this.session.swimmers.filter(s => hit(s.name)).slice(0, 8).map(s => ({ ...s, kind: 'swimmer' }));
+      const teams = this.session.teams.filter(t => hit(t.name)).slice(0, 3).map(t => ({ ...t, kind: 'team', team: '', age: '' }));
+      return [...people, ...teams];
+    },
+    teamSwimmers(team) {
+      const b = norm(team);
+      return (this.session ? this.session.swimmers : []).filter(s => s.team && norm(s.team) === b);
+    },
+    browse() {
+      if (!this.session) return [];
+      const words = norm(this.filter).split(' ').filter(Boolean);
+      const list = this.session.swimmers.filter(s => {
+        const hay = norm(`${s.name} ${s.team}`).split(' ');
+        return words.every(w => hay.some(t => t.startsWith(w)));
+      });
+      return list.slice(0, 500);
+    },
+    selected(kind, text) {
+      return this.selections.some(x => x.kind === kind && norm(x.text) === norm(text));
+    },
+    nextColor() { return this.palette[this.selections.length % this.palette.length]; },
+    add(kind, text, team) {
+      this.selections.push({ kind, text, team: team || null, color: this.nextColor() });
+      this.q = '';
+    },
+    addTyped() {
+      const t = this.q.trim();
+      if (t.length < 2) return;
+      const isTeam = this.session.teams.some(x => norm(x.name) === norm(t));
+      this.add(isTeam ? 'team' : 'swimmer', t, null);
+    },
+    distinctPeople(ids) {
+      // "Smith, Jane A (DALT)" and "Smith, Jane A (Dalton)" relay rows are the same person;
+      // count distinct printed names, ignoring the team in parentheses.
+      return new Set((ids || []).map(i => norm(i.replace(/\s*\(.*\)$/, '')))).size;
+    },
+    async highlight() {
+      this.busy = 'highlight'; this.error = null;
+      try {
+        const r = await fetch('/v1/highlight', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: this.session.session_id, selections: this.selections }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.detail ? JSON.stringify(j.detail) : 'Highlight failed');
+        this.result = j;
+      } catch (e) { this.error = e.message; reportError(e.message, { page: 'highlight' }); }
+      this.busy = null;
+    },
+  };
+}
+</script>
+</body>
+</html>

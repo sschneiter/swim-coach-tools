@@ -1,0 +1,13 @@
+{
+  "name": "swim-highlighter-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": ".venv/bin/python -m pytest -q tests",
+    "deploy": "npm test && wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "^4.136.1"
+  }
+}
