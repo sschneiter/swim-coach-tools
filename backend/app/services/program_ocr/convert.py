@@ -62,6 +62,20 @@ def header_from_ocr(items, ncols: int) -> dict:
     return found
 
 
+def page_order(results: list[dict]) -> list[int]:
+    """Put photos in page order using the "Page N" that Meet Manager prints on every page,
+    so people can upload them in any order. If any page has no number, or two pages share
+    one, the upload order is kept."""
+    nums = []
+    for res in results:
+        anns = res.get("textAnnotations") or [{}]
+        m = re.search(r"\bPage\s*(\d{1,3})\b", anns[0].get("description", ""))
+        nums.append(int(m.group(1)) if m else None)
+    if None in nums or len(set(nums)) != len(nums):
+        return list(range(len(results)))
+    return sorted(range(len(results)), key=lambda i: nums[i])
+
+
 def convert(uploads: list[tuple[str, bytes]], progress=None) -> Conversion:
     """uploads: (filename, bytes) in page order. Photos and PDFs can be mixed.
 
@@ -85,6 +99,10 @@ def convert(uploads: list[tuple[str, bytes]], progress=None) -> Conversion:
     report("reading", 0, len(jpegs))
     results = vision.read_pages(jpegs, on_page=lambda d, n: report("reading", d, n))
     times["cloud vision"] = time.time() - t
+
+    order = page_order(results)
+    results = [results[i] for i in order]
+    jpegs = [jpegs[i] for i in order]
 
     report("rebuilding", 0, 1)
     conv = from_vision(results, pages_in=len(pages), times=times)

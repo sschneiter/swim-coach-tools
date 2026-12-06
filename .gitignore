@@ -24,3 +24,8 @@ backend/secrets/
 
 # Generated output from photo2program runs
 photo2program/test-out/
+
+# Photo benchmark: Cloud Vision cache (kids' names) and per-run outputs
+backend/bench/cache/
+backend/bench/results/run-*.json
+backend/bench/results/latest.json
