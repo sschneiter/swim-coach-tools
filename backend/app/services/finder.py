@@ -76,7 +76,16 @@ def _looks_like_content(line: Line) -> bool:
         return True
     if _LEG_MARK.match(first.text) or _LEG_MARK_GLUED.match(first.text):
         return True
-    return first.text.isdigit() and any(w.text.endswith(",") for w in line.words)
+    if first.text.isdigit() and any(w.text.endswith(",") for w in line.words):
+        return True
+    # A heat continued from the last column, even when its first word is cut off: "... (#31 Girls"
+    if any(w.text.startswith(("(#", "(Event")) for w in line.words):
+        return True
+    # A swimmer row whose lane number is missing (cut off at a photo's edge): "Last, First ... 1:35.45"
+    return any(w.text.endswith(",") for w in line.words[:2]) and bool(_SEED_END.match(line.words[-1].text))
+
+
+_SEED_END = re.compile(r"^X?(?:(?:\d{1,2}:)?\d{1,2}\.\d{2}|NT)$")
 
 
 def content_top(lines: list[Line]) -> float:
@@ -196,7 +205,9 @@ def match_name_spans(line: Line, query: str) -> list[tuple[int, int]]:
                     spans.append((i, last_end))
                     continue
                 j = last_end
-                while j < len(words) and norms[j] in _SKIP_MARKS:  # "Lavender, EXH Beckham"
+                # "Lavender, EXH Beckham": skip a status mark, unless it is the first name itself
+                # ("Zarlengo, X").
+                while j < len(words) and norms[j] in _SKIP_MARKS and not _first_matches(norms[j], first[0]):
                     j += 1
                 if j < len(words) and _first_matches(norms[j], first[0]):
                     end = j + 1

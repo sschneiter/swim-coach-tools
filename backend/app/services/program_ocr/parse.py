@@ -13,6 +13,9 @@ from dataclasses import dataclass, field
 
 TIME = r"(?:NT|NS|\d{1,2}:\d{2}\.\d{2}|\d{1,2}\.\d{2})"
 TEAM = r"[A-Z]{2,6}-[A-Z]{2}"
+# A school or club name as printed, e.g. "RV Girls-CO", "Farmers", "VALO". Words in it are
+# single-spaced; the wide gap before the seed time is a tab (see line_text), so it stops there.
+SCHOOL = r"[A-Za-z][A-Za-z0-9'&.\-]*(?: [A-Za-z0-9'&.\-]+){0,3}"
 NAME = r"[A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*)*[,.]\s?[A-Za-z][A-Za-z'\-\]\|/ ]*?"
 
 QUAL = r"(?:\s+([A-Z][A-Z0-9]{1,4})(?![\w-]))?"  # time-standard tag after a seed, e.g. DIV1
@@ -21,15 +24,16 @@ PATTERNS = [
     ("cont", re.compile(r"(\d+)\s*(?:Finals|Prelims)?\s*\(\s*#\s?(\d+)\s+([^)]+?)\s*\)")),
     ("event", re.compile(
         r"(?:(Event|#)\s?(\d+)\s+)?([A-Za-z]*(?:irls|oys|omen|en|ixed))\s+"
-        r"(\d+\s?-\s?\d+|\d+\s?&\s?(?:Under|Over)|Open)\s+(\d+)\s+(?:(SC|LC)\s+)?(Yard|Meter)s?\s+"
+        r"(?:(\d+\s?-\s?\d+|\d+\s?&\s?(?:Under|Over)|Open)\s+)?(\d+)\s+(?:(SC|LC)\s+)?(Yard|Meter)s?\s+"
         r"((?:Freestyle|Backstroke|Breaststroke|Butterfly|IM|Medley|Free)(?:\s+Relay)?)")),
     ("heat", re.compile(
         r"(?:[A-Za-z]*\s+)?(\d+)?\s*of\s+(\d+)\s+(Finals|Prelims|Timed Finals)"
         r"(?:\s+Starts\s+at(?:\s+(\d{1,2}\s?:\s?\d{2}\s?[AP]M))?)?")),
-    ("colhead", re.compile(r"(?:Lane\s+)?(?:Name|Team)\s+(?:Age\s+Team|Relay)\s+Seed\s+Tim\w*")),
+    ("colhead", re.compile(r"(?:Lane\s+)?(?:Name|Team)\s+(?:Age\s+(?:Team|School)|Relay)\s+Seed\s+Tim\w*")),
     ("time", re.compile(r"^\s*(\d{1,2}\s?:\s?\d{2}\s?[AP]M)\s*$")),
     ("relay", re.compile(rf"(?:(\d{{1,2}})\s+)?({TEAM})\s+([A-F])\s+({TIME})(?![\d:]){QUAL}")),
     ("row", re.compile(rf"(?:(\d{{1,2}})\s+)?({NAME})\s+(\d{{1,2}})\s+({TEAM})\s+({TIME})(?![\d:]){QUAL}")),
+    ("row", re.compile(rf"(?:(\d{{1,2}})\s+)?({NAME})\t(?:(\d{{1,2}})\s+)?({SCHOOL})\t({TIME})(?![\d:]){QUAL}")),
     ("member", re.compile(rf"(?:([1-4])\)\s*)?({NAME})\s+(\d{{1,2}})\.?(?=\s|$|\x00)")),
     ("member", re.compile(r"(?:([1-4])\)\s*)?([A-Z][A-Za-z'\-]+[,.]\s?[A-Z][A-Za-z'\-]+(?: [A-Z])?)()\s*(?=$|\x00)")),
     ("standard", re.compile(r"(?<![\w:.])((?:\d{1,2}:)?\d{1,2}\.\d{2})\s+([A-Z][A-Z0-9]{1,4})(?![\w-])")),
@@ -61,6 +65,7 @@ def load_words(source):
         h = (math.hypot(x3 - x0, y3 - y0) + math.hypot(x2 - x1, y2 - y1)) / 2
         cx, cy = sum(p[0] for p in v) / 4, sum(p[1] for p in v) / 4
         words.append(Word(normalise(a["description"]), cx, cy, h, n, dx / n, dy / n, 0, 0))
+    words = _split_sideways_nt(words)
     # Short words have unreliable angles: borrow the median angle of nearby long words.
     longw = [w for w in words if w.w > 2.5 * w.h]
     for w in words:
@@ -72,6 +77,27 @@ def load_words(source):
     return words
 
 
+def _split_sideways_nt(words):
+    """Cloud Vision sometimes also reads a stacked column of "NT" seed times sideways, as a
+    rotated word like "NNNN" or "ZZZZ" (a sideways N looks like Z; the T is lost). Usually the
+    real "NT" words are there too, so the sideways copy is dropped; a row with no "NT" of its
+    own gets one back."""
+    flat = [w for w in words if abs(w.ux) > 0.9]
+    if len(flat) < 0.8 * len(words):
+        return words  # the page itself is rotated; leave it alone
+    sideways = [w for w in words if abs(w.uy) > 0.9 and re.fullmatch(r"[NZT]+", w.text)]
+    out = [w for w in words if not any(w is x for x in sideways)]
+    for w in sideways:
+        k = len(w.text)
+        top = w.cy - w.w / 2
+        for i in range(k):
+            cy = top + (i + 0.5) * w.w / k
+            if not any(abs(o.cx - w.cx) < 1.5 * w.h and abs(o.cy - cy) < 0.6 * w.h
+                       for o in flat):
+                out.append(Word("NT", w.cx, cy, 0.7 * w.h, w.h, 1.0, 0.0, 0, 0))
+    return out
+
+
 def _link_score(cur, o, H):
     dx, dy = o.cx - cur.cx, o.cy - cur.cy
     par = dx * cur.ux + dy * cur.uy
@@ -80,6 +106,10 @@ def _link_score(cur, o, H):
     tol = 0.95 if (o.text in ",." or cur.text in ",.") else 0.6
     if par <= 0 or gap > 16 * H or perp > tol * H:
         return None
+    if o.text in ",.:" and gap > 2 * H:
+        return None  # punctuation sticks to the word before it; never link to it across a gap
+    if o.text in ",.:" and gap < 0.5 * H:
+        return 0.0  # ...and always to a word right next to it, e.g. the "1" in "1 : 49.91"
     return max(gap, 0) + 8 * perp
 
 
@@ -149,6 +179,10 @@ def normalise(s):
     return s
 
 
+# A gap wider than this many letter-heights separates printed columns (name | school | seed).
+WIDE_GAP = 1.2
+
+
 def line_text(words, line, H):
     """Join words, keeping a map from character offset to word index."""
     s, owners = "", []
@@ -161,7 +195,7 @@ def line_text(words, line, H):
             gap = dx * p.ux + dy * p.uy - (p.w + w.w) / 2
             tight = w.text in ",.:)-" or p.text in ":(-" or p.text.endswith(":")
             if not (tight and gap < 0.35 * H):
-                s += " "
+                s += "\t" if gap > WIDE_GAP * H else " "
                 owners.append(idx)
         s += w.text
         owners.extend([idx] * len(w.text))
@@ -316,8 +350,8 @@ def build_program(items):
             prefix, num_s, gend, age, dist, course, unit, stroke = g
             num = int(num_s) if num_s else None
             gender = "Girls" if gend.endswith("irls") else "Boys" if gend.endswith("oys") else gend
-            age = re.sub(r"\s*&\s*", " & ", re.sub(r"\s*-\s*", "-", age))
-            title = f"{gender} {age} {dist} {course + ' ' if course else ''}{unit} {stroke}"
+            age = re.sub(r"\s*&\s*", " & ", re.sub(r"\s*-\s*", "-", age)) + " " if age else ""
+            title = f"{gender} {age}{dist} {course + ' ' if course else ''}{unit} {stroke}"
             ev = Event(num, title, "Relay" in stroke, prefix=prefix or "", item=it)
             events.append(ev)
             heat = None
@@ -526,7 +560,9 @@ def finish(events, problems):
         for h in sorted(e.heats, key=lambda h: h.num):
             of = h.of or max((x.of for x in e.heats), default=0)
             label = f"Heat {h.num} of {of} {h.kind}"
-            if not h.time and any_times:
+            # A heat continued from the previous column ("Heat 5 Finals (#2 ...)") has no
+            # start time in print, so only a heat with its own header is expected to have one.
+            if not h.time and any_times and h.of:
                 problems.append(f"#{e.num} heat {h.num}: start time missing")
             out.append(("H", label, f"Starts at {h.time}" if h.time else ""))
             heat_start = len(out) - 1
@@ -539,6 +575,7 @@ def finish(events, problems):
                 g = it.groups
                 if it.kind == "row":
                     lane, name, age, team, seed, qual = g
+                    age = age or ""  # high school programs often leave the age blank
                     if re.match(r"^\s*[A-Za-z0-9]\s+[A-Z][a-z][^,]*,", name):
                         lane = ""  # the lane digit was misread as a letter
                     name = clean_name(name)

@@ -165,3 +165,30 @@ def test_record_lines_with_full_dates_not_highlighted():
     res = find(pages, Query("swimmer", "Destin Lasco"))
     assert [h.kind for h in res.hits] == ["entry"]
     assert res.hits[0].line_text.startswith("5 Lasco")
+
+
+def _tiny_pdf(tmp_path, rows):
+    """A one-column PDF with the given text rows, for patterns no fixture has."""
+    doc = fitz.open()
+    page = doc.new_page()
+    for i, row in enumerate(rows):
+        page.insert_text((40, 60 + 14 * i), row, fontsize=10)
+    path = tmp_path / "tiny.pdf"
+    doc.save(path)
+    return analyze_pdf(path)
+
+
+def test_one_letter_first_name_is_not_an_exhibition_mark(tmp_path):
+    pages = _tiny_pdf(tmp_path, ["Event 3 Girls 8 & Under 25 SC Meter Freestyle",
+                                 "Heat 1 of 1 Finals", "5 Zarlengo, X 8 PINE-RE 23.25 DIV1",
+                                 "6 Lavender, X Beckham 9 CAL 25.10"])
+    assert len(find(pages, Query("swimmer", "Zarlengo, X")).hits) == 1
+    assert len(find(pages, Query("swimmer", "Beckham Lavender")).hits) == 1  # X = exhibition here
+
+
+def test_row_without_lane_under_cut_off_heat_header_is_content(tmp_path):
+    # A photo's edge cut off "Heat" and the lane number.
+    pages = _tiny_pdf(tmp_path, ["Swim Club", "3 (#31 Girls 11-12 100 Yard Freestyle)",
+                                 "Scheeringa, Amelia R 12 MSC-IN 1:35.45",
+                                 "2 Skinner, Layla L 11 LDSC-IN 1:29.13"])
+    assert len(find(pages, Query("swimmer", "Amelia Scheeringa")).hits) == 1

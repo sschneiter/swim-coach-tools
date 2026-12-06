@@ -5,6 +5,8 @@ offline and never call Google.
 
   turkey/  3 iPhone photos of a posted program; answer-key.txt was checked by hand,
            entry by entry, against the photos (375 entries).
+  pent/    7 iPhone screenshots of a high school meet program (no age groups, school
+           names as teams); answer-key-partial.txt has 5 heats checked by hand.
   champ/   a 14-page scanned championship program; approved-program.txt is the output
            as of 2026-11-16, spot-checked line by line against pages 1 and 6 of the scan.
 
@@ -57,6 +59,11 @@ def turkey():
 
 
 @pytest.fixture(scope="module")
+def pent():
+    return from_vision(load_pages("pent"))
+
+
+@pytest.fixture(scope="module")
 def champ():
     return from_vision(load_pages("champ"))
 
@@ -93,11 +100,49 @@ def test_entry_counts(turkey, champ):
     assert (champ.events, champ.entries) == (76, 717)
 
 
+def test_pent_matches_hand_checked_heats(pent):
+    """High school format: no age group in event titles, blank ages, school names as teams."""
+    key = entries((FX / "pent" / "answer-key-partial.txt").read_text().splitlines())
+    got = entries(pent.lines)
+    missing = sorted(set(key) - set(got))
+    wrong = sorted(k for k in set(key) & set(got) if key[k] != got[k])
+    assert not missing and not wrong, (
+        f"missing {missing[:5]}, wrong {[(k, key[k], got[k]) for k in wrong[:5]]}")
+
+
+def test_pent_counts(pent):
+    # Counted by hand from the 7 screenshots: 10 events, 51 heats, 466 swimmers. One row
+    # (#3 heat 3 lane 8, Scott, Skylar) is garbled by Cloud Vision ("6456" for "14"), so it
+    # is left out and flagged for review instead of guessed.
+    heats = [ln for ln in pent.lines if ln.startswith("H|")]
+    assert (pent.events, len(heats), pent.entries) == (10, 51, 465)
+    assert any(c.startswith("#3 heat 3: unread text: 8 Scott, Skylar") for c in pent.checks)
+    assert not any("start time missing" in c for c in pent.checks)
+
+
+def test_photos_in_any_order_give_the_same_program(pent):
+    from app.services.program_ocr.convert import page_order
+    pages = load_pages("pent")
+    shuffled = [pages[i - 1] for i in (2, 6, 7, 1, 4, 5, 3)]  # camera-roll order from a real upload
+    order = page_order(shuffled)
+    assert from_vision([shuffled[i] for i in order]).lines == pent.lines
+
+
+def test_page_order_keeps_upload_order_when_numbers_are_unclear():
+    from app.services.program_ocr.convert import page_order
+    pages = load_pages("pent")
+    same = [pages[2], pages[0], pages[2]]  # two pages both say "Page 3"
+    assert page_order(same) == [0, 1, 2]
+    blank = copy.deepcopy([pages[1], pages[0]])
+    blank[0]["textAnnotations"][0]["description"] = "no page number here"
+    assert page_order(blank) == [0, 1]
+
+
 # --- the checks must stay quiet on good input ----------------------------------
 
-@pytest.mark.parametrize("name", ["turkey", "champ"])
-def test_good_programs_have_full_coverage_and_no_gaps(name, turkey, champ):
-    conv = turkey if name == "turkey" else champ
+@pytest.mark.parametrize("name", ["turkey", "champ", "pent"])
+def test_good_programs_have_full_coverage_and_no_gaps(name, turkey, champ, pent):
+    conv = {"turkey": turkey, "champ": champ, "pent": pent}[name]
     assert min(conv.coverage.values()) >= 0.95
     noisy = [c for c in conv.checks if c.startswith("Page") or "is missing" in c
              or "not in this program" in c or "no entries" in c or "merged" in c]

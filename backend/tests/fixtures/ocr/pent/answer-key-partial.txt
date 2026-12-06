@@ -1,0 +1,53 @@
+E|#1 Girls 25 Yard Butterfly
+H|Heat 4 of 4 Finals|Starts at 11:33 AM
+L|1|Tousley, Taya||GOLD-CO|20.25
+L|2|Bamer, Autumn||GOLD-CO|18.22
+L|3|Brewer, Sydney||GOLD-CO|17.29
+L|4|Smith, Reagan||GOLD-CO|16.29
+L|5|Silleck, Mira||RV Girls-CO|14.53
+L|6|Richard, Aven||GOLD-CO|16.28
+L|7|Thompson, Joss||GOLD-CO|17.26
+L|8|Tousley, Celia||GOLD-CO|18.21
+L|9|Luna, Cara||GOLD-CO|18.27
+L|10|Hawkins, Sam||VALO|20.75
+E|#2 Girls 50 Yard Butterfly
+H|Heat 3 of 5 Finals|Starts at 11:40 AM
+L|1|Prutsman, Hanna||VALO|NT
+L|2|Wretling, Finley|14|DAKO-CO|55.24
+L|3|Paul, El|17|DAKO-CO|47.25
+L|4|Hall, Lexi|16|DAKO-CO|41.20
+L|5|Strong, Jala||GOLD-CO|36.20
+L|6|Block, Olivia||Farmers|38.15
+L|7|Aguiar, Alina||RV Girls-CO|42.14
+L|8|McPhee, Mazie|14|DAKO-CO|54.38
+L|9|Richardson, Marlo|15|DAKO-CO|NT
+L|10|Macaulay, Emily||VALO|NT
+E|#3 Girls 25 Yard Backstroke
+H|Heat 2 of 5 Finals|Starts at 11:49 AM
+L|1|Turner, Cynthia|15|BEAR-CO|NT
+L|2|Wolfe, Cadence||RV Girls-CO|NT
+L|3|Engles, Lucy||VALO|NT
+L|4|Brown, Mila||Farmers|NT
+L|5|Lindovski, Sienna|17|BEAR-CO|NT
+L|6|Perry, Jillian|20|RV Girls-CO|NT
+L|7|Reyes-Jaramillo, Mireya|14|BEAR-CO|NT
+L|8|Baker, Hazel||Farmers|NT
+L|9|Dahl, Izzy||RV Girls-CO|NT
+L|10|Dusdal, Allie|14|DAKO-CO|NT
+E|#6 Girls 50 Yard Breaststroke
+H|Heat 1 of 6 Finals|Starts at 12:18 PM
+L|4|Jones, Regan||VALO|NT
+L|5|Duplechian, Clara||Farmers|NT
+L|6|Welsh, Edyn||VALO|NT
+E|#10 Girls 200 Yard IM
+H|Heat 5 of 5 Finals|Starts at 01:02 PM
+L|1|Besch, Sydney||RV Girls-CO|2:34.94
+L|2|Prutsman, Hanna||VALO|2:32.02
+L|3|Ammon, Kenzie||RV Girls-CO|2:29.69
+L|4|Hubbard, Liza||VALO|2:26.35
+L|5|Browning, Keira||VALO|2:15.29
+L|6|Tompkins, Katie||Farmers|2:17.23
+L|7|Heintz, Abby||RV Girls-CO|2:29.06
+L|8|Hopkins, Abigail||RV Girls-CO|2:31.49
+L|9|Studeny, Cora||Farmers|2:34.14
+L|10|Bisarya, Reya||VALO|2:35.21
