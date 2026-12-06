@@ -30,6 +30,10 @@ async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
 
 _page = Path(__file__).parent / "static" / "v1.html"
 
+# Git version this image was built from; deploy.sh writes app/VERSION before building.
+_version_file = Path(__file__).parent / "VERSION"
+VERSION = _version_file.read_text().strip() if _version_file.exists() else "dev"
+
 
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
@@ -38,4 +42,4 @@ def index() -> FileResponse:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "version": VERSION}

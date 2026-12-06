@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": ".venv/bin/python -m pytest -q tests",
-    "deploy": "npm test && wrangler deploy",
+    "deploy": "npm test && ./deploy.sh",
     "dry-run": "wrangler deploy --dry-run"
   },
   "devDependencies": {

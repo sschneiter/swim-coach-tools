@@ -9,6 +9,8 @@ RUN pip install "fastapi>=0.115" "uvicorn>=0.30" "pymupdf>=1.24" "python-multipa
     "pillow>=10" "pillow-heif>=0.16" "reportlab>=4" "google-auth>=2.30" "requests>=2.31"
 
 COPY app/__init__.py app/main_v1.py app/
+# The git version, written by deploy.sh (the [N] makes the copy optional for local builds).
+COPY app/VERSIO[N] app/
 COPY app/routes/__init__.py app/routes/v1.py app/routes/
 COPY app/services/__init__.py app/services/layout.py app/services/finder.py app/services/painter.py app/services/
 COPY app/services/program_ocr/ app/services/program_ocr/
