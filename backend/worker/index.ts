@@ -17,6 +17,8 @@ interface Env {
   DB?: D1Database;
   // Password for /admin (any username):  npx wrangler secret put ADMIN_PASSWORD
   ADMIN_PASSWORD?: string;
+  // Git version of this deploy, set by deploy.sh (wrangler deploy --var APP_VERSION:<sha>).
+  APP_VERSION?: string;
 }
 
 const PORT = 8080;
@@ -52,20 +54,16 @@ export class SwimApp extends DurableObject<Env> {
 
   private async startAndWaitForPort(): Promise<void> {
     const container = this.ctx.container!;
-    if (container.running && !this.versionChecked) {
+    if (container.running && !this.versionChecked && this.env.APP_VERSION) {
       // This object restarts on every deploy, but a container still running the previous
-      // image keeps serving the old site until it sleeps. Restart it so new versions go
-      // live on the next request. Checked once per object start.
+      // image keeps serving the old site until it sleeps. The container reports the git
+      // version it was built from on /health; if that isn't the version just deployed,
+      // restart it so the new version goes live on this request. Checked once per object start.
       this.versionChecked = true;
       try {
-        const info = (await container.inspect()) as { image?: string } | null;
-        const wanted = String(container.images.base || "");
-        const digest = wanted.split("@")[1];
-        console.log(`Container image check: running=${info?.image ?? "?"} deployed=${wanted}`);
-        // Only act when both sides report a sha256 digest, so a format difference can't
-        // cause restarts on every object start.
-        if (info?.image?.includes("sha256:") && digest?.startsWith("sha256:") && !info.image.includes(digest)) {
-          console.log(`Restarting container: running ${info.image}, deployed ${wanted}`);
+        const running = await this.runningVersion();
+        console.log(`Container version check: running=${running || "?"} deployed=${this.env.APP_VERSION}`);
+        if (running !== this.env.APP_VERSION) {
           await container.destroy("new version deployed");
           for (let i = 0; i < 50 && container.running; i++) await scheduler.wait(200);
         }
@@ -99,6 +97,25 @@ export class SwimApp extends DurableObject<Env> {
     }
     if (await this.waitForHealth(300)) return;
     throw new Error("Container did not become ready on port 8080");
+  }
+
+  /** The git version the running container reports on /health ("" if it doesn't say). */
+  private async runningVersion(): Promise<string> {
+    const port = this.ctx.container!.getTcpPort(PORT);
+    for (let attempt = 0; attempt < 25; attempt++) {
+      try {
+        const r = await port.fetch("http://container/health", { signal: AbortSignal.timeout(2000) });
+        if (r.ok) {
+          const body = (await r.json()) as { version?: string };
+          return String(body.version ?? "");
+        }
+        await r.body?.cancel();
+      } catch {
+        // not answering yet
+      }
+      await scheduler.wait(200);
+    }
+    return "";
   }
 
   private async waitForHealth(attempts: number): Promise<boolean> {

@@ -192,3 +192,14 @@ def test_row_without_lane_under_cut_off_heat_header_is_content(tmp_path):
                                  "Scheeringa, Amelia R 12 MSC-IN 1:35.45",
                                  "2 Skinner, Layla L 11 LDSC-IN 1:29.13"])
     assert len(find(pages, Query("swimmer", "Amelia Scheeringa")).hits) == 1
+
+
+def test_health_reports_the_deployed_version():
+    """The worker compares this with the version it deployed (see deploy.sh)."""
+    from fastapi.testclient import TestClient
+
+    from app.main_v1 import VERSION, app
+
+    r = TestClient(app).get("/health")
+    assert r.status_code == 200
+    assert r.json() == {"status": "ok", "version": VERSION}

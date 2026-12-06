@@ -29,3 +29,6 @@ photo2program/test-out/
 backend/bench/cache/
 backend/bench/results/run-*.json
 backend/bench/results/latest.json
+
+# Git version baked into the container by backend/deploy.sh
+backend/app/VERSION
